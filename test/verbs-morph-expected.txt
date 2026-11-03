@@ -22,7 +22,7 @@
 [/5XuzS1xxiu-m]
 [6DN3tpihGRUl#0] ^бооп/бол<vaux><gna_perf>/бол<vaux><prc_perf>/бол<v><iv><gna_perf>/бол<v><iv><prc_perf>$
 [/6DN3tpihGRUl]
-[6GEPyb_cmgXk#0] ^мөгеер/мөгей<v><iv><gpr_aor>/мөгей<v><iv><ger_aor><nom>/мөгей<v><iv><aor><p3><sg>/мөгей<v><iv>\<prc_aor\>/мөгей<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[6GEPyb_cmgXk#0] ^мөгеер/мөгей<v><iv><gpr_aor>/мөгей<v><iv><prc_aor>/мөгей<v><iv><ger_aor><nom>/мөгей<v><iv><aor><p3><sg>/мөгей<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/6GEPyb_cmgXk]
 [6RaMmTUWT_-q#0] ^боор/бол<vaux><gpr_aor>/бол<v><iv><gpr_aor>/бол<vaux><ger_aor><nom>/бол<v><iv><ger_aor><nom>/бол<vaux><aor><p3><sg>/бол<v><iv><aor><p3><sg>/бол<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/бол<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/6RaMmTUWT_-q]
@@ -114,7 +114,7 @@
 [/RW3rI3xg4YDz]
 [S2c5qoOdZM67#0] ^көрбээн/көр<vaux><neg><gpr_past>/көр<v><tv><neg><gpr_past>/көр<vaux><neg><ger_past><nom>/көр<v><tv><neg><ger_past><nom>/көр<vaux><neg><past><p3><sg>/көр<v><tv><neg><past><p3><sg>/көр<vaux><neg><ger_past><nom>+э<cop><aor><p3><sg>/көр<v><tv><neg><ger_past><nom>+э<cop><aor><p3><sg>$
 [/S2c5qoOdZM67]
-[Se3sR6iMZOif#0] ^өер/өй<v><TD><gpr_aor>/өй<v><TD><ger_aor><nom>/өй<v><TD><aor><p3><sg>/өй<v><TD>\<prc_aor\>/өй<v><TD><ger_aor><nom>+э<cop><aor><p3><sg>$
+[Se3sR6iMZOif#0] ^өер/өй<v><TD><gpr_aor>/өй<v><TD><prc_aor>/өй<v><TD><ger_aor><nom>/өй<v><TD><aor><p3><sg>/өй<v><TD><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/Se3sR6iMZOif]
 [SxZ5_YOsOA-k#0] ^хайныр/хайын<v><TD><gpr_aor>/хайын<v><TD><ger_aor><nom>/хайын<v><TD><aor><p3><sg>/хайын<v><TD><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/SxZ5_YOsOA-k]
@@ -126,7 +126,7 @@
 [/UlxKjAQ954Z-]
 [Uvg7Cau8Ej0O#0] ^көрген/көр<vaux><gpr_past>/көр<v><tv><gpr_past>/көр<vaux><ger_past><nom>/көр<v><tv><ger_past><nom>/көр<vaux><past><p3><sg>/көр<v><tv><past><p3><sg>/көр<vaux><ger_past><nom>+э<cop><aor><p3><sg>/көр<v><tv><ger_past><nom>+э<cop><aor><p3><sg>$
 [/Uvg7Cau8Ej0O]
-[Uznw_cKR04tT#0] ^челер/чел<v><iv><gpr_aor>/чел<v><iv><ger_aor><nom>/чел<v><iv><aor><p3><sg>/чел<v><iv>\<prc_aor\>/чел<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[Uznw_cKR04tT#0] ^челер/чел<v><iv><gpr_aor>/чел<v><iv><prc_aor>/чел<v><iv><ger_aor><nom>/чел<v><iv><aor><p3><sg>/чел<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/Uznw_cKR04tT]
 [V1RWPDc9Wkcx#0] ^уштум/уш<v><iv><ifi><p1><sg>$
 [/V1RWPDc9Wkcx]
@@ -134,7 +134,7 @@
 [/W8mjK622tgMz]
 [WAy2f3KZK_Fw#0] ^алыр/ал<vaux><gpr_aor>/ал<v><tv><gpr_aor>/ал<vaux><ger_aor><nom>/ал<v><tv><ger_aor><nom>/ал<vaux><aor><p3><sg>/ал<v><tv><aor><p3><sg>/ал<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/ал<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/WAy2f3KZK_Fw]
-[WGNr1XXxmRPn#0] ^ажылдаар/ажылда<v><tv><gpr_aor>/ажылда<v><tv><ger_aor><nom>/ажылда<v><tv><aor><p3><sg>/ажылда<v><tv>\<prc_aor\>/ажылда<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[WGNr1XXxmRPn#0] ^ажылдаар/ажылда<v><tv><gpr_aor>/ажылда<v><tv><prc_aor>/ажылда<v><tv><ger_aor><nom>/ажылда<v><tv><aor><p3><sg>/ажылда<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/WGNr1XXxmRPn]
 [WglVjRV4r9Ya#0] ^дээр/де<v><tv><gpr_aor>/дег<v><tv><gpr_aor>/дээр<post>/де<v><tv><ger_aor><nom>/дег<v><tv><ger_aor><nom>/дээр<n><nom>/дээр<n><attr>/де<v><tv><aor><p3><sg>/дег<v><tv><aor><p3><sg>/де<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>/дег<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>/дээр<n><nom>+э<cop><aor><p3><sg>$
 [/WglVjRV4r9Ya]
@@ -144,11 +144,11 @@
 [/X4at30IBeVDB]
 [XdNJO_vXlGhR#0] ^ижээр/ижээ<v><tv><gpr_aor>/ижээ<v><tv><ger_aor><nom>/ижээ<v><tv><aor><p3><sg>/ижээ<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/XdNJO_vXlGhR]
-[YAUUQStQeEyS#0] ^даар/даг<v><tv><gpr_aor>/даг<v><tv><ger_aor><nom>/даг<v><tv><aor><p3><sg>/даг<v><tv>\<prc_aor\>/даг<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[YAUUQStQeEyS#0] ^даар/даг<v><tv><gpr_aor>/даг<v><tv><prc_aor>/даг<v><tv><ger_aor><nom>/даг<v><tv><aor><p3><sg>/даг<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/YAUUQStQeEyS]
 [YOfUKdtH5jZz#0] ^бериңер/бер<vaux><imp><p2><pl>/бер<v><tv><imp><p2><pl>$
 [/YOfUKdtH5jZz]
-[ZvmqFNqF7QOU#0] ^шавар/шап<v><tv><gpr_aor>/шап<v><tv><ger_aor><nom>/шап<v><tv><aor><p3><sg>/шап<v><tv>\<prc_aor\>/шап<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[ZvmqFNqF7QOU#0] ^шавар/шап<v><tv><gpr_aor>/шап<v><tv><prc_aor>/шап<v><tv><ger_aor><nom>/шап<v><tv><aor><p3><sg>/шап<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/ZvmqFNqF7QOU]
 [_g0OG7yqLqNF#0] ^чаар/чаг<v><iv><gpr_aor>/чаар<adj>/чаг<v><iv><ger_aor><nom>/чаг<v><iv><aor><p3><sg>/чаар<adj><subst><nom>/чаар<adj>+э<cop><aor><p3><sg>/чаг<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>/чаар<adj><subst><nom>+э<cop><aor><p3><sg>$
 [/_g0OG7yqLqNF]
@@ -164,11 +164,11 @@
 [/bipDawEXRnSx]
 [bvAgMGNWi7A9#0] ^чалын/чал<n><px3sp><acc>/чалын<n><nom>/чалын<n><attr>/чалын<v><iv><imp><p2><sg>/чалын<n><nom>+э<cop><aor><p3><sg>$
 [/bvAgMGNWi7A9]
-[bvBuiUAonXSr#0] ^шанчар/шаш<v><tv><gpr_aor>/шаш<v><tv><ger_aor><nom>/шаш<v><tv><aor><p3><sg>/шаш<v><tv>\<prc_aor\>/шаш<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[bvBuiUAonXSr#0] ^шанчар/шаш<v><tv><gpr_aor>/шаш<v><tv><prc_aor>/шаш<v><tv><ger_aor><nom>/шаш<v><tv><aor><p3><sg>/шаш<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/bvBuiUAonXSr]
 [cJ5fx36_C6hY#0] ^сөктүр/сөгүл<v><iv><gpr_aor>/сөгүл<v><iv><ger_aor><nom>/сөгүл<v><iv><aor><p3><sg>/сөгүл<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/cJ5fx36_C6hY]
-[dIL9op0_jByG#0] ^ойнаар/ойна<v><tv><gpr_aor>/ойна<v><iv><gpr_aor>/ойна<v><tv><ger_aor><nom>/ойна<v><iv><ger_aor><nom>/ойна<v><tv><aor><p3><sg>/ойна<v><iv><aor><p3><sg>/ойна<v><tv>\<prc_aor\>/ойна<v><iv>\<prc_aor\>/ойна<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>/ойна<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[dIL9op0_jByG#0] ^ойнаар/ойна<v><tv><gpr_aor>/ойна<v><tv><prc_aor>/ойна<v><iv><gpr_aor>/ойна<v><iv><prc_aor>/ойна<v><tv><ger_aor><nom>/ойна<v><iv><ger_aor><nom>/ойна<v><tv><aor><p3><sg>/ойна<v><iv><aor><p3><sg>/ойна<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>/ойна<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/dIL9op0_jByG]
 [eHI2s7nLiwfl#0] ^албайн/ал<vaux><neg><gna_past>/ал<v><tv><neg><gna_past>/ал<vaux><neg><imp><p1><sg>/ал<v><tv><neg><imp><p1><sg>$
 [/eHI2s7nLiwfl]
@@ -192,7 +192,7 @@
 [/jB2OkFHlaZBV]
 [jsa0yFwRwwGP#0] ^ээп/эг<v><iv><gna_perf>/эг<v><iv><prc_perf>$
 [/jsa0yFwRwwGP]
-[kjkSG5mPumX2#0] ^коргар/корт<v><tv><gpr_aor>/корт<v><tv><ger_aor><nom>/корт<v><tv><aor><p3><sg>/корт<v><tv>\<prc_aor\>/корт<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[kjkSG5mPumX2#0] ^коргар/корт<v><tv><gpr_aor>/корт<v><tv><prc_aor>/корт<v><tv><ger_aor><nom>/корт<v><tv><aor><p3><sg>/корт<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/kjkSG5mPumX2]
 [l40mvA_APM0E#0] ^кээп/кел<v><iv><gna_perf>/кел<v><iv><prc_perf>/кеп<v><TD><gna_perf>/кеп<v><TD><prc_perf>$
 [/l40mvA_APM0E]
@@ -210,13 +210,13 @@
 [/oiTAwi9P46Yb]
 [pTxRAyGznhV4#0] ^чоруур/чору<vaux><gpr_aor>/чору<v><iv><gpr_aor>/чору<vaux><ger_aor><nom>/чору<v><iv><ger_aor><nom>/чору<vaux><aor><p3><sg>/чору<v><iv><aor><p3><sg>/чору<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/чору<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/pTxRAyGznhV4]
-[pa-c085CsR_V#0] ^эртер/эрт<v><iv><gpr_aor>/эрт<v><iv><ger_aor><nom>/эрт<v><iv><aor><p3><sg>/эрт<v><iv>\<prc_aor\>/эрт<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[pa-c085CsR_V#0] ^эртер/эрт<v><iv><gpr_aor>/эрт<v><iv><prc_aor>/эрт<v><iv><ger_aor><nom>/эрт<v><iv><aor><p3><sg>/эрт<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/pa-c085CsR_V]
-[qE7zbtLvftsF#0] ^каар/каг<vaux><gpr_aor>/каг<v><iv><gpr_aor>/каг<vaux><ger_aor><nom>/каг<v><iv><ger_aor><nom>/каг<vaux><aor><p3><sg>/каг<v><iv><aor><p3><sg>/каг<vaux>\<prc_aor\>/каг<v><iv>\<prc_aor\>/каг<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/каг<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[qE7zbtLvftsF#0] ^каар/каг<vaux><gpr_aor>/каг<vaux><prc_aor>/каг<v><iv><gpr_aor>/каг<v><iv><prc_aor>/каг<vaux><ger_aor><nom>/каг<v><iv><ger_aor><nom>/каг<vaux><aor><p3><sg>/каг<v><iv><aor><p3><sg>/каг<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/каг<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/qE7zbtLvftsF]
 [qzvKzIPAq7xo#0] ^куюс/куюс<v><tv><imp><p2><sg>$
 [/qzvKzIPAq7xo]
-[r0b5TSlYLmWL#0] ^кирер/кир<v><iv><gpr_aor>/кир<v><iv><ger_aor><nom>/кир<v><iv><aor><p3><sg>/кир<v><iv>\<prc_aor\>/кир<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[r0b5TSlYLmWL#0] ^кирер/кир<v><iv><gpr_aor>/кир<v><iv><prc_aor>/кир<v><iv><ger_aor><nom>/кир<v><iv><aor><p3><sg>/кир<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/r0b5TSlYLmWL]
 [rBC_Ka6u_s_h#0] ^келиили/кел<vaux><imp><p1><du>/кел<v><iv><imp><p1><du>$
 [/rBC_Ka6u_s_h]
@@ -236,7 +236,7 @@
 [/w3oD7eDrdlxN]
 [wNmDGp5sf1ip#0] ^албаан/ал<vaux><neg><gpr_past>/ал<v><tv><neg><gpr_past>/ал<vaux><neg><ger_past><nom>/ал<v><tv><neg><ger_past><nom>/ал<vaux><neg><past><p3><sg>/ал<v><tv><neg><past><p3><sg>/ал<vaux><neg><ger_past><nom>+э<cop><aor><p3><sg>/ал<v><tv><neg><ger_past><nom>+э<cop><aor><p3><sg>$
 [/wNmDGp5sf1ip]
-[wi4ZmVf7nhBF#0] ^чаяр/чай<v><tv><gpr_aor>/чай<v><tv><ger_aor><nom>/чай<v><tv><aor><p3><sg>/чай<v><tv>\<prc_aor\>/чай<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[wi4ZmVf7nhBF#0] ^чаяр/чай<v><tv><gpr_aor>/чай<v><tv><prc_aor>/чай<v><tv><ger_aor><nom>/чай<v><tv><aor><p3><sg>/чай<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/wi4ZmVf7nhBF]
 [xfqI5mTAlwV9#0] ^көрдүм/көр<vaux><ifi><p1><sg>/көр<v><tv><ifi><p1><sg>$
 [/xfqI5mTAlwV9]
