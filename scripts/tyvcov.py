@@ -47,7 +47,9 @@ ALT_LETTERS = {'ӊ': 'ң', 'Ӊ': 'Ң', 'ҥ': 'ң', 'Ҥ': 'Ң',
                'ѳ': 'ө', 'Ѳ': 'Ө', 'ɵ': 'ө', 'Ɵ': 'Ө',
                'ұ': 'ү', 'Ұ': 'Ү'}
 _L = r'[Ѐ-ӿɵƟa-zA-Z]'
-TOKEN_RX = re.compile(rf'{_L}+(?:-{_L}+)*')
+# A number with a hyphenated affix (18-те, 1-ги, 2025-ке) is one token:
+# the analyzer handles it (NUM-DIGIT in lexc).
+TOKEN_RX = re.compile(rf'\d+(?:-{_L}+)+|{_L}+(?:-{_L}+)*')
 _CYR = re.compile(r'[Ѐ-ӿ]')
 _LAT = re.compile(r'[a-zA-Z]')
 ABBR_AFFIX_RX = re.compile(r'^[А-ЯЁӨҮҢ]{2,}-?[а-яёөүң]+$')
@@ -55,9 +57,18 @@ ABBR_AFFIX_RX = re.compile(r'^[А-ЯЁӨҮҢ]{2,}-?[а-яёөүң]+$')
 
 def tokenize(text):
     """Cyrillic tokens (incl. ө ү ң and their alternative letters) with
-    internal hyphens. Tokens that mix Cyrillic and Latin are kept whole
-    (to count them as "mixed alphabet"); pure Latin tokens are dropped."""
+    internal hyphens, plus number+affix tokens (18-те). Tokens that mix
+    Cyrillic and Latin are kept whole (to count them as "mixed alphabet");
+    pure Latin tokens are dropped."""
     return [t for t in TOKEN_RX.findall(text) if _CYR.search(t)]
+
+
+def find_token(text, tok):
+    """Position of tok in text as a whole token (not inside a longer word)."""
+    for m in TOKEN_RX.finditer(text):
+        if m.group(0) == tok:
+            return m.start()
+    return -1
 
 
 def is_mixed(tok):
