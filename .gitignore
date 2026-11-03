@@ -23,3 +23,5 @@
 /.DS_Store
 /*-*.prob
 /test/*-output.txt
+/.venv
+__pycache__/
