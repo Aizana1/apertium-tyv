@@ -111,7 +111,7 @@ def hint(tok, w, glued, an, ru):
     capitalised = tok[:1].isupper()
     if (w.noninitial >= 5 and w.noninitial_cap >= 0.8 * w.noninitial) or \
             (capitalised and russian and NAME_TAGS & set(ru.m.parse(low)[0].tag.grammemes)):
-        return 'proper_name?+keyboard_error?' if keyboard else 'proper_name?'
+        return 'proper_name?'  # a misspelled name: proper_name + normative_form
     if keyboard and russian:
         return 'keyboard_error?|russian?'
     if keyboard:

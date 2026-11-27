@@ -94,9 +94,19 @@ _BREAK_RX = re.compile(rf'({_L}+(?:-{_L}+)*)-\s+([а-яёөүңӊҥѳɵұ]{_L}*(
 
 # Particles that the norm writes with a hyphen. Written separately
 # ("кижи дыр", "ол ла") they are glued to the previous word and marked.
-# Not included: тур/түр (auxiliary verb тур-), деп (written separately).
+# Deliberately NOT glued (Исхакова-Пальмбах 1961; decision of the author):
+#   тур/түр  "-п тур" separately = present with the auxiliary (§444),
+#            "-п-тур" = past narrative (§436): ambiguous, left to the
+#            relaxed mode;
+#   дээ/тээ  not a variant of -даа (-даа has one form, §502); probably the
+#            stretched affirmative particle де (§499);
+#   та (particle of uncertainty, written separately, §500), бе, де, аан,
+#   ийин, ыйнаан, боор, деп; на/не (as variants of -ла/-ле: mostly Russian).
 SEP_PARTICLES = ['дыр', 'дир', 'дур', 'дүр', 'тыр', 'тир',
-                 'ла', 'ле', 'даа', 'дээ', 'таа', 'тээ']
+                 'ла', 'ле', 'даа', 'таа']
+NOT_GLUED = ['тур', 'түр', 'дээ', 'тээ', 'та', 'бе', 'де', 'аан', 'ийин',
+             'ыйнаан', 'боор', 'деп', 'на', 'не']
+assert not set(SEP_PARTICLES) & set(NOT_GLUED)
 _PART_RX = re.compile(rf'({_L}+(?:-{_L}+)*)\s+({"|".join(SEP_PARTICLES)})(?![\w-])')
 
 # Private-use marks left inside glued words until the end of the repair:
@@ -354,6 +364,10 @@ def token_class(tok, an, ru):
     return is_ru, is_tyv, covered
 
 
+# Words of their own that only look like a keyboard error (о/у/н instead of
+# ө/ү/ң): no restoration is suggested for them (decision of the author).
+NOT_KEYBOARD = {'анаа'}
+
 CATEGORIES = ['mixed_alphabet', 'alt_letters', 'abbr_affix',
               'keyboard_ou', 'keyboard_n', 'other']
 
@@ -368,6 +382,8 @@ def uncovered_category(tok, an):
         return 'alt_letters', norm if an.known(norm) else ''
     if ABBR_AFFIX_RX.match(tok):
         return 'abbr_affix', ''
+    if tok.lower() in NOT_KEYBOARD:
+        return 'other', ''
     r = an.restore_ou(tok)
     if r:
         return 'keyboard_ou', '|'.join(r)
