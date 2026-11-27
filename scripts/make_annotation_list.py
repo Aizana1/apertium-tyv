@@ -2,14 +2,18 @@
 """Frequency list of uncovered words (dev split) for manual annotation.
 
 Words are grouped case-insensitively (Дыр + дыр); the most frequent
-spelling is shown. For each word: a category hint, a suggested normative
-form, frequencies, one anonymised context and empty columns for the
-annotator. A random sample of rows is marked for a second annotator
-(inter-annotator agreement) and also written to a separate file without
-hints and without answers. Also prints how many coverage points the top-N
-words are worth.
+spelling is shown. Words that were glued by the tokenizer ("кижи дыр" ->
+"кижи-дыр", "ажы- тол" -> "ажы-тол") get rows of their own, with the
+original spelling in `written_as`.
 
-Categories and their meaning: notes/annotation_guidelines.md.
+Two annotation dimensions (see notes/annotation_guidelines.md):
+  category     what is wrong with the spelling (correct, keyboard_error, ...)
+  norm_status  whether the analyzer knows the normative form
+               (known / lexicon_gap / morph_gap); `known` is filled
+               automatically by scripts/fill_norm_status.py
+
+A random sample of rows is marked for a second annotator (IAA) and written
+to a separate file without hints, frequencies and answers.
 
 The output contains contexts from people's messages: write it OUTSIDE git.
 
@@ -31,12 +35,10 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tyvcov  # noqa: E402
 
-CATEGORIES = ['lexicon_gap', 'morph_gap', 'keyboard_error', 'particle_spacing',
-              'russian', 'proper_name', 'abbr_sms', 'typo', 'layout_hyphen']
+CATEGORIES = ['correct', 'keyboard_error', 'hyphen_spacing', 'typo', 'abbr_sms',
+              'layout_hyphen', 'russian', 'proper_name']
+NORM_STATUS = ['known', 'lexicon_gap', 'morph_gap']
 
-# Particles that the norm writes with a hyphen (дыр, ла, даа and their
-# harmony variants). Only a hint for the annotator.
-PARTICLES = set('дыр дир дур дүр тыр тир тур түр ла ле даа дээ таа тээ'.split())
 VOWELS = set('аеёиоуыэюяөүАЕЁИОУЫЭЮЯӨҮ')
 # pymorphy3 grammemes for names, surnames, patronymics, place names
 NAME_TAGS = {'Name', 'Surn', 'Patr', 'Geox'}
@@ -63,52 +65,53 @@ def sentence_initial(text, start):
     return i < 0 or text[i] in _SENT_END
 
 
-def context(text, tok, width=60):
-    i = tyvcov.find_token(text, tok)
-    if i < 0:
-        return ''
+def context(text, start, tok, shown, width=60):
+    """Window around text[start:start+len(tok)], the word shown as [shown]."""
+    i = start
     a, b = max(0, i - width), min(len(text), i + len(tok) + width)
     a = text.rfind(' ', 0, a) + 1 if a > 0 else 0
     b2 = text.find(' ', b)
     b = len(text) if b2 < 0 else b2
-    s = text[a:i] + f'[{tok}]' + text[i + len(tok):b]
+    s = text[a:i] + f'[{shown}]' + text[i + len(tok):b]
     return ('…' if a > 0 else '') + anonymise(s) + ('…' if b < len(text) else '')
 
 
 class WordStats:
     def __init__(self):
         self.spell = Counter()
+        self.written = Counter()       # original spelling of glued tokens
         self.cat = Counter()           # OfficialMedia / CommunityMedia
         self.slice = Counter()         # "category kind"
         self.noninitial = 0
         self.noninitial_cap = 0
-        self.layout = 0                # occurrences produced by dehyphenation fallback
-        self.occ = []                  # (source preference, text id, surface)
+        self.occ = []                  # (source preference, text id, start, surface, shown)
 
     @property
     def n(self):
         return sum(self.spell.values())
 
 
-def hint(tok, w, an, ru):
-    """Category hint (with '?'), checked in this order."""
+def hint(tok, w, glued, an, ru):
+    """Spelling-category hint (with '?'). Several hints joined by '+'."""
     low = tok.lower()
-    if low in PARTICLES:
-        return 'particle_spacing?'
-    if w.layout >= 0.5 * w.n:
+    cat, _ = tyvcov.uncovered_category(tok, an)
+    keyboard = cat in ('keyboard_ou', 'keyboard_n', 'alt_letters')
+    if glued == 'layout_hyphen':
         return 'layout_hyphen?'
+    if glued == 'hyphen_spacing':
+        return 'hyphen_spacing?+keyboard_error?' if keyboard else 'hyphen_spacing?'
+    if low in tyvcov.SEP_PARTICLES:  # a particle left alone (after a comma, at the start)
+        return 'hyphen_spacing?'
     if low in tyvcov.RU_FUNCTION_WORDS:
         return 'russian?'
-    cat, _ = tyvcov.uncovered_category(tok, an)
     if cat == 'abbr_affix' or (len(tok) >= 2 and tok.replace('-', '').isupper()) \
             or not any(c in VOWELS for c in low):
         return 'abbr_sms?'
-    keyboard = cat in ('keyboard_ou', 'keyboard_n', 'alt_letters')
     russian = ru.is_russian(tok)
     capitalised = tok[:1].isupper()
     if (w.noninitial >= 5 and w.noninitial_cap >= 0.8 * w.noninitial) or \
             (capitalised and russian and NAME_TAGS & set(ru.m.parse(low)[0].tag.grammemes)):
-        return 'keyboard_error?|proper_name?' if keyboard else 'proper_name?'
+        return 'proper_name?+keyboard_error?' if keyboard else 'proper_name?'
     if keyboard and russian:
         return 'keyboard_error?|russian?'
     if keyboard:
@@ -117,7 +120,7 @@ def hint(tok, w, an, ru):
         return 'russian?'
     if cat == 'mixed_alphabet':
         return 'typo?'
-    return ''  # lexicon_gap / morph_gap / typo: annotator decides
+    return 'correct?'
 
 
 def main():
@@ -140,7 +143,7 @@ def main():
     ru = tyvcov.RussianDetector()
 
     total = Counter()
-    words = defaultdict(WordStats)
+    words = defaultdict(WordStats)   # (lowercase word, glued kind or '') -> stats
     texts = {}
     with open(a.data, encoding='utf-8') as f:
         for line in f:
@@ -149,25 +152,27 @@ def main():
                 continue
             sl = f"{t['category']} {t['kind']}"
             pref = SOURCE_PREF[(t['category'], t['kind'])]
-            layout = Counter(t.get('layout_fallback', []))
+            marks = defaultdict(list)
+            for g, orig, kind in t.get('marks', []):
+                marks[g].append((orig, kind))
             text = t['text']
             for m in tyvcov.iter_tokens(text):
                 tok = m.group(0)
                 total[sl] += 1
                 total['all'] += 1
+                orig, kind = marks[tok].pop(0) if marks[tok] else (tok, '')
                 if an.known(tok):
                     continue
-                w = words[tok.lower()]
+                w = words[(tok.lower(), kind)]
                 w.spell[tok] += 1
+                if kind:
+                    w.written[orig] += 1
                 w.cat[t['category']] += 1
                 w.slice[sl] += 1
-                if layout[tok] > 0:
-                    w.layout += 1
-                    layout[tok] -= 1
                 if not sentence_initial(text, m.start()):
                     w.noninitial += 1
                     w.noninitial_cap += tok[:1].isupper()
-                w.occ.append((pref, t['id'], tok))
+                w.occ.append((pref, t['id'], m.start(), tok, orig))
                 texts[t['id']] = text
 
     keys = sorted(words, key=lambda k: (-words[k].n, k))
@@ -180,18 +185,21 @@ def main():
         spell = w.spell.most_common()
         tok = spell[0][0]
         _, sug = tyvcov.uncovered_category(tok, an)
-        best = min(p for p, _, _ in w.occ)
-        _, tid, surf = rng.choice([o for o in w.occ if o[0] == best])
+        if k[1] == 'hyphen_spacing' and not sug:
+            sug = tok  # the glued form itself is the normative spelling candidate
+        best = min(o[0] for o in w.occ)
+        _, tid, start, surf, shown = rng.choice([o for o in w.occ if o[0] == best])
         rows.append({
             'rank': rank, 'word': tok,
+            'written_as': ', '.join(f'{s} ({c})' for s, c in w.written.most_common(3)),
             'other_spellings': ', '.join(f'{s} ({c})' for s, c in spell[1:4]),
             'freq': w.n, 'freq_official': w.cat['OfficialMedia'],
             'freq_community': w.cat['CommunityMedia'],
             'pct_of_dev_tokens': f"{100 * w.n / total['all']:.3f}",
-            'hint': hint(tok, w, an, ru), 'suggested_form': sug,
-            'example': context(texts[tid], surf),
+            'hint': hint(tok, w, k[1], an, ru), 'suggested_form': sug,
+            'example': context(texts[tid], start, surf, shown),
             'iaa_sample': '',
-            'category': '', 'normative_form': '', 'comment': '',
+            'category': '', 'normative_form': '', 'norm_status': '', 'comment': '',
         })
 
     # ---- IAA sample: random rows, shuffled order, no hints, no answers
@@ -205,18 +213,22 @@ def main():
         w.writeheader()
         w.writerows(rows)
     with open(a.iaa_out, 'w', encoding='utf-8-sig', newline='') as f:
-        fields = ['iaa_id', 'word', 'other_spellings', 'example', 'category', 'normative_form', 'comment']
+        fields = ['iaa_id', 'word', 'written_as', 'other_spellings', 'example',
+                  'category', 'normative_form', 'norm_status', 'comment']
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         for i in sample:
             r = rows[i]
-            w.writerow({'iaa_id': r['iaa_sample'], 'word': r['word'],
-                        'other_spellings': r['other_spellings'], 'example': r['example'],
-                        'category': '', 'normative_form': '', 'comment': ''})
+            written = ', '.join(s.rsplit(' (', 1)[0] for s in r['written_as'].split(', ')) if r['written_as'] else ''
+            w.writerow({'iaa_id': r['iaa_sample'], 'word': r['word'], 'written_as': written,
+                        'other_spellings': ', '.join(s.rsplit(' (', 1)[0] for s in r['other_spellings'].split(', ')) if r['other_spellings'] else '',
+                        'example': r['example'],
+                        'category': '', 'normative_form': '', 'norm_status': '', 'comment': ''})
     print(f'wrote {len(rows)} rows to {a.out}')
     print(f'wrote {len(sample)} rows to {a.iaa_out}')
-    print('categories: ' + ', '.join(CATEGORIES))
-    print('hints in top-{}: {}\n'.format(a.top, Counter(r['hint'] or '(none)' for r in rows).most_common()))
+    print('category: ' + ', '.join(CATEGORIES))
+    print('norm_status: ' + ', '.join(NORM_STATUS))
+    print('hints in top-{}: {}\n'.format(a.top, Counter(r['hint'] for r in rows).most_common()))
 
     # ---- Zipf: coverage points if the top-N words were covered
     hints = {}
@@ -224,8 +236,8 @@ def main():
     def lexical(k):
         if k not in hints:
             w = words[k]
-            hints[k] = hint(w.spell.most_common(1)[0][0], w, an, ru)
-        return hints[k] not in ('particle_spacing?', 'layout_hyphen?', 'russian?', 'keyboard_error?')
+            hints[k] = hint(w.spell.most_common(1)[0][0], w, k[1], an, ru)
+        return hints[k] in ('correct?', 'proper_name?', 'abbr_sms?', 'typo?')
 
     def gain(slice_, n, only=None):
         s = 0
@@ -238,7 +250,7 @@ def main():
     slices = ['all', 'CommunityMedia comment', 'OfficialMedia post']
     print('Прирост покрытия (п.п.), если покрыть топ-N непокрытых слов')
     print('| N | ' + ' | '.join(f'{s}: все' for s in slices) + ' | ' +
-          ' | '.join(f'{s}: лексика' for s in slices) + ' |')
+          ' | '.join(f'{s}: correct?/proper/abbr/typo' for s in slices) + ' |')
     print('|---' * (1 + 2 * len(slices)) + '|')
     for n in (10, 50, 100, 500, 1000, 5000):
         cells = [f'{gain(s, n):.1f}' for s in slices] + [f'{gain(s, n, lexical):.1f}' for s in slices]

@@ -86,41 +86,73 @@ def find_token(text, tok):
     return -1
 
 
-# ---------------------------------------------------------------- layout hyphens
+# ---------------------------------------------------------------- hyphen spacing
 
-# "команда- зы", "Эртем- чырыдыышкын": a hyphen glued to a word, then
-# whitespace (a line break in the original layout), then a lowercase word.
+# "команда- зы", "ажы- тол": a hyphen glued to a word, then whitespace,
+# then a lowercase word.
 _BREAK_RX = re.compile(rf'({_L}+(?:-{_L}+)*)-\s+([а-яёөүңӊҥѳɵұ]{_L}*(?:-{_L}+)*)')
 
+# Particles that the norm writes with a hyphen. Written separately
+# ("кижи дыр", "ол ла") they are glued to the previous word and marked.
+# Not included: тур/түр (auxiliary verb тур-), деп (written separately).
+SEP_PARTICLES = ['дыр', 'дир', 'дур', 'дүр', 'тыр', 'тир',
+                 'ла', 'ле', 'даа', 'дээ', 'таа', 'тээ']
+_PART_RX = re.compile(rf'({_L}+(?:-{_L}+)*)\s+({"|".join(SEP_PARTICLES)})(?![\w-])')
 
-def dehyphenate(text, known):
-    """Repair layout line breaks "X- Y".
+# Private-use marks left inside glued words until the end of the repair:
+_M_HYPH = '\ue000'   # "X- Y"  -> "X-Y"  (hyphen_spacing)
+_M_JOIN = '\ue001'   # "X- Y"  -> "XY"   (layout_hyphen)
+_M_PART = '\ue002'   # "X ла"  -> "X-ла" (hyphen_spacing)
+_MARKS = _M_HYPH + _M_JOIN + _M_PART
+_LM = rf'[\u0400-\u04FF\u0275\u019Fa-zA-Z{_MARKS}]'
+_TOKEN_M_RX = re.compile(rf'{_LM}+(?:-{_LM}+)*')
 
-    known(word) -> bool says whether a word is in the dictionary (Tuvan
-    analyzer or Russian pymorphy). XY known -> XY; X-Y known -> X-Y;
-    neither -> X-Y, and the token is reported as a layout_hyphen candidate.
-    Returns (text, Counter of decisions, list of fallback tokens).
+
+def _strip_marks(s):
+    return s.translate({ord(c): None for c in _MARKS})
+
+
+def fix_hyphen_spacing(text, known):
+    """Glue "X- Y" and "X дыр/ла/ле/даа…" into one word, with a mark.
+
+    "X- Y": XY known to the dictionary (Tuvan analyzer or pymorphy) -> XY,
+    marked layout_hyphen (a line break inside a word: "команда- зы");
+    otherwise X-Y, marked hyphen_spacing ("ажы- тол", "шагда- ла").
+    "X particle" -> X-particle, marked hyphen_spacing.
+
+    Returns (text, marks, stats); marks is a list of
+    [glued token, original spelling, type].
     """
     from collections import Counter
     stats = Counter()
-    fallback = []
 
-    def fix(m):
+    def brk(m):
         x, y = m.group(1), m.group(2)
-        if known(x + y):
-            stats['joined'] += 1
-            return x + y
-        stats['hyphen_known' if known(x + '-' + y) else 'hyphen_fallback'] += 1
-        if not known(x + '-' + y):
-            fallback.append(x + '-' + y)
-        return x + '-' + y
+        if known(_strip_marks(x + y)):
+            stats['layout_hyphen'] += 1
+            return x + _M_JOIN + y
+        stats['hyphen_space'] += 1
+        return x + _M_HYPH + '-' + y
 
-    for _ in range(3):  # chains: "ажыл- ижи- биле"
-        new = _BREAK_RX.sub(fix, text)
+    def part(m):
+        stats['particle_' + m.group(2)] += 1
+        return m.group(1) + _M_PART + '-' + m.group(2)
+
+    for _ in range(4):  # chains: "ажыл- ижи- биле", "кижи ла дыр"
+        new = _PART_RX.sub(part, _BREAK_RX.sub(brk, text))
         if new == text:
             break
         text = new
-    return text, stats, fallback
+
+    marks = []
+    for m in _TOKEN_M_RX.finditer(text):
+        tok = m.group(0)
+        if not any(c in _MARKS for c in tok):
+            continue
+        orig = tok.replace(_M_HYPH + '-', '- ').replace(_M_JOIN, '- ').replace(_M_PART + '-', ' ')
+        kind = 'hyphen_spacing' if (_M_HYPH in tok or _M_PART in tok) else 'layout_hyphen'
+        marks.append([_strip_marks(tok), orig, kind])
+    return _strip_marks(text), marks, stats
 
 
 def is_mixed(tok):
@@ -194,15 +226,70 @@ class Analyzer:
             out.extend(a for a, _ in self.strict.lookup(v))
         return tuple(dict.fromkeys(out))
 
-    def known(self, tok):
+    def known_whole(self, tok):
         return bool(self.analyses(tok))
 
+    @staticmethod
+    def _pieces(tok):
+        """All ways to cut tok at hyphens: [('кижи', '-даа'), ...].
+
+        The first piece has no hyphen; every later piece keeps its leading
+        hyphen, because clitics are lexc entries of their own: -даа, -ла,
+        -ле, -на, -не, -дыр/-дир/…, -биле. This is how lt-proc segments
+        "кижи-даа" into ^кижи$ ^-даа/даа<mod>$.
+        """
+        parts = tok.split('-')
+        n = len(parts)
+        out = []
+
+        def rec(i, acc):
+            if i == n:
+                out.append(tuple(acc))
+                return
+            for j in range(i + 1, n + 1):
+                piece = '-'.join(parts[i:j])
+                rec(j, acc + [piece if i == 0 else '-' + piece])
+        if n <= 6:
+            rec(0, [])
+        return out
+
     @lru_cache(maxsize=None)
-    def _restore(self, which, tok):
+    def known(self, tok):
+        """Covered as a whole word, or as word + hyphenated clitics."""
+        if self.known_whole(tok):
+            return True
+        if '-' not in tok.strip('-'):
+            return False
+        return any(len(p) > 1 and all(self.known_whole(x) for x in p) for p in self._pieces(tok))
+
+    @lru_cache(maxsize=None)
+    def _restore_whole(self, which, tok):
         fst = self.ou if which == 'ou' else self.full
         out = set()
         for v in case_variants(tok):
             out.update(o for o, _ in fst.lookup(v))
+        return out
+
+    @lru_cache(maxsize=None)
+    def _restore(self, which, tok):
+        """Normative spellings of tok after о/у(/н) -> ө/ү(/ң), whole word or
+        piece by piece (кижинин-даа -> кижиниң-даа)."""
+        out = set(self._restore_whole(which, tok))
+        if '-' in tok.strip('-'):
+            for p in self._pieces(tok):
+                if len(p) < 2:
+                    continue
+                options = []
+                for x in p:
+                    opts = {x} if self.known_whole(x) else self._restore_whole(which, x)
+                    if not opts:
+                        break
+                    options.append(sorted(opts)[:5])
+                else:
+                    combos = ['']
+                    for opts in options:
+                        combos = [c + o for c in combos for o in opts][:20]
+                    out.update(combos)
         out.discard(tok)
         for v in case_variants(tok):
             out.discard(v)

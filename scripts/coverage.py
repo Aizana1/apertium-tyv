@@ -30,19 +30,21 @@ class Acc:
         self.texts = 0
         self.tok = self.cov = 0
         self.cov_parts = 0  # hyphenated token counted if all parts are known
+        self.glued = 0      # tokens glued from "X- Y" / "X дыр" (hyphen_spacing)
         self.tok_noru = self.cov_noru = 0
         self.cat = Counter()
 
     def row(self, name):
         pct = lambda a, b: f'{100 * a / b:.1f}' if b else '–'
         cells = [name, f'{self.texts:,}', f'{self.tok:,}', pct(self.cov, self.tok),
-                 pct(self.cov_noru, self.tok_noru), pct(self.cov_parts, self.tok)]
+                 pct(self.cov_noru, self.tok_noru), pct(self.cov_parts, self.tok),
+                 pct(self.glued, self.tok)]
         cells += [pct(self.cat[c], self.tok) for c in tyvcov.CATEGORIES]
         return '| ' + ' | '.join(cells) + ' |'
 
 
 def header(first):
-    cols = [first, 'texts', 'tokens', 'cov %', 'cov без рус. %', 'cov по частям %'] + \
+    cols = [first, 'texts', 'tokens', 'cov %', 'cov без рус. %', 'cov по частям %', 'склеено %'] + \
            [CAT_SHORT[c] + ' %' for c in tyvcov.CATEGORIES]
     return '| ' + ' | '.join(cols) + ' |\n|' + '---|' * len(cols)
 
@@ -84,7 +86,11 @@ def main():
                     by['group'][t['group']], by['year'][str(t['year'])]]
             for acc in accs:
                 acc.texts += 1
+            glued = Counter(g for g, _, kind in t.get('marks', []) if kind == 'hyphen_spacing')
             for tok in tyvcov.tokenize(t['text']):
+                is_glued = glued[tok] > 0
+                if is_glued:
+                    glued[tok] -= 1
                 covered = an.known(tok)
                 is_ru = ru.is_russian(tok) and not covered
                 cat = None if covered else tyvcov.uncovered_category(tok, an)[0]
@@ -93,6 +99,7 @@ def main():
                     acc.tok += 1
                     acc.cov += covered
                     acc.cov_parts += parts
+                    acc.glued += is_glued
                     if not is_ru:
                         acc.tok_noru += 1
                         acc.cov_noru += covered
@@ -106,6 +113,8 @@ def main():
              (f', kind={a.kind}' if a.kind else ''), '',
              'Категории непокрытых токенов даны в % от всех токенов среза. '
              '«н/нг*» — верхняя оценка (бывают ложные совпадения, напр. диин→дииң). '
+             '«склеено» — токены, склеенные из «X- Y» или «X дыр/ла/даа» (hyphen_spacing; ошибка написания, '
+             'даже если склеенное слово покрыто). '
              '«cov по частям» — слово через дефис считается покрытым, если покрыта каждая часть '
              '(для сравнения с замером через lt-proc; основной показатель — cov).', '',
              header('срез'), total.row('**всего**')]

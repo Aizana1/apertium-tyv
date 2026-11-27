@@ -9,9 +9,13 @@ The output contains people's messages: write it OUTSIDE the git repository.
 Language labels depend on the analyzer, so they are computed once with the
 baseline analyzer and stored; later measurements reuse the same texts.
 
-Layout line breaks "X- Y" are repaired with the baseline analyzer and
-pymorphy (see tyvcov.dehyphenate); the repaired text is stored, so later
-analyzer versions see exactly the same tokens.
+"X- Y" and particles written separately ("кижи дыр") are glued into one
+word and marked (tyvcov.fix_hyphen_spacing); the decision XY vs X-Y uses
+the baseline analyzer and pymorphy. The repaired text and the marks are
+stored, so later analyzer versions see exactly the same tokens.
+
+The corpus is frozen once written: the script refuses to overwrite an
+existing corpus.jsonl without --force.
 
 Split: Tuvan texts only, 80/20 dev/test, by thread (a post together with
 its comments, so copy-pasted replies do not leak between dev and test),
@@ -57,6 +61,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--test-frac', type=float, default=0.2)
+    ap.add_argument('--force', action='store_true', help='overwrite a frozen corpus.jsonl')
     a = ap.parse_args()
 
     out = os.path.abspath(a.out)
@@ -64,6 +69,8 @@ def main():
     if out == repo or out.startswith(repo + os.sep):
         sys.exit('Refusing to write corpus data inside the git repository: ' + out)
     os.makedirs(out, exist_ok=True)
+    if os.path.exists(os.path.join(out, 'corpus.jsonl')) and not a.force:
+        sys.exit('corpus.jsonl exists and the baseline is frozen; use --force only on purpose.')
 
     print('loading analyzer', a.analyzer, file=sys.stderr)
     an = tyvcov.Analyzer(a.analyzer)
@@ -86,8 +93,8 @@ def main():
         seen.add(key)
         raw = row['post_text'] if kind == 'post' else row['comment_text']
         text = tyvcov.clean(raw or '')
-        text, dh, fallback = tyvcov.dehyphenate(text, known)
-        stats.update({f'dehyphen_{k}': v for k, v in dh.items()})
+        text, marks, hs = tyvcov.fix_hyphen_spacing(text, known)
+        stats.update({f'glue_{k}': v for k, v in hs.items()})
         stats['initials_skipped'] += len(tyvcov.INITIAL_RX.findall(text))
         toks = tyvcov.tokenize(text)
         if not toks:
@@ -105,7 +112,7 @@ def main():
             'category': row['category'], 'group': row['group'], 'kind': kind,
             'post_id': row['post_id'], 'year': int(float(year)) if year else None,
             'lang': lang, 'n_tok': len(toks), 'n_ru': n_ru, 'n_tyv': n_tyv,
-            'split': None, 'layout_fallback': fallback, 'text': text,
+            'split': None, 'marks': marks, 'text': text,
         })
         stats[f'kept_{kind}'] += 1
         if len(texts) % 20000 == 0:
