@@ -23,7 +23,7 @@ _MENTION = re.compile(r'\[(id|club|public|event)\d+\|([^\]]*)\]')
 # Invisible characters inside words: soft hyphen (newspaper layout in Шын
 # posts: орду\xadзун\xadга), zero-width (non-)joiners/space, BOM,
 # combining acute accent.
-_INVISIBLE = re.compile('[­​‌‍⁠﻿́]')
+_INVISIBLE = re.compile('[\u00ad\u200b\u200c\u200d\u2060\ufeff\u0301]')
 
 
 def clean(text):
@@ -46,29 +46,81 @@ TYV_LETTERS = set('өүңӨҮҢ')
 ALT_LETTERS = {'ӊ': 'ң', 'Ӊ': 'Ң', 'ҥ': 'ң', 'Ҥ': 'Ң',
                'ѳ': 'ө', 'Ѳ': 'Ө', 'ɵ': 'ө', 'Ɵ': 'Ө',
                'ұ': 'ү', 'Ұ': 'Ү'}
-_L = r'[Ѐ-ӿɵƟa-zA-Z]'
+_L = r'[\u0400-\u04FF\u0275\u019Fa-zA-Z]'
 # A number with a hyphenated affix (18-те, 1-ги, 2025-ке) is one token:
 # the analyzer handles it (NUM-DIGIT in lexc).
 TOKEN_RX = re.compile(rf'\d+(?:-{_L}+)+|{_L}+(?:-{_L}+)*')
-_CYR = re.compile(r'[Ѐ-ӿ]')
+_CYR = re.compile(r'[\u0400-\u04FF]')
 _LAT = re.compile(r'[a-zA-Z]')
 ABBR_AFFIX_RX = re.compile(r'^[А-ЯЁӨҮҢ]{2,}-?[а-яёөүң]+$')
 
 
+INITIAL_RX = re.compile(r'(?<![\w.])[А-ЯЁӨҮҢ]\.')
+
+
+def _is_initial(text, m):
+    """One capital letter followed by a full stop: initials (Э.Б. Салзынмаа)."""
+    tok = m.group(0)
+    return len(tok) == 1 and tok.isupper() and text[m.end():m.end() + 1] == '.'
+
+
+def iter_tokens(text):
+    """Token matches: Cyrillic words (incl. ө ү ң and alternative letters)
+    with internal hyphens, plus number+affix tokens (18-те). Tokens that mix
+    Cyrillic and Latin are kept whole (counted as "mixed alphabet"). Pure
+    Latin tokens and initials (С.К.) are skipped."""
+    for m in TOKEN_RX.finditer(text):
+        if _CYR.search(m.group(0)) and not _is_initial(text, m):
+            yield m
+
+
 def tokenize(text):
-    """Cyrillic tokens (incl. ө ү ң and their alternative letters) with
-    internal hyphens, plus number+affix tokens (18-те). Tokens that mix
-    Cyrillic and Latin are kept whole (to count them as "mixed alphabet");
-    pure Latin tokens are dropped."""
-    return [t for t in TOKEN_RX.findall(text) if _CYR.search(t)]
+    return [m.group(0) for m in iter_tokens(text)]
 
 
 def find_token(text, tok):
     """Position of tok in text as a whole token (not inside a longer word)."""
-    for m in TOKEN_RX.finditer(text):
+    for m in iter_tokens(text):
         if m.group(0) == tok:
             return m.start()
     return -1
+
+
+# ---------------------------------------------------------------- layout hyphens
+
+# "команда- зы", "Эртем- чырыдыышкын": a hyphen glued to a word, then
+# whitespace (a line break in the original layout), then a lowercase word.
+_BREAK_RX = re.compile(rf'({_L}+(?:-{_L}+)*)-\s+([а-яёөүңӊҥѳɵұ]{_L}*(?:-{_L}+)*)')
+
+
+def dehyphenate(text, known):
+    """Repair layout line breaks "X- Y".
+
+    known(word) -> bool says whether a word is in the dictionary (Tuvan
+    analyzer or Russian pymorphy). XY known -> XY; X-Y known -> X-Y;
+    neither -> X-Y, and the token is reported as a layout_hyphen candidate.
+    Returns (text, Counter of decisions, list of fallback tokens).
+    """
+    from collections import Counter
+    stats = Counter()
+    fallback = []
+
+    def fix(m):
+        x, y = m.group(1), m.group(2)
+        if known(x + y):
+            stats['joined'] += 1
+            return x + y
+        stats['hyphen_known' if known(x + '-' + y) else 'hyphen_fallback'] += 1
+        if not known(x + '-' + y):
+            fallback.append(x + '-' + y)
+        return x + '-' + y
+
+    for _ in range(3):  # chains: "ажыл- ижи- биле"
+        new = _BREAK_RX.sub(fix, text)
+        if new == text:
+            break
+        text = new
+    return text, stats, fallback
 
 
 def is_mixed(tok):

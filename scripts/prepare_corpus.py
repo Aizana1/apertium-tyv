@@ -9,9 +9,14 @@ The output contains people's messages: write it OUTSIDE the git repository.
 Language labels depend on the analyzer, so they are computed once with the
 baseline analyzer and stored; later measurements reuse the same texts.
 
+Layout line breaks "X- Y" are repaired with the baseline analyzer and
+pymorphy (see tyvcov.dehyphenate); the repaired text is stored, so later
+analyzer versions see exactly the same tokens.
+
 Split: Tuvan texts only, 80/20 dev/test, by thread (a post together with
 its comments, so copy-pasted replies do not leak between dev and test),
-stratified by category, fixed seed.
+stratified by category, by a seeded hash of the thread key (stable when
+a few texts change).
 
 Usage:
   .venv/bin/python scripts/prepare_corpus.py \
@@ -22,7 +27,7 @@ import argparse
 import csv
 import json
 import os
-import random
+import hashlib
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -64,6 +69,9 @@ def main():
     an = tyvcov.Analyzer(a.analyzer)
     ru = tyvcov.RussianDetector()
 
+    def known(w):
+        return an.known(w) or (not tyvcov.has_tyv_letters(w) and ru.m.word_is_known(w.lower()))
+
     stats = Counter()
     seen = set()
     texts = []
@@ -78,6 +86,9 @@ def main():
         seen.add(key)
         raw = row['post_text'] if kind == 'post' else row['comment_text']
         text = tyvcov.clean(raw or '')
+        text, dh, fallback = tyvcov.dehyphenate(text, known)
+        stats.update({f'dehyphen_{k}': v for k, v in dh.items()})
+        stats['initials_skipped'] += len(tyvcov.INITIAL_RX.findall(text))
         toks = tyvcov.tokenize(text)
         if not toks:
             stats[f'no_tokens_{kind}'] += 1
@@ -94,7 +105,7 @@ def main():
             'category': row['category'], 'group': row['group'], 'kind': kind,
             'post_id': row['post_id'], 'year': int(float(year)) if year else None,
             'lang': lang, 'n_tok': len(toks), 'n_ru': n_ru, 'n_tyv': n_tyv,
-            'split': None, 'text': text,
+            'split': None, 'layout_fallback': fallback, 'text': text,
         })
         stats[f'kept_{kind}'] += 1
         if len(texts) % 20000 == 0:
@@ -105,11 +116,15 @@ def main():
     for t in texts:
         if t['lang'] == 'tyv':
             threads[t['category']].add((t['group'], t['post_id']))
-    rng = random.Random(a.seed)
+    # Stable split: threads ordered by a seeded hash of their key, the first
+    # test_frac of each category go to test. Adding or removing a few texts
+    # moves only the threads near the cut-off, not the whole split.
+    def h(th):
+        return hashlib.sha1(f'{a.seed}:{th[0]}:{th[1]}'.encode()).hexdigest()
+
     test_threads = set()
     for cat in sorted(threads):
-        th = sorted(threads[cat])
-        rng.shuffle(th)
+        th = sorted(threads[cat], key=h)
         test_threads.update(th[:round(len(th) * a.test_frac)])
     for t in texts:
         if t['lang'] == 'tyv':
