@@ -18,8 +18,12 @@ Usage:
       ../apertium-tyv-data/annotation_iaa100.csv [--show-disagreements]
 """
 import argparse
-import csv
+import os
+import sys
 from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tyvcov  # noqa: E402
 
 CATEGORIES = ['correct', 'keyboard_error', 'hyphen_spacing', 'typo', 'abbr_sms',
               'layout_hyphen', 'russian', 'proper_name']
@@ -59,8 +63,7 @@ def fmt(po, k):
 
 
 def read(path):
-    with open(path, encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+    return tyvcov.read_csv(path)[1]  # ',' or ';'
 
 
 def main():

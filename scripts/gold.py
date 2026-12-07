@@ -32,7 +32,6 @@ import json
 import os
 import random
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -170,13 +169,12 @@ def cmd_sample(a):
 # ---------------------------------------------------------------- fill
 
 def read_rows(path):
-    with open(path, encoding='utf-8-sig', newline='') as f:
-        r = csv.DictReader(f)
-        return r.fieldnames, list(r)
+    fields, rows, _ = tyvcov.read_csv(path)  # ',' or ';'
+    return fields, rows
 
 
 def cmd_fill(a):
-    fields, rows = read_rows(a.file)
+    fields, rows, delim = tyvcov.read_csv(a.file)
     todo = [r for r in rows if r['intended_form'].strip()]
     res = lt_proc(a.bin, [r['intended_form'].strip() for r in todo])
     n = 0
@@ -187,11 +185,7 @@ def cmd_fill(a):
             r['intended_analyses_038f717'] = ' + '.join(f'^{s}/' + '/'.join(an) + '$' for s, an in lus)
             print(f"  {r['gold_id']}: «{r['intended_form']}» = {len(lus)} единиц lt-proc, проверь")
         n += 1
-    shutil.copyfile(a.file, a.file + '.bak')
-    with open(a.file, 'w', encoding='utf-8-sig', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
+    tyvcov.write_csv(a.file, fields, rows, delim)  # keeps .bak and the delimiter
     print(f'filled intended_analyses_038f717 for {n} rows')
 
 

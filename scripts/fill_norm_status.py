@@ -11,59 +11,100 @@ lexicon_gap/morph_gap, but the analyzer knows the form) are listed.
 Use the ORIGINAL analyzer (038f717), so `known` means "known before this
 project", whatever happens to lexc later.
 
-The file is rewritten in place; the previous version is kept as *.bak.
+The file is rewritten in place with the same delimiter (',' or ';', as the
+editor saved it); the previous version is kept as *.bak.
+
+--from TODO: first copy `norm_status` from a todo file (made from this
+file, matched by `rank`) into rows where it is still empty. Only
+norm_status is taken from the todo file; fix everything else in the main
+file. Rows where both files have different values are listed, not changed.
+
+--todo OUT: after filling, write the rows still waiting for
+lexicon_gap/morph_gap to OUT (for annotation).
 
 Usage:
   .venv/bin/python scripts/fill_norm_status.py ../apertium-tyv-data/annotation_top500.csv \
-      --analyzer ../apertium-tyv-038f717/tyv.automorf.hfst
+      [--from ../apertium-tyv-data/annotation_top500_norm_todo.csv] \
+      [--todo ../apertium-tyv-data/annotation_top500_norm_todo.csv]
 """
 import argparse
-import csv
 import os
-import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tyvcov  # noqa: E402
 
 
+TODO_FIELDS = ['rank', 'word', 'written_as', 'freq', 'category', 'normative_form',
+               'norm_status', 'comment', 'example']
+STATUSES = {'known', 'lexicon_gap', 'morph_gap'}
+
+
+def labels(cat):
+    return [x.strip() for x in cat.split('+') if x.strip()]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('file')
     ap.add_argument('--analyzer', default='../apertium-tyv-038f717/tyv.automorf.hfst')
+    ap.add_argument('--from', dest='src', help='todo file to take norm_status from (by rank)')
+    ap.add_argument('--todo', help='write rows still waiting for lexicon_gap/morph_gap here')
+    ap.add_argument('--dry-run', action='store_true', help='report only, do not write')
     a = ap.parse_args()
 
-    an = tyvcov.Analyzer(a.analyzer)
-    with open(a.file, encoding='utf-8-sig', newline='') as f:
-        reader = csv.DictReader(f)
-        fields = reader.fieldnames
-        rows = list(reader)
+    fields, rows, delim = tyvcov.read_csv(a.file)
+    key_col = 'rank' if 'rank' in fields else 'iaa_id'
 
-    filled = conflicts = todo = 0
+    if a.src:
+        _, src, _ = tyvcov.read_csv(a.src)
+        by_key = {r[key_col].strip(): r for r in rows}
+        taken = 0
+        for s in src:
+            v = s.get('norm_status', '').strip()
+            r = by_key.get(s[key_col].strip())
+            if not v:
+                continue
+            if r is None:
+                print(f'  --from: {key_col} {s[key_col]} нет в основном файле')
+            elif r['word'] != s['word']:
+                print(f'  --from: {key_col} {s[key_col]}: слово «{s["word"]}» ≠ «{r["word"]}», пропущено')
+            elif v not in STATUSES:
+                print(f'  --from: {key_col} {s[key_col]} «{s["word"]}»: norm_status {v!r} не из списка')
+            elif not r['norm_status'].strip():
+                r['norm_status'] = v
+                taken += 1
+            elif r['norm_status'].strip() != v:
+                print(f'  --from: {key_col} {s[key_col]} «{s["word"]}»: в основном файле '
+                      f'{r["norm_status"]}, в todo {v}; оставлено как в основном')
+        print(f'из {a.src} перенесено norm_status: {taken}')
+
+    an = tyvcov.Analyzer(a.analyzer)
+    filled = conflicts = 0
+    todo = []
     for r in rows:
-        cat = r['category'].strip()
-        if not cat or cat == 'russian':
+        labs = labels(r['category'])
+        if not labs or 'russian' in labs:
             continue
         forms = [x.strip() for x in (r['normative_form'] or r['word']).split('|') if x.strip()]
         is_known = bool(forms) and all(an.known(x) for x in forms)
         status = r['norm_status'].strip()
-        key = r.get('rank') or r.get('iaa_id')
         if is_known and not status:
             r['norm_status'] = 'known'
             filled += 1
         elif is_known and status != 'known':
             conflicts += 1
-            print(f'  {key} {r["word"]}: размечено {status}, но анализатор знает {forms}')
+            print(f'  {r[key_col]} {r["word"]}: размечено {status}, но анализатор знает {forms}')
         elif not is_known and not status:
-            todo += 1
+            todo.append(r)
 
-    shutil.copyfile(a.file, a.file + '.bak')
-    with open(a.file, 'w', encoding='utf-8-sig', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
+    if not a.dry_run:
+        tyvcov.write_csv(a.file, fields, rows, delim)
+        if a.todo:
+            tyvcov.write_csv(a.todo, TODO_FIELDS,
+                             [{k: r.get(k, '') for k in TODO_FIELDS} for r in todo], delim)
     print(f'known заполнено: {filled}; противоречий: {conflicts}; '
-          f'ждут lexicon_gap/morph_gap: {todo}')
+          f'ждут lexicon_gap/morph_gap: {len(todo)}' + (' (dry run, файл не записан)' if a.dry_run else ''))
 
 
 if __name__ == '__main__':

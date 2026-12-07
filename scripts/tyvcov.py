@@ -4,6 +4,7 @@ Cleaning, tokenisation, Tuvan analyzer lookup, "keyboard" restoration
 (о/у/н -> ө/ү/ң) and Russian-word detection. Used by prepare_corpus.py
 and coverage.py.
 """
+import os
 import re
 from functools import lru_cache
 
@@ -391,3 +392,35 @@ def uncovered_category(tok, an):
     if r:
         return 'keyboard_n', '|'.join(r)
     return 'other', ''
+
+
+# ---------------------------------------------------------------- annotation CSV
+
+def read_csv(path):
+    """Read an annotation CSV saved by any editor: ',' or ';' as delimiter
+    (Excel and Numbers with a Russian locale save ';'), with or without BOM.
+    Returns (fieldnames, rows, delimiter)."""
+    import csv
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        header = f.readline()
+        delim = ';' if header.count(';') > header.count(',') else ','
+        f.seek(0)
+        r = csv.DictReader(f, delimiter=delim)
+        rows = list(r)
+        fields = r.fieldnames
+    bad = [i + 2 for i, row in enumerate(rows) if None in row or None in row.values()]
+    if bad:
+        raise SystemExit(f'{path}: wrong number of fields in lines {bad[:10]}')
+    return fields, rows, delim
+
+
+def write_csv(path, fields, rows, delim=','):
+    """Write rows back with the same delimiter; the old file is kept as .bak."""
+    import csv
+    import shutil
+    if os.path.exists(path):
+        shutil.copyfile(path, path + '.bak')
+    with open(path, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter=delim)
+        w.writeheader()
+        w.writerows(rows)
