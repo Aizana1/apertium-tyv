@@ -87,7 +87,9 @@ def main():
         if not labs or 'russian' in labs:
             continue
         forms = [x.strip() for x in (r['normative_form'] or r['word']).split('|') if x.strip()]
-        is_known = bool(forms) and all(an.known(x) for x in forms)
+        # several variants '|': all must be known; a form of several words
+        # ('чүве бе'): every word must be known
+        is_known = bool(forms) and all(an.known(w) for x in forms for w in x.split())
         status = r['norm_status'].strip()
         if is_known and not status:
             r['norm_status'] = 'known'
