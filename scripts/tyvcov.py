@@ -65,18 +65,56 @@ def _is_initial(text, m):
     return len(tok) == 1 and tok.isupper() and text[m.end():m.end() + 1] == '.'
 
 
-def iter_tokens(text):
+# Single letters and abbreviations of Russian words, excluded from the
+# measurement (decision of the author, 2026-12-10; guidelines, rule 11):
+# Russian one-letter words and abbreviations (г. = год/город, р. = рубль,
+# кв. = квартира, д. = дом, м = метр, т.д., п/п, № 123н, 4б). Tuvan
+# abbreviations (ш = шак, ч = чыл, х, др, тр) stay in the measurement.
+EXCLUDED_TOKENS = {'и', 'в', 'я', 'у', 'о', 'к',
+                   'с', 'р', 'т', 'г', 'кв', 'д', 'м', 'п', 'н', 'б'}
+
+
+def iter_tokens(text, all_tokens=False):
     """Token matches: Cyrillic words (incl. ө ү ң and alternative letters)
     with internal hyphens, plus number+affix tokens (18-те). Tokens that mix
     Cyrillic and Latin are kept whole (counted as "mixed alphabet"). Pure
-    Latin tokens and initials (С.К.) are skipped."""
+    Latin tokens and initials (С.К.) are skipped, and so are EXCLUDED_TOKENS
+    unless all_tokens (used for language detection)."""
     for m in TOKEN_RX.finditer(text):
-        if _CYR.search(m.group(0)) and not _is_initial(text, m):
+        tok = m.group(0)
+        if _CYR.search(tok) and not _is_initial(text, m) and \
+                (all_tokens or tok.lower() not in EXCLUDED_TOKENS):
             yield m
 
 
-def tokenize(text):
-    return [m.group(0) for m in iter_tokens(text)]
+def tokenize(text, all_tokens=False):
+    return [m.group(0) for m in iter_tokens(text, all_tokens)]
+
+
+# ---------------------------------------------------------------- decorative fonts
+
+# Letters people use instead of ө/ү/ң: keyboard errors, not decoration.
+_SUBSTITUTES = set('ӊӉҥҤѳѲɵƟұҰγΥυθΘꝊꝋ')
+
+
+def decorative_letters(text):
+    """(number, share) of letters inside Cyrillic words that are neither
+    Cyrillic, nor basic Latin, nor substitutes for ө/ү/ң: Coptic ⲧ, Greek ά,
+    mathematical 𝖆 and other "fancy font" characters."""
+    words = [w for w in text.split() if _CYR.search(w)]
+    n = sum(1 for w in words for c in w
+            if c.isalpha() and not '\u0400' <= c <= '\u04ff'
+            and not 'a' <= c.lower() <= 'z' and c not in _SUBSTITUTES)
+    return n, n / max(1, sum(len(w) for w in words))
+
+
+def is_decorative(text):
+    """Spam written in decorative fonts ("VK ЛУПА", "2022 чыл… ПАР" chains):
+    excluded from the measurement as a whole (decision of the author,
+    2026-12-10). The share condition keeps normal texts with one stylised
+    heading."""
+    n, share = decorative_letters(text)
+    return n >= 15 and share >= 0.05
 
 
 def find_token(text, tok):

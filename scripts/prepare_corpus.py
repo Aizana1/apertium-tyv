@@ -96,16 +96,21 @@ def main():
         text, marks, hs = tyvcov.fix_hyphen_spacing(text, known)
         stats.update({f'glue_{k}': v for k, v in hs.items()})
         stats['initials_skipped'] += len(tyvcov.INITIAL_RX.findall(text))
-        toks = tyvcov.tokenize(text)
-        if not toks:
+        all_toks = tyvcov.tokenize(text, all_tokens=True)
+        if not all_toks:
             stats[f'no_tokens_{kind}'] += 1
             continue
+        toks = tyvcov.tokenize(text)  # measured tokens (without EXCLUDED_TOKENS)
+        stats['excluded_tokens'] += len(all_toks) - len(toks)
         n_ru = n_tyv = 0
-        for t in toks:
+        for t in all_toks:
             is_ru, is_tyv, _ = tyvcov.token_class(t, an, ru)
             n_ru += is_ru
             n_tyv += is_tyv
         lang = 'tyv' if (n_tyv > n_ru or n_ru == 0) else 'ru'
+        if tyvcov.is_decorative(text):
+            lang = 'decorative'  # not measured, not in dev/test
+            stats[f'decorative_{kind}'] += 1
         year = row['post_year'] if kind == 'post' else row['comment_year']
         texts.append({
             'id': f"{row['group']}_{kind}_{key_id}",

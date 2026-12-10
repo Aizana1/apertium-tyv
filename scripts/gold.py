@@ -132,7 +132,7 @@ def cmd_sample(a):
             if start < 0:
                 continue
             cursor = start + len(surface)
-            if _CYR.search(surface):
+            if _CYR.search(surface) and surface.lower() not in tyvcov.EXCLUDED_TOKENS:
                 units[(t['category'], t['kind'])].append((i, start, surface, an))
 
     total = sum(len(v) for v in units.values())

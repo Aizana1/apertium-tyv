@@ -84,7 +84,7 @@ def main():
     todo = []
     for r in rows:
         labs = labels(r['category'])
-        if not labs or 'russian' in labs:
+        if not labs or 'russian' in labs or 'исключено из замера' in r.get('comment', ''):
             continue
         forms = [x.strip() for x in (r['normative_form'] or r['word']).split('|') if x.strip()]
         # several variants '|': all must be known; a form of several words
