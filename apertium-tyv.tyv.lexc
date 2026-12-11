@@ -758,13 +758,70 @@ V-NONFINITE-REGULAR_NEGATIVE ;
 
 V-NONFINITE-IRREGULAR_NEGATIVE-IR ;
 
+! added: social-media — generator-only copies for the derived stem <perf> (V-DER).
+! Same as V-COMMON etc., minus the entries whose tags coincide with normative forms:
+!   <perf><aor>  -ыптыр  (normative -ыптар, V-FINITE-REGULAR_NEGATIVE)
+!   <perf><ifi>  -ывытты (normative -ыпты,  V-FINITE-REGULAR_NEGATIVE)
+!   <perf><gna_perf> -ыптып (normative -ыпкаш, V-NONFINITE-REGULAR_NEGATIVE-COMMON)
+! <neg> branches point to the original lexicons (no collisions there).
+
+LEXICON V-COMMON-PERFDER
+
+V-FINITE-IRREGULAR_NEGATIVE-IR-PERFDER ;
+
+V-FINITE-REGULAR_NEGATIVE-PERFDER ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE-PERFDER ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-IRREGULAR_NEGATIVE-IR ;
+
+LEXICON V-FINITE-IRREGULAR_NEGATIVE-IR-PERFDER
+
+%<neg%>%<aor%>:%>%{B%}%{A%}с V-PERS-S1 ;
+%<aor%>%<evid%>:%>%{I%}р%-д%{I%}р V-PERS-S1 ;
+
+LEXICON V-FINITE-REGULAR_NEGATIVE-PERFDER
+
+%<past%>:%>%{g%}%{A%}н V-PERS-S1 ;
+%<past%>%<evid%>:%>%{g%}%{A%}н%>%{D%}%{I%}р V-PERS-S1 ;
+%<unac%>:%>%{g%}%{A%}л%{A%}к V-PERS-S2 ;
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ;
+%<emph%>:%>%{J%}%{I%}к V-PERS-S1 ;
+%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ;
+
+LEXICON V-NONFINITE-REGULAR_NEGATIVE-PERFDER
+
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER ;
+IMPERATIVE ;
+
+LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER
+
+%<gpr_past%>:%>%{g%}%{A%}н # ;
+%<gpr_like%>:%>%{g%}%{A%}нз%{I%}г # ;
+%<ger_past%>:%>%{g%}%{A%}ш SUBST ;
+%<ger_past%>:%>%{g%}%{A%}н SUBST ;
+%<perf%>%<ger_perf%>:%>%{i%}п%>%{g%}%{A%}н SUBST ;
+%<prc_impf%>:%>%{E%} # ;
+%<prc_cond%>:%>%{Z%} V-PERS-COND ;
+%<gna_cond%>:%>%{Z%} V-PERS-COND ;
+%<gna_mod%>:%>%{G%}%{I%}% дег # ;
+%<gna_after%>:%>%{g%}%{A%}л%{A%} # ;
+%<gna_still%>:%>%{B%}%{I%}шаан # ;
+%<gna_unac%>:%>%{g%}%{A%}л%{A%}кт%{A%} # ;
+%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш # ;
+%<gna_lim%>:%>%{G%}%{I%}же V-PERS-LIM ;
+%<opt%>:%>%{G%}%{A%}й V-PERS-S1 ;
+
 LEXICON V-DER
 
 %<coop%>:%>%{i%}ш V-COMMON ;
 %<cess%>:%>%{B%}%{A%}ст%{A%} V-COMMON ;  ! FIXME: check
 %<iter%>:%>%{G%}%{I%}л%{A%} V-COMMON ; ! FIXME: check
 %<des%>:%>%{i%}кс%{A%} V-COMMON ; ! FIXME: check
-%<perf%>:%>%{i%}п%{y%}т V-COMMON ; ! ""
+%<perf%>:%>%{i%}п%{y%}т V-COMMON ; ! "" ! Dir/LR ! changed: social-media — analysis only; the generator uses the V-COMMON-PERFDER copy below
+%<perf%>:%>%{i%}п%{y%}т V-COMMON-PERFDER ; ! Dir/RL ! added: social-media — derived stem -ывут-/-ыпт- without forms that duplicate normative <perf><aor>, <perf><ifi>, <gna_perf>
 
 LEXICON V-IV
 
