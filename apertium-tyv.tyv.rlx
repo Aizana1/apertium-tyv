@@ -100,6 +100,9 @@ LIST Bol = ("бол" v iv) ;
 LIST Bar = ("бар" adj) ;
 LIST Beer = "бээр" ;
 
+# added: social-media — particle диин (< -дир + ийин, §503) vs noun диин "белка"
+LIST Diin/Mod = ("диин" mod) ;
+
 ###############################################################################
 
 SET Gpr = Gpr/Aor | Gpr/Past ; 
@@ -127,10 +130,21 @@ SET Name = Ant | Cog | Pat ;
 SET Copula = Cop | Bol ; 
 
 SET ABL-POST = Beer ;
+# added: social-media — a word that can head a clause predicate
+SET Pred = V | A | Adv | Nominal | Cop | Mod | Post ;
+# added: social-media — Pred readings that are not only modifiers (attr, gen, det, num)
+SET PredHead = Pred - Det - Gen - Num - Attr ;
 
 ###############################################################################
 
 SECTION
+
+# added: social-media — диин at the end of a clause, right after the predicate,
+# is the particle, not the noun "белка": "Кончуг багай чүве диин." Must come
+# before SELECT SUB:* Cop IF (1 EOS), which would otherwise pick диин<n>+э<cop>.
+# The left word needs a reading that is not only a modifier: after a genitive
+# ("Кызылдың диин.") диин stays ambiguous. Unknown left words do not count.
+REMOVE N IF (0 Diin/Mod) (1 EOS OR Punct) (-1 PredHead) ;
 
 REMOVE Gpr IF (1 EOS) ; 
  ## Ол сеңээ бүзүрээр.

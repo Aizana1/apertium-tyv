@@ -1255,6 +1255,12 @@ LEXICON Miscellaneous
 
 эвеспе%<mod%>:эвеспе # ; ! ""
 
+! added: social-media — step 4, batch 1 (draft, not reviewed)
+диин%<mod%>:диин # ; ! "" ! added: social-media — < -дир + ийин, ср. дуйн < дур + ийин (Исхаков–Пальмбах §503); сплавленные частицы — отдельные слова, как ыйнаан §502
+диин%<mod%>:дийин # ; ! Dir/LR ! added: social-media — variant spelling (author): stable, occurs in edited texts
+ийин%<mod%>:ийин # ; ! "" ! added: social-media — частица смягчения (§502)
+дуйн%<mod%>:дуйн # ; ! "" ! added: social-media — < дур + ийин (§503)
+
 LEXICON Conjunctions
 
 база:база CC ; ! "и" [и тоже]
@@ -5879,6 +5885,11 @@ LEXICON Nouns
 КХН:КХН%{э%} N7 ; ! ""
 СПИД:СПИД%{э%} N7 ; ! ""
 
+! added: social-media — step 4, batch 1 (draft, not reviewed)
+ада%-чурт:ада%-чурт N1 ; ! "" ! added: social-media
+хеп:хеп N1 ; ! "" ! added: social-media
+диин:диин N1 ; ! "белка" ! added: social-media
+
 LEXICON ProperNouns 
 
 Азия:Азия NP-TOP ; ! ""
@@ -10187,6 +10198,10 @@ Xaнды:Xaнды NP-ANT-F ; ! ""
 
 
 
+! added: social-media — step 4, batch 1 (draft, not reviewed)
+Тожу:Тожу NP-TOP ; ! "" ! added: social-media
+Бай%-Тайга:Бай%-Тайга NP-TOP ; ! "" ! added: social-media
+
 LEXICON Adjectives 
 
 
@@ -12014,6 +12029,9 @@ LEXICON Adverbs
 ында%-мында:ында%-мында  ADV ; ! "там и тут"
 ында%-хаая:ында%-хаая  ADV ; ! "редко"
 
+
+! added: social-media — step 4, batch 1 (draft, not reviewed)
+анаа:анаа ADV ; ! "" ! added: social-media — adverb (author)
 
 LEXICON Verbs
 
