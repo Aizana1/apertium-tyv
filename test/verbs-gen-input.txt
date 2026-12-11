@@ -124,7 +124,7 @@
 ^олур<vaux><prc_impf>$
 ^тай<v><iv><prc_impf>$
 # Form in -IптAр
-^четтик<v><iv><perf><p3><sg>$
+^четтик<v><iv><perf><aor><p3><sg>$
 # Imperative -AAлI
 ^саг<v><tv><imp><p1><du>$
 ^ал<v><tv><imp><p1><du>$

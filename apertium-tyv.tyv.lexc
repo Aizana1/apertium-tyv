@@ -109,6 +109,19 @@ Multichar_Symbols
 %<gna_after%>             ! -gAлA
 %<gna_still%>             ! -BIшаан
 
+! added: social-media — tags used in lexc but not declared before; meanings by the project author (notes/baseline.md)
+%<perf%>                  ! Perfective (законченный вид, §479): -(ы)вут, in speech -ыпт-
+%<des%>                   ! Desiderative -Iкса 'want to'
+%<unac%>                  ! -gAлAк 'not yet'
+%<gna_unac%>              ! -gAлAктA 'before, while not yet'
+%<gna_lim%>               ! -GIже 'until'
+%<gna_mod%>               ! -GI дег: probability or soft wish to do
+%<gpr_like%>              ! -gAнзIг: wish, dreamy tone
+%<gpr_perf%>              ! -Iпкы дег: 'such that can / is worth doing'
+%<ger_perf%>              ! -Iп-gAн: completed action
+%<pol%>                   ! +ам after imperative: soft imperative
+%<unk%>                   ! Proper noun of unknown type
+
 %<percent%>               ! Percent
 %<sent%>                  ! Sentence marker
 %<guio%>                  ! Hyphen
@@ -620,12 +633,12 @@ LEXICON V-FINITE-REGULAR_NEGATIVE
 %<unac%>:%>%{g%}%{A%}л%{A%}к V-PERS-S2 ;
 
 !! p.43
-%<perf%>:%>%{i%}пт%{A%}р V-PERS-S1 ; 
-%<perf%>:%>%{i%}пт%{A%}р V-PERS-S2 ;  ! Dir/LR 
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! changed: social-media — was %<perf%>; -ыптар = perfective + aorist (future: көрүптер 'посмотрит')
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ;  ! Dir/LR ! changed: social-media — was %<perf%>
 
-%<resu%>:%>%{J%}%{I%}к V-PERS-S1 ; 
+%<emph%>:%>%{J%}%{I%}к V-PERS-S1 ; ! changed: social-media — was %<resu%>; 'же': баржык мен 'я же ходил'
 
-%<ppi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! 
+%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! changed: social-media — was %<ppi%>; -ыпты = perfective + past -DI (көрүптү 'взглянул')
 
 LEXICON V-NONFINITE-REGULAR_NEGATIVE-AR
 

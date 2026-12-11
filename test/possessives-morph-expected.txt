@@ -664,7 +664,7 @@
 [/dMQKqKQpg-Gi]
 [dW3lqwVc6zaw#0] ^оолдарыңдан/оол<n><pl><px2sg><abl>$
 [/dW3lqwVc6zaw]
-[dYdf0ipKj84O#0] ^тевем/теве<n><px1sg><nom>/теп<v><tv><imp><p2><sg>+ам\<pol\>/теве<n><px1sg><nom>+э<cop><aor><p3><sg>$
+[dYdf0ipKj84O#0] ^тевем/теп<v><tv><imp><p2><sg>+ам<pol>/теве<n><px1sg><nom>/теве<n><px1sg><nom>+э<cop><aor><p3><sg>$
 [/dYdf0ipKj84O]
 [dZQFNtrrIdMU#0] ^аксының/аас<n><px3sp><gen>$
 [/dZQFNtrrIdMU]

@@ -104,8 +104,6 @@
 [/RNMiUecL-6bu]
 [S49SUgZ2EQsf#0] барар
 [/S49SUgZ2EQsf]
-[SgBlJvlwHHDL#0] #четтик
-[/SgBlJvlwHHDL]
 [SsU7bBzeGLjY#0] бердим
 [/SsU7bBzeGLjY]
 [TBTzM5JZXR9X#0] алыйн
@@ -210,6 +208,8 @@
 [/pZjXtg6ymH6y]
 [q3pzd6mstgy1#0] артып
 [/q3pzd6mstgy1]
+[qI41rtMaLX4o#0] четтииптир/четтииптер
+[/qI41rtMaLX4o]
 [rAKbuQWwS7GX#0] өер
 [/rAKbuQWwS7GX]
 [rVjezySuXrZA#0] куйзур

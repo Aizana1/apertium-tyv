@@ -14,7 +14,7 @@
 ^амыдыралдың/амыдырал<n><gen>$
 ^санаашкынындан/санаашкын<n><px3sp><abl>$
 ^чүъктүң/чүък<n><gen>$
-^чаржык/чар<v><tv><resu><p3><sg>$
+^чаржык/чар<v><tv><emph><p3><sg>$
 ^сөңневээн/сөңне<v><iv><neg><ger_past><nom>/сөңне<v><iv><neg><past><p3><sg>/сөңне<v><iv><neg><gpr_past>/сөңне<v><iv><neg><ger_past><nom>+э<cop><aor><p3><sg>$
 ^үнүң/үн<n><px2sg><nom>/үн<n><px2sg><nom>+э<cop><aor><p3><sg>$
 ^акшаларны/акша<n><pl><acc>$
@@ -209,7 +209,7 @@
 ^идигни/идиг<n><acc>$
 ^санаторийиниң/санаторий<n><px3sp><gen>$
 ^бөрттүг/бөрттүг<adj>/бөрттүг<adj>+э<cop><aor><p3><sg>$
-^адаптар/ада<v><tv><perf><p3><sg>$
+^адаптар/ада<v><tv><perf><aor><p3><sg>$
 ^хынныын/хын<n><gen><subst><acc>$
 ^Кеннивистиң/келин<n><px1pl><gen>$
 ^укталган/укталган<adj>/укталган<adj>+э<cop><aor><p3><sg>$
@@ -277,7 +277,7 @@
 ^соксаткаш/соксат<v><tv><gna_past>/соксат<v><tv><ger_past><nom>/соксат<v><tv><ger_past><nom>+э<cop><aor><p3><sg>$
 ^ырлаарының/ырла<v><tv><ger_aor><px3sp><gen>$
 ^чепсектери/чепсек<n><pl><px3sp><nom>/чепсек<n><pl><px3sp><nom>+э<cop><aor><p3><sg>$
-^аъттаныптым/аъттан<v><iv><ppi><p1><sg>$
+^аъттаныптым/аъттан<v><iv><perf><ifi><p1><sg>$
 ^Н.Н./Н.<abbr>+Н.<abbr>$
 ^Тепкеш/теп<v><tv><gna_past>/теп<v><tv><ger_past><nom>/теп<v><tv><ger_past><nom>+э<cop><aor><p3><sg>$
 ^саарзык/саарзык<adj>/саарзык<adj>+э<cop><aor><p3><sg>$
@@ -442,7 +442,7 @@
 ^Ынчанмыже/ынчанмыже<cnjadv>$
 ^өлүрүл/өл<v><iv><ger_aor><nom>+ыл<qst>$
 ^ЧОВААЧАЛ/човаачал<adj>/човаачал<adj><subst><nom>/човаачал<adj>+э<cop><aor><p3><sg>/човаачал<adj><subst><nom>+э<cop><aor><p3><sg>$
-^кааптарлар/каг<vaux><perf><p3><pl>/каг<v><iv><perf><p3><pl>$
+^кааптарлар/каг<vaux><perf><aor><p3><pl>/каг<v><iv><perf><aor><p3><pl>$
 ^шыгжаарын/шыгжа<v><tv><ger_aor><px3sp><acc>$
 ^авиабүдүрүлгелериниң/авиабүдүрүлге<n><pl><px3sp><gen>$
 ^Эрес-оол/Эрес-оол<np><cog><mf><nom>/Эрес-оол<np><cog><mf><nom>+э<cop><aor><p3><sg>$
@@ -673,7 +673,7 @@
 ^Дхарманың/дхарма<n><gen>$
 ^эмчилеринден/эмчи<n><pl><px3sp><abl>$
 ^секторунда/сектор<n><px3sp><loc>/сектор<n><px3sp><loc>+э<cop><aor><p3><sg>$
-^ажыглаптар/ажыгла<v><tv><perf><p3><sg>$
+^ажыглаптар/ажыгла<v><tv><perf><aor><p3><sg>$
 ^төлевилелдери/төлевилел<n><pl><px3sp><nom>/төлевилел<n><pl><px3sp><nom>+э<cop><aor><p3><sg>$
 ^өглерден/өг<n><pl><abl>$
 ^Бодуңарны/бот<prn><ref><px2pl><acc>$
@@ -714,7 +714,7 @@
 ^таладан/тала<n><abl>$
 ^складтарны/склад<n><pl><acc>$
 ^истелгениң/истелге<n><gen>$
-^ужуражыптар сен/ужураш<v><iv><perf><p2><sg>$
+^ужуражыптар сен/ужураш<v><iv><perf><aor><p2><sg>$
 ^библиотекавысты/библиотека<n><px1pl><acc>$
 ^чагыкчыларны/чагыкчы<n><pl><acc>$
 ^Шош/шош<n><nom>/шош<n><attr>/шош<n><nom>+э<cop><aor><p3><sg>$
@@ -793,7 +793,7 @@
 ^тывынгыры/тывынгыр<adj><subst><px3sp><nom>/тывынгыр<adj><subst><px3sp><nom>+э<cop><aor><p3><sg>$
 ^дүшкен бис/дүш<v><iv><past><p1><pl>/дүш<v><iv><ger_past><nom>+э<cop><aor><p1><pl>$
 ^Студентилеринге/студент<n><pl><px3sp><dat>$
-^чуруттунуптар/чуруттун<v><tv><perf><p3><sg>$
+^чуруттунуптар/чуруттун<v><tv><perf><aor><p3><sg>$
 ^чөдүл/чөдүл<n><nom>/чөдүл<n><attr>/чөдүл<n><nom>+э<cop><aor><p3><sg>$
 ^тайылбырлаары/тайылбырла<v><tv><ger_aor><px3sp><nom>/тайылбырла<v><tv><ger_aor><px3sp><nom>+э<cop><aor><p3><sg>$
 ^тодараткан/тодарат<v><tv><ger_past><nom>/тодарат<v><tv><past><p3><sg>/тодарат<v><tv><gpr_past>/тодарат<v><tv><ger_past><nom>+э<cop><aor><p3><sg>$
@@ -830,7 +830,7 @@
 ^Коляның/Коля<np><ant><m><gen>$
 ^домаа/домак<n><px3sp><nom>/домак<n><px3sp><nom>+э<cop><aor><p3><sg>$
 ^чурагайда/чурагай<n><loc>/чурагай<n><loc>+э<cop><aor><p3><sg>$
-^оттуруптуңар/оттур<v><tv><perf><imp><p2><pl>/оттур<v><tv><ppi><p2><pl>$
+^оттуруптуңар/оттур<v><tv><perf><imp><p2><pl>/оттур<v><tv><perf><ifi><p2><pl>$
 ^дилегниң/дилег<n><gen>$
 ^Атланта/Атланта<np><top><nom>/Атланта<np><top><attr>/Атланта<np><top><nom>+э<cop><aor><p3><sg>$
 ^боданган/бодан<v><iv><ger_past><nom>/бодан<v><iv><past><p3><sg>/бодан<v><iv><gpr_past>/бодан<v><iv><ger_past><nom>+э<cop><aor><p3><sg>$

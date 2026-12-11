@@ -66,7 +66,7 @@
 [/ExYRhyXA-A70]
 [FThTFNVVioie#0] ^удуур/уду<v><iv><gpr_aor>/уду<v><iv><ger_aor><nom>/уду<v><iv><aor><p3><sg>/уду<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/FThTFNVVioie]
-[FgfoVDKskCI7#0] ^дооскалак/доос<v><tv>\<unac\><p3><sg>$
+[FgfoVDKskCI7#0] ^дооскалак/доос<v><tv><unac><p3><sg>$
 [/FgfoVDKskCI7]
 [GYAM2tewZP64#0] ^келген/кел<vaux><gpr_past>/кел<v><iv><gpr_past>/кел<vaux><ger_past><nom>/кел<v><iv><ger_past><nom>/кел<vaux><past><p3><sg>/кел<v><iv><past><p3><sg>/кел<vaux><ger_past><nom>+э<cop><aor><p3><sg>/кел<v><iv><ger_past><nom>+э<cop><aor><p3><sg>$
 [/GYAM2tewZP64]

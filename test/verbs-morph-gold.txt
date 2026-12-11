@@ -356,7 +356,7 @@
 ^алыылы/ал<v><tv><imp><p1><du>$ [/option]
 [/ulpYljZzWMB8]
 [vyM0ZPMuJX6C]
-^четтигиптер/четтик<v><iv><perf><p3><sg>$ [/option]
+^четтигиптер/четтик<v><iv><perf><aor><p3><sg>$ [/option]
 [/vyM0ZPMuJX6C]
 [w3oD7eDrdlxN]
 ^четтирейн/четтир<v><tv><imp><p1><sg>$ [/option]
