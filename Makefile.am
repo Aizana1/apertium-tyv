@@ -170,4 +170,5 @@ clean-local:
 ###############################################################################
 
 test: all
+	python3 $(srcdir)/scripts/check_dir_marks.py $(srcdir)/$(BASENAME).$(LANG1).lexc  # added: social-media
 	apertium-regtest test
