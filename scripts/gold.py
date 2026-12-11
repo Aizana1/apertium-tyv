@@ -57,9 +57,22 @@ def unescape(s):
     return re.sub(r'\\(.)', r'\1', s)
 
 
+# Tags renamed in step 3b (commit 6acc4a2). The original analyzer 038f717
+# still prints the old names; map them so it is not penalised for names.
+_OLD_TAGS = [
+    (re.compile(r'<ppi>'), '<perf><ifi>'),
+    (re.compile(r'<resu>'), '<emph>'),
+    (re.compile(r'<perf>(?=<p[123]>)'), '<perf><aor>'),   # -ыптар
+]
+
+
 def norm_analysis(a):
-    """Compare tags regardless of escaping (\\<des\\> vs <des>)."""
-    return a.replace('\\<', '<').replace('\\>', '>')
+    """Compare tags regardless of escaping (\\<des\\> vs <des>) and of the
+    step-3b renames (ppi -> perf+ifi, resu -> emph, -ыптар perf -> perf+aor)."""
+    a = a.replace('\\<', '<').replace('\\>', '>')
+    for rx, new in _OLD_TAGS:
+        a = rx.sub(new, a)
+    return a
 
 
 def lt_proc(bin_path, chunks):
