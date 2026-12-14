@@ -27,7 +27,7 @@
 ^бар<vaux><aor><p3><sg>$
 ^бер<v><tv><aor><p3><sg>$
 ^көр<v><tv><aor><p3><sg>$
-^чор<v><iv><aor><p3><sg>$
+^чор<v><iv><pres><p3><sg>$
 # Aorist -Aр [stems in -р, no р deletion]
 ^кир<v><iv><aor><p3><sg>$
 ^чору<v><iv><aor><p3><sg>$

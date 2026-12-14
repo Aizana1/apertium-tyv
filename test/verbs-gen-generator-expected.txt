@@ -1,6 +1,6 @@
 [--y90ZqNurOM#0] билип
 [/--y90ZqNurOM]
-[0ZxvcLMf5Or2#0] келип
+[0ZxvcLMf5Or2#0] кээп
 [/0ZxvcLMf5Or2]
 [194RvJ6AHoiv#0] келген
 [/194RvJ6AHoiv]
@@ -146,8 +146,8 @@
 [/aiH2o9IT_1km]
 [azUv3ZMWhs08#0] ойнай
 [/azUv3ZMWhs08]
-[bRdOUGco0tM2#0] чор
-[/bRdOUGco0tM2]
+[N_ZhHkh4KhFq#0] чор
+[/N_ZhHkh4KhFq]
 [bbEoaC6kLYOH#0] аштыр
 [/bbEoaC6kLYOH]
 [cEVEUR21S7Q8#0] ажылдаар

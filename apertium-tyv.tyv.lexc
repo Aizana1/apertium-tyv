@@ -91,6 +91,7 @@ Multichar_Symbols
 %<imp%>                   ! 
 %<opt%>                   ! -GAй
 %<evid%>                  ! -DIр
+%<pres%>                  ! added: social-media — present of тур-, чор-, олур-, чыт- (bare stem; Исхаков–Пальмбах §421–422, §444); same tag as in apertium-kaz
 
 %<prc_impf%>              ! -E
 %<prc_perf%>              ! -Iп
@@ -115,6 +116,7 @@ Multichar_Symbols
 %<unac%>                  ! -gAлAк 'not yet'
 %<gna_unac%>              ! -gAлAктA 'before, while not yet'
 %<gna_lim%>               ! -GIже 'until'
+%<gna_when%>              ! -DA on the stem of <pres>: 'when, while' (турда, турумда); tag name as in apertium-tur
 %<gna_mod%>               ! -GI дег: probability or soft wish to do
 %<gpr_like%>              ! -gAнзIг: wish, dreamy tone
 %<gpr_perf%>              ! -Iпкы дег: 'such that can / is worth doing'
@@ -357,10 +359,15 @@ LEXICON CASES-NOMONLY
 
 LEXICON CASE-NONOM
 
+CASE-NONOM-NOLOC ;
+%<loc%>:%>%{D%}%{A%} CLIT-COP ;
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON CASE-NONOM-NOLOC
+
 %<gen%>:%>%{N%}%{I%}ң # ;
 %<acc%>:%>%{N%}%{I%} # ;
 %<dat%>:%>%{G%}%{A%} # ;
-%<loc%>:%>%{D%}%{A%} CLIT-COP ;
 %<abl%>:%>%{D%}%{A%}н # ;
 %<all%>:%>%{J%}е # ;
 %<all%>:%>%{D%}%{I%}в%{A%} # ; ! Dir/LR
@@ -413,6 +420,24 @@ LEXICON SUBST
 
 N-INFL-COMMON ;
 %<pl%>:%>%{L%}%{A%}р N-INFL-COMMON ;
+
+! added: social-media — generator-only: SUBST without the locative singular
+! (турарда, турарымда are analysed but not generated, the generator gives турда)
+LEXICON SUBST-NOLOC
+
+%<px1sg%>:%>%{i%}м CASES-ETC-NOLOC ;
+%<px2sg%>:%>%{i%}ң CASES-ETC-NOLOC ;
+%<px3sp%>:%>%{z%}%{I%}%{n%} CASES-ETC-NOLOC ;
+%<px1pl%>:%>%{i%}в%{I%}с CASES-ETC-NOLOC ;
+%<px2pl%>:%>%{i%}ң%{A%}р CASES-ETC-NOLOC ;
+CASES-ETC-NOLOC ;
+%<pl%>:%>%{L%}%{A%}р N-INFL-COMMON ;
+
+LEXICON CASES-ETC-NOLOC
+
+CASES-NOMONLY ;
+CASE-NONOM-NOLOC ;
+GENPOSS-ETC ;
 
 LEXICON ATTR-SUBST
 
@@ -736,6 +761,12 @@ V-FINITE-REGULAR_NEGATIVE-NOPERFAOR ;
 ! added: social-media — split out of the lexicon above, contents unchanged
 LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERFAOR
 
+V-FINITE-REGULAR_NEGATIVE-NOPERF ;
+%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! changed: social-media — was %<ppi%>; -ыпты = perfective + past -DI (көрүптү 'взглянул')
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERF
+
 %<past%>:%>%{g%}%{A%}н V-PERS-S1 ;
 %<past%>%<evid%>:%>%{g%}%{A%}н%>%{D%}%{I%}р V-PERS-S1 ;
 %<ifi%>:%>%{D%}%{I%} V-PERS-S2 ;
@@ -744,8 +775,6 @@ LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERFAOR
 !! p.43
 
 %<emph%>:%>%{J%}%{I%}к V-PERS-S1 ; ! changed: social-media — was %<resu%>; 'же': баржык мен 'я же ходил'
-
-%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! changed: social-media — was %<ppi%>; -ыпты = perfective + past -DI (көрүптү 'взглянул')
 
 LEXICON V-NONFINITE-REGULAR_NEGATIVE-AR
 
@@ -923,11 +952,16 @@ V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA ;
 ! added: social-media — split out of the lexicon above, contents unchanged
 LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA
 
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERF ;
+%<perf%>%<ger_perf%>:%>%{i%}п%>%{g%}%{A%}н SUBST ;
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERF
+
 %<gpr_past%>:%>%{g%}%{A%}н # ;
 %<gpr_like%>:%>%{g%}%{A%}нз%{I%}г # ;
 %<ger_past%>:%>%{g%}%{A%}ш SUBST ;
 %<ger_past%>:%>%{g%}%{A%}н SUBST ;
-%<perf%>%<ger_perf%>:%>%{i%}п%>%{g%}%{A%}н SUBST ;
 %<prc_impf%>:%>%{E%} # ;
 %<prc_cond%>:%>%{Z%} V-PERS-COND ;
 %<gna_cond%>:%>%{Z%} V-PERS-COND ;
@@ -1003,17 +1037,17 @@ LEXICON VAUX-AR-NOAOR
 %<vaux%>: V-COMMON-AR-NOAOR ;
 
 ! added: social-media — V-COMMON for ал-, эккел-, minus the forms that are
-! listed with the verb: -ып (ап, эккеп); for ал- also -ыптар, -ыпкаш (аптар,
-! апкаш), for эккел- the plural imperative (эккелиңер, not эккээңер).
+! listed with the verb: -ып (ап, эккеп); for ал- also -ыптар, -ыпкаш, -ыпкан, -ыпты
+! (аптар, апкаш, апкан, апты), for эккел- the plural imperative (эккелиңер, not эккээңер).
 
 LEXICON V-COMMON-CONTR-BASE
 
 V-FINITE-IRREGULAR_NEGATIVE-IR ;
 
-V-FINITE-REGULAR_NEGATIVE-NOPERFAOR ;
+V-FINITE-REGULAR_NEGATIVE-NOPERF ;
 %<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
 
-V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA ;
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERF ;
 IMPERATIVE-NOP2PL ;
 %<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
 
@@ -1033,9 +1067,11 @@ IMPERATIVE-P2PL ;
 LEXICON V-TV-EKKEL
 
 %<v%>%<tv%>: V-COMMON-CONTR-BASE ;
-%<v%>%<tv%>%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ;
+%<v%>%<tv%>%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! Dir/LR ! changed: social-media — analysis only; the generator gives эккептер
 %<v%>%<tv%>%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ; ! Dir/LR
 %<v%>%<tv%>%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш # ;
+%<v%>%<tv%>%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ;
+%<v%>%<tv%>%<perf%>%<ger_perf%>:%>%{i%}п%>%{g%}%{A%}н SUBST ;
 %<v%>%<tv%>: V-DER ;
 
 LEXICON V-TV-CONTR
@@ -1046,6 +1082,114 @@ LEXICON V-TV-CONTR
 LEXICON VAUX-IR-CONTR
 
 %<vaux%>: V-COMMON-CONTR ;
+
+! added: social-media — present <pres> and temporal converb <gna_when> of тур-, чор-,
+! олур-, чыт-. The stem is the bare тур, чор, олур, чыдыр (Исхаков–Пальмбах §421–422,
+! §444): тур мен is not a contraction of турар мен. The subject of <gna_when> is marked
+! with possessive affixes: турумда 'when I was'.
+
+LEXICON V-PRES
+
+%<pres%>: V-PERS-S1 ;
+%<gna_when%>:%>%{D%}%{A%} # ;
+%<gna_when%>%<px1sg%>:%>%{i%}м%>%{D%}%{A%} # ;
+%<gna_when%>%<px2sg%>:%>%{i%}ң%>%{D%}%{A%} # ;
+%<gna_when%>%<px3sp%>:%>%{z%}%{I%}%{n%}%>%{D%}%{A%} # ;
+%<gna_when%>%<px1pl%>:%>%{i%}в%{I%}с%>%{D%}%{A%} # ;
+%<gna_when%>%<px2pl%>:%>%{i%}ң%{A%}р%>%{D%}%{A%} # ;
+
+LEXICON V-PRES-U
+! 3rd person variant туру, чору, олуру (§421, §424)
+
+%<pres%>%<p3%>%<sg%>:%>%{I%} # ;
+
+LEXICON V-PRES-EVID
+
+%<pres%>%<evid%>:%-%{D%}%{I%}р V-PERS-S1 ;
+%<pres%>%<evid%>:%>%{D%}%{I%}р V-PERS-S1 ; ! Dir/LR ! solid spelling, as in CLIT-COP
+
+! added: social-media — V-COMMON without the positive aorist -{I}р (<aor>, <ger_aor>,
+! <gpr_aor>): for the stems чо{р} and чыт-, whose чор, чыдыр are now <pres>
+
+LEXICON V-COMMON-NOAOR
+
+%<neg%>%<aor%>:%>%{B%}%{A%}с V-PERS-S1 ;
+
+V-FINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+%<prc_perf%>:%>%{i%}п # ;
+%<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
+%<neg%>%<ger_aor%>:%>%{B%}%{A%}с SUBST ;
+%<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
+%<gna_past%>:%>%{g%}%{A%}ш # ;
+%<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
+LEXICON V-IV-NOAOR
+
+%<v%>%<iv%>: V-COMMON-NOAOR ;
+%<v%>%<iv%>: V-DER ;
+
+LEXICON VAUX-NOAOR
+
+%<vaux%>: V-COMMON-NOAOR ;
+
+! added: social-media — generator-only: the positive aorist without the locative
+! of <ger_aor> (no турарда, олурарда, чыдарда, чоруурда)
+
+LEXICON V-IV-AR-NOAOR
+
+%<v%>%<iv%>: V-COMMON-AR-NOAOR ;
+%<v%>%<iv%>: V-DER ;
+
+LEXICON V-AOR-AR-NOLOC
+
+%<aor%>:%>%{A%}р V-PERS-S1 ;
+%<aor%>%<evid%>:%>%{A%}р%-д%{I%}р V-PERS-S1 ;
+%<prc_aor%>:%>%{A%}р # ;
+%<ger_aor%>:%>%{A%}р SUBST-NOLOC ;
+%<gpr_aor%>:%>%{A%}р # ;
+
+LEXICON V-AOR-IR-NOLOC
+
+%<aor%>:%>%{I%}р V-PERS-S1 ;
+%<aor%>%<evid%>:%>%{I%}р%-д%{I%}р V-PERS-S1 ;
+%<ger_aor%>:%>%{I%}р SUBST-NOLOC ;
+%<gpr_aor%>:%>%{I%}р # ;
+
+! added: social-media — generator-only: V-COMMON without <gna_perf>, <prc_perf>,
+! for кел- (кээп, not келип; author; §444 has кээп тур мен)
+
+LEXICON V-COMMON-KEL
+
+V-FINITE-IRREGULAR_NEGATIVE-IR ;
+
+V-FINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER ;
+IMPERATIVE ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+%<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
+%<ger_aor%>:%>%{I%}р SUBST ;
+%<neg%>%<ger_aor%>:%>%{B%}%{A%}с SUBST ;
+%<gpr_aor%>:%>%{I%}р # ;
+%<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
+%<gna_past%>:%>%{g%}%{A%}ш # ;
+%<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
+LEXICON V-IV-KEL
+
+%<v%>%<iv%>: V-COMMON-KEL ;
+%<v%>%<iv%>: V-DER ;
+
+LEXICON VAUX-KEL
+
+%<vaux%>: V-COMMON-KEL ;
 
 LEXICON V-AOR-CONTR
 ! added: social-media — step 5: aorist -{I}р of көр-, бер- with the stem р lost
@@ -12312,26 +12456,48 @@ LEXICON Verbs
 ал%<vaux%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал%<vaux%>%<perf%>%<aor%>:аптар V-PERS-S1 ; ! added: social-media — contracted аптар < алыптар (author)
 ал%<vaux%>%<perf%>%<gna_perf%>:апкаш # ; ! added: social-media — contracted апкаш < алыпкаш (author)
+ал%<vaux%>%<perf%>%<ifi%>:апты V-PERS-S2 ; ! added: social-media — contracted апты < алыпты (author)
+ал%<vaux%>%<perf%>%<ger_perf%>:апкан SUBST ; ! added: social-media — contracted апкан < алыпкан (author)
 ал:а%{л%} VAUX-IR ; ! ""         ! аар ! Dir/LR ! FIXME: make LR if having this secondary is right
 бар:ба%{р%} VAUX-AR ; ! ""       ! баар
 бер:бе%{р%} VAUX-AR ; ! ""       ! бээр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
 бер:бе%{р%} VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — without берер
-чыт:чыт VAUX-AR ; ! ""           ! чыдар
-чор:чо%{р%} VAUX-IR ; ! ""       ! чор ! FIXME: CHECK
-чору:чору VAUX-IR ; ! ""         ! чоруур
+чыт:чыт VAUX-AR ; ! ""           ! чыдар ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+чыт:чыт VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+чыт%<vaux%>:чыт V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
+чыт%<vaux%>:чыдыр V-PRES ; ! added: social-media — present, §421–422 (author)
+чыт%<vaux%>:чыдыр V-PRES-EVID ; ! added: social-media — was %<aor%>%<evid%>
+чор:чо%{р%} VAUX-NOAOR ; ! ""       ! чордум, чорза ! changed: social-media — was VAUX-IR; чор is now <pres>
+чор%<vaux%>:чор V-PRES ; ! added: social-media — present, §421–422 (author)
+чор%<vaux%>:чор V-PRES-U ; ! Dir/LR ! added: social-media — variant чору, §421
+чор%<vaux%>:чор V-PRES-EVID ; ! added: social-media — was %<aor%>%<evid%>
+чору:чору VAUX-IR ; ! ""         ! чоруур ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+чору:чору VAUX-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+чору%<vaux%>:чору V-AOR-IR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
 эгеле:эгеле VAUX-IR ; ! ""
 каг:каг VAUX-AR ; ! ""           ! каар
 көр:кө%{р%} VAUX-AR ; ! ""       ! көөр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
 көр:кө%{р%} VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — without көрер
-олур:олур VAUX-AR ; ! ""         ! оор ! FIXME: CHECK
-тур:тур VAUX-AR ; ! ""           ! турар
+олур:олур VAUX-AR ; ! ""         ! олурар ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+олур:олур VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+олур%<vaux%>:олур V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
+олур%<vaux%>:олур V-PRES ; ! added: social-media — present, §421–422 (author)
+олур%<vaux%>:олур V-PRES-U ; ! Dir/LR ! added: social-media — variant олуру, §421
+тур:тур VAUX-AR ; ! ""           ! турар ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+тур:тур VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+тур%<vaux%>:тур V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without турарда
+! changed: social-media — was тур%<vaux%>%<aor%>:тур, analysis only
+тур%<vaux%>:тур V-PRES ; ! added: social-media — present, §421–422 (author)
+тур%<vaux%>:тур V-PRES-U ; ! Dir/LR ! added: social-media — variant туру, §421
 
-тур%<vaux%>%<aor%>:тур V-PERS-S1 ; ! Dir/LR ! FIXME
 бер%<vaux%>%<aor%>:бээр V-PERS-S2 ; ! ! Dir/LR ! FIXME: This should be done in phonology.
 
 шыда:шыда VAUX-AR ; ! "мочь" ! FIXME: check stem
 как:как VAUX-AR ; ! "бить" ! FIXME: check stem
-кел:кел VAUX-IR ; ! "прибыть"
+кел:кел VAUX-IR ; ! "прибыть" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+кел:кел VAUX-KEL ; ! Dir/RL ! added: social-media — without келип
+кел%<vaux%>%<gna_perf%>:кээп # ; ! added: social-media — contracted кээп < келип (author)
+кел%<vaux%>%<prc_perf%>:кээп # ; ! added: social-media — contracted кээп < келип (author)
 бол:бол VAUX-IR ; ! "быть"         ! боор
 бол:бо%{л%} VAUX-IR ; ! "быть"         ! болур
 
@@ -12347,13 +12513,20 @@ LEXICON Verbs
 
 эгеле:эгеле V-TV ; ! ""
 
-чыт:чыт V-IV ; ! "lie"
-чыт:чыт V-IV-AR ; ! "lie"
+чыт:чыт V-IV-NOAOR ; ! "lie" ! changed: social-media — was V-IV; чыдыр is now <pres>
+чыт:чыт V-IV-AR ; ! "lie" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+чыт:чыт V-IV-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+чыт%<v%>%<iv%>:чыт V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
+чыт%<v%>%<iv%>:чыдыр V-PRES ; ! added: social-media — present, §421–422 (author)
+чыт%<v%>%<iv%>:чыдыр V-PRES-EVID ; ! added: social-media — was %<aor%>%<evid%>
 
 !FIXME: Decide which gets generated
 бол:бол V-IV ; ! "be"
 бол:бо%{л%} V-IV ; ! "be" ! Dir/LR ! FIXME: make LR if having this secondary is right
-кел:кел V-IV ; ! "come"
+кел:кел V-IV ; ! "come" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+кел:кел V-IV-KEL ; ! Dir/RL ! added: social-media — without келип
+кел%<v%>%<iv%>%<gna_perf%>:кээп # ; ! Dir/RL ! added: social-media — contracted кээп < келип (author)
+кел%<v%>%<iv%>%<prc_perf%>:кээп # ; ! Dir/RL ! added: social-media — contracted кээп < келип (author)
 кел:ке%{л%} V-IV ; ! "come" ! Dir/LR ! FIXME: make LR if having this secondary is right
 ал:ал V-TV ; ! "take" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
 ал:ал V-TV-CONTR ; ! Dir/RL ! added: social-media — without алып
@@ -12361,6 +12534,8 @@ LEXICON Verbs
 ал%<v%>%<tv%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал%<v%>%<tv%>%<perf%>%<aor%>:аптар V-PERS-S1 ; ! added: social-media — contracted аптар < алыптар (author)
 ал%<v%>%<tv%>%<perf%>%<gna_perf%>:апкаш # ; ! added: social-media — contracted апкаш < алыпкаш (author)
+ал%<v%>%<tv%>%<perf%>%<ifi%>:апты V-PERS-S2 ; ! added: social-media — contracted апты < алыпты (author)
+ал%<v%>%<tv%>%<perf%>%<ger_perf%>:апкан SUBST ; ! added: social-media — contracted апкан < алыпкан (author)
 ал:а%{л%} V-TV ; ! "take" ! Dir/LR ! FIXME: make LR if having this secondary is right
 
 уш:уш V-IV-AR ; ! "летать"
@@ -12384,12 +12559,21 @@ LEXICON Verbs
 бер%<vaux%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Исхаков–Пальмбах)
 бар:ба%{р%} V-IV-AR ; ! "go"
 ! FIXME: Both stems valid (?)
-чор:чо%{р%} V-IV ; ! "идти, ехать"
-чору:чору V-IV ; ! "идти, ехать" 
+чор:чо%{р%} V-IV-NOAOR ; ! "идти, ехать" ! changed: social-media — was V-IV; чор is now <pres>
+чор%<v%>%<iv%>:чор V-PRES ; ! added: social-media — present, §421–422 (author)
+чор%<v%>%<iv%>:чор V-PRES-U ; ! Dir/LR ! added: social-media — variant чору, §421
+чор%<v%>%<iv%>:чор V-PRES-EVID ; ! added: social-media — was %<aor%>%<evid%>
+чору:чору V-IV ; ! "идти, ехать" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+чору:чору V-IV-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+чору%<v%>%<iv%>:чору V-AOR-IR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
 
 чорут:чорут V-TV-AR ; ! "посылать" ! Mor/Caus
 
-тур:тур V-IV-AR ; ! ""
+тур:тур V-IV-AR ; ! "" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+тур:тур V-IV-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+тур%<v%>%<iv%>:тур V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without турарда
+тур%<v%>%<iv%>:тур V-PRES ; ! added: social-media — present, §421–422 (author)
+тур%<v%>%<iv%>:тур V-PRES-U ; ! Dir/LR ! added: social-media — variant туру, §421
 бижи:бижи V-TV ; ! "писать"
 иш:иш V-TV-AR ; ! "пить"
 де:де V-TV ; ! "говорить"
@@ -12609,7 +12793,11 @@ LEXICON Verbs
 
 тураскаат:тураскаат V-TV ; ! "посвящать"
 корум%-чурумчут:корум%-чурумчут V-TV  ; ! "навести порядок"
-олур:олур V-IV-AR ; ! "сидеть" 
+олур:олур V-IV-AR ; ! "сидеть" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+олур:олур V-IV-AR-NOAOR ; ! Dir/RL ! added: social-media — the aorist is in the next line
+олур%<v%>%<iv%>:олур V-AOR-AR-NOLOC ; ! Dir/RL ! added: social-media — without -арда
+олур%<v%>%<iv%>:олур V-PRES ; ! added: social-media — present, §421–422 (author)
+олур%<v%>%<iv%>:олур V-PRES-U ; ! Dir/LR ! added: social-media — variant олуру, §421
 шап:шап V-TV-AR ; ! "бить, скакать"
 чазан:чазан V-IV ; ! "столярничать"
 эг:эг V-IV ; ! "возвращаться"
@@ -13085,6 +13273,7 @@ LEXICON Verbs
 эккел%<v%>%<tv%>%<imp%>%<p2%>%<pl%>%+ам%<pol%>:эккел%>%{I%}ң%{A%}р%>%{A%}м # ; ! added: social-media — эккелиңерем
 эккел%<v%>%<tv%>%<gna_perf%>:эккээп # ; ! Dir/LR ! added: social-media — kept for analysis, the generator gives эккеп
 эккел%<v%>%<tv%>%<prc_perf%>:эккээп # ; ! Dir/LR ! added: social-media — kept for analysis, the generator gives эккеп
+эккел%<v%>%<tv%>%<perf%>%<aor%>:эккептер V-PERS-S1 ; ! added: social-media — contracted эккептер < эккээптер (author)
 эккел%<v%>%<tv%>%<gna_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
 эккел%<v%>%<tv%>%<prc_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
 чавыл:чап%{y%}л V-TV ; ! "охватить" ! чаптыр ! FIXME: check

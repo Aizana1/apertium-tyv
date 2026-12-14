@@ -2,6 +2,8 @@
 [/-vCOv--1VjI0]
 [12387RECak-U#0] ^суп/сук<v><tv><gna_perf>/сук<v><tv><prc_perf>$
 [/12387RECak-U]
+[1BN6wXrriQaI#0] ^тур мен/тур<vaux><pres><p1><sg>/тур<v><iv><pres><p1><sg>/тур<n><nom>+э<cop><aor><p1><sg>$
+[/1BN6wXrriQaI]
 [232QZ3wAGgbX#0] ^СПИД-ке/СПИД<n><dat>$
 [/232QZ3wAGgbX]
 [2GgDZJtVpyN-#0] ^эңдере/эңдере<adv>$
@@ -30,10 +32,18 @@
 [/CrIuI8PVpLWT]
 [ECknx9NJJRml#0] ^диинь/*диинь$
 [/ECknx9NJJRml]
+[G5zLsinLMc71#0] ^олур мен/олур<vaux><pres><p1><sg>/олур<v><iv><pres><p1><sg>$
+[/G5zLsinLMc71]
 [H1-h65mk85w6#0] ^РФ-те/РФ<np><top><loc>/РФ<np><top><loc>+э<cop><aor><p3><sg>$
 [/H1-h65mk85w6]
+[HMRtgutuJiyW#0] ^олурувуста/олур<vaux><gna_when><px1pl>/олур<v><iv><gna_when><px1pl>$
+[/HMRtgutuJiyW]
 [I0JkakJnHW3Z#0] ^апкаш/ал<vaux><perf><gna_perf>/ал<v><tv><perf><gna_perf>$
 [/I0JkakJnHW3Z]
+[INUVg8f2efsN#0] ^эккептер/эккел<v><tv><perf><aor><p3><sg>$
+[/INUVg8f2efsN]
+[JBOOkeKq_iw8#0] ^турумда/тур<vaux><gna_when><px1sg>/тур<v><iv><gna_when><px1sg>/тур<n><px1sg><loc>/тур<n><px1sg><loc>+э<cop><aor><p3><sg>$
+[/JBOOkeKq_iw8]
 [LY2sRsIamuaA#0] ^ССРЭ-ниң/ССРЭ<np><top><gen>$
 [/LY2sRsIamuaA]
 [N5yjy4s5kw-5#0] ^ТР-ниң/ТР<np><top><gen>$
@@ -44,6 +54,10 @@
 [/OZ0OeVumQcQC]
 [RIqFjAWDjI7N#0] ^уламчызы/уламчы<n><px3sp><nom>/уламчы<n><px3sp><nom>+э<cop><aor><p3><sg>$
 [/RIqFjAWDjI7N]
+[SblQHlLmjEZb#0] ^чыдырымда/чыт<v><iv><gna_when><px1sg>/чыт<vaux><gna_when><px1sg>$
+[/SblQHlLmjEZb]
+[T8P_KvQsuKmJ#0] ^чорда/чор<vaux><gna_when>/чор<v><iv><gna_when>$
+[/T8P_KvQsuKmJ]
 [V2O6zExm8yaX#0] ^орустап/оруста<v><iv><gna_perf>/оруста<v><iv><prc_perf>$
 [/V2O6zExm8yaX]
 [VS8Fq7H1njgS#0] ^дийн/*дийн$
@@ -62,12 +76,18 @@
 [/dRCU4JZg-4iX]
 [dWB0ux3ADBWs#0] ^көөрге/көр<vaux><ger_aor><dat>/көр<v><tv><ger_aor><dat>$
 [/dWB0ux3ADBWs]
+[dq8rmeBkLuFl#0] ^апкан/ал<vaux><perf><ger_perf><nom>/ал<v><tv><perf><ger_perf><nom>/ал<vaux><perf><ger_perf><nom>+э<cop><aor><p3><sg>/ал<v><tv><perf><ger_perf><nom>+э<cop><aor><p3><sg>$
+[/dq8rmeBkLuFl]
+[ehYxiSAl0jHv#0] ^чыдыр бис/чыт<v><iv><pres><p1><pl>/чыт<vaux><pres><p1><pl>$
+[/ehYxiSAl0jHv]
 [gdAH--5UWFoP#0] ^эккелиңер/эккел<v><tv><imp><p2><pl>$
 [/gdAH--5UWFoP]
 [j2mzqzvCx4Xx#0] ^онзалап/онзала<v><tv><gna_perf>/онзала<v><tv><prc_perf>$
 [/j2mzqzvCx4Xx]
 [jGHuvt8Whuar#0] ^РФ-тиң/РФ<np><top><gen>$
 [/jGHuvt8Whuar]
+[kP28V2PmbgDk#0] ^олурда/олур<vaux><gna_when>/олур<v><iv><gna_when>$
+[/kP28V2PmbgDk]
 [mHj2WSKGv6P9#0] ^ТШО-да/ТШО<n><loc>/ТШО<n><loc>+э<cop><aor><p3><sg>$
 [/mHj2WSKGv6P9]
 [mMpaQ_65OaU4#0] ^ТАР-ның/ТАР<np><top><gen>$
@@ -84,11 +104,17 @@
 [/qeMsmFjm9RMQ]
 [s-_vXEl9Tq8i#0] ^Асельге/Асель<np><ant><f><dat>$
 [/s-_vXEl9Tq8i]
+[s7qpX2thGNvv#0] ^турда/тур<n><loc>/тур<vaux><gna_when>/тур<v><iv><gna_when>/тур<n><loc>+э<cop><aor><p3><sg>$
+[/s7qpX2thGNvv]
 [t0ZmWi0URVj3#0] ^АКШ-тың/АКШ<np><top><gen>$
 [/t0ZmWi0URVj3]
 [uUizuVa5jdY8#0] ^Чаянаның/Чаяна<np><ant><f><gen>$
 [/uUizuVa5jdY8]
+[ukyEa5WnJf2E#0] ^турарда/тур<vaux><ger_aor><loc>/тур<v><iv><ger_aor><loc>/тур<vaux><ger_aor><loc>+э<cop><aor><p3><sg>/тур<v><iv><ger_aor><loc>+э<cop><aor><p3><sg>$
+[/ukyEa5WnJf2E]
 [vY1UpKBiTfXX#0] ^көрүңерем/көр<vaux><imp><p2><pl>+ам<pol>/көр<v><tv><imp><p2><pl>+ам<pol>$
 [/vY1UpKBiTfXX]
 [wEdezCyCCwFG#0] ^чуртаар/*чуртаар$
 [/wEdezCyCCwFG]
+[wSZ41YCBDPlT#0] ^аптым/ал<vaux><perf><ifi><p1><sg>/ал<v><tv><perf><ifi><p1><sg>$
+[/wSZ41YCBDPlT]

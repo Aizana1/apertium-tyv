@@ -11,3 +11,17 @@
 ^ал<v><tv><perf><aor><p3><sg>$
 ^ал<v><tv><perf><gna_perf>$
 ^эккел<v><tv><imp><p2><pl>$
+^тур<vaux><pres><p1><sg>$
+^олур<v><iv><pres><p1><sg>$
+^чыт<vaux><pres><p3><sg>$
+^тур<v><iv><gna_when>$
+^тур<vaux><gna_when><px1sg>$
+^олур<vaux><gna_when>$
+^олур<vaux><gna_when><px1pl>$
+^чор<v><iv><gna_when>$
+^чыт<v><iv><gna_when><px1sg>$
+^тур<v><iv><aor><p1><sg>$
+^кел<vaux><gna_perf>$
+^ал<v><tv><perf><ger_perf><nom>$
+^ал<vaux><perf><ifi><p1><sg>$
+^эккел<v><tv><perf><aor><p3><sg>$
