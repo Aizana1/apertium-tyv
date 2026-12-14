@@ -24,7 +24,13 @@ Usage:
   .venv/bin/python scripts/gold.py fill ../apertium-tyv-data/gold_test400.csv \
       --bin ../apertium-tyv-038f717/tyv.automorf.bin
   .venv/bin/python scripts/gold.py eval ../apertium-tyv-data/gold_test400.csv \
-      --bin ../apertium-tyv-038f717/tyv.automorf.bin [--mode strict|relaxed]
+      --bin ../apertium-tyv-038f717/tyv.automorf.bin [--mode strict|relaxed] [--relax]
+
+--mode chooses the reference, --relax the analyzer: with --relax a unit the
+strict analyzer does not know gets the analyses of its corrections from
+scripts/relax.py (a separately written particle: those of "-даа"). "Found" is
+the share of units with at least one reference analysis in the output; P is
+low by construction, the reference keeps only the analyses right in context.
 """
 import argparse
 import csv
@@ -228,6 +234,25 @@ def run_eval(pairs, tmp):
     return p, r, f
 
 
+def relaxed_analyses(bin_path, rows, strict):
+    """Analyses with the relaxed mode + its verdict on every unit."""
+    import relax
+    rx = relax.Relaxed(os.path.join(REPO, 'tyv.automorf.hfst'), os.path.join(REPO, '.deps', 'relax.hfst'))
+    out, verdict = [], []
+    for r, tst in zip(rows, strict):
+        w = r['surface']
+        st, corr, _ = rx.check(w)
+        if w.lower() in tyvcov.SEP_PARTICLES:
+            st, corr = 'error', ('-' + w.lower(),)
+        an = []
+        for lus in lt_proc(bin_path, list(corr)) if corr else []:
+            if len(lus) == 1:
+                an += [x for x in map(norm_analysis, lus[0][1]) if x not in an and not x.startswith('*')]
+        out.append(an if st == 'error' and an else tst)
+        verdict.append((st, corr))
+    return out, verdict
+
+
 def cmd_eval(a):
     _, rows = read_rows(a.file)
     rows = [r for r in rows if r['gold_analyses'].strip()]
@@ -235,22 +260,42 @@ def cmd_eval(a):
         sys.exit('no annotated rows (gold_analyses is empty everywhere)')
     res = lt_proc(a.bin, [r['surface'] for r in rows])
     pairs = {'all': [], 'correctly written': [], 'misspelled': []}
-    for r, lus in zip(rows, res):
-        tst = [norm_analysis(x) for x in lus[0][1]] if len(lus) == 1 else ['*' + r['surface']]
+    out = [[norm_analysis(x) for x in lus[0][1]] if len(lus) == 1 else ['*' + r['surface']]
+           for r, lus in zip(rows, res)]
+    if a.relax:
+        out, verdict = relaxed_analyses(a.bin, rows, out)
+    for r, tst in zip(rows, out):
         item = (r['surface'], tst, ref_analyses(r, a.mode))
         pairs['all'].append(item)
         pairs['misspelled' if is_error(r) else 'correctly written'].append(item)
-    print(f'mode={a.mode}, analyzer={a.bin}, annotated units: {len(rows)}')
-    print('| subset | units | P | R | F |\n|---|---:|---:|---:|---:|')
+    print(f'mode={a.mode}, analyzer={a.bin}{" + relaxed mode" if a.relax else ""}, annotated units: {len(rows)}')
+    print('| subset | units | found | P | R | F |\n|---|---:|---:|---:|---:|---:|')
     with tempfile.TemporaryDirectory() as tmp:
         for name, items in pairs.items():
             if not items:
                 continue
+            found = 100 * sum(bool(set(t) & set(g)) for _, t, g in items) / len(items)
             try:
                 p, r, f = run_eval(items, tmp)
-                print(f'| {name} | {len(items)} | {p:.1f} | {r:.1f} | {f:.1f} |')
+                print(f'| {name} | {len(items)} | {found:.1f} | {p:.1f} | {r:.1f} | {f:.1f} |')
             except (subprocess.CalledProcessError, ValueError, ZeroDivisionError):
-                print(f'| {name} | {len(items)} | – | – | – |')
+                print(f'| {name} | {len(items)} | {found:.1f} | – | – | – |')
+    if a.relax:
+        c = Counter()
+        for r, (st, corr) in zip(rows, verdict):
+            it = r['intended_form'].strip().lower()
+            if not is_error(r):
+                c['correct units, false alarm' if st == 'error' else 'correct units, no alarm'] += 1
+            elif st != 'error':
+                c['misspelled, missed'] += 1
+            else:
+                low = [x.lower() for x in corr]
+                c['misspelled, first correction right' if low[0] == it else
+                  'misspelled, right one listed' if it in low else 'misspelled, wrong correction'] += 1
+            if a.verbose and is_error(r) != (st == 'error'):
+                print('  ', r['gold_id'], r['surface'], '->', r['intended_form'] or '(correct)', '| relaxed:', st, *corr)
+        for k, n in sorted(c.items()):
+            print(f'{k}: {n}')
 
 
 def main():
@@ -270,6 +315,8 @@ def main():
     e.add_argument('file')
     e.add_argument('--bin', required=True)
     e.add_argument('--mode', choices=['strict', 'relaxed'], default='strict')
+    e.add_argument('--relax', action='store_true', help='analyse with the relaxed mode')
+    e.add_argument('--verbose', action='store_true')
     a = ap.parse_args()
     {'sample': cmd_sample, 'fill': cmd_fill, 'eval': cmd_eval}[a.cmd](a)
 
