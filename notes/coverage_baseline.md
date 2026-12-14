@@ -155,14 +155,16 @@ dev has 149,111 different uncovered words (before the third freeze; the top 500 
 
 ## History of the freezes
 
-1. First freeze on 2026-11-27, sha256 `6c7cef70…`. Copy: `../apertium-tyv-data/superseded/2026-11-27_before_dee_not_glued/`.
+The superseded versions of the corpus were removed on 2026-12-14; only the third freeze is kept.
+
+1. First freeze on 2026-11-27, sha256 `6c7cef70…`.
 2. Author's decisions (after the grammar of Iskhakov & Palmbakh 1961), before the annotation began:
    - дээ/тээ are no longer glued (there were 34 + 2 cases); та, бе, де, аан, ийин, ыйнаан, боор, на/не and тур/түр had not been glued before either (checked);
    - "аңаа" is not suggested for "анаа" (`NOT_KEYBOARD` in `scripts/tyvcov.py`): it is a word of its own. Coverage does not change, the category of uncovered words does: н/нг* 2.8 → 2.6 % on dev;
    - soft hyphens U+00AD were already removed in `clean()` before tokenization. A soft hyphen before a space (2,930 cases in the raw data) stands between whole words and gives the right word boundary after removal; nothing has to be changed.
 3. Recount: 36 texts changed. One comment became Russian, its thread left the Tuvan part, and the 20 % border moved by one thread: 11 texts of one thread went from test to dev. Coverage: dev 79.2, test 78.8, unchanged.
 4. Second freeze on 2026-11-27, sha256 `57860859…`. The annotation lists were rebuilt (the same 500 words, 484 of the 500 rows with the same iaa labels in the same places), and gold_test400 too.
-5. Third freeze on 2026-12-10, sha256 `a1d6bcd6…` (author's decisions after the annotation of the top 500, rules 11–12 of the guidelines). Copy of the previous state: `../apertium-tyv-data/superseded/2026-12-10_before_decorative_exclusion/`.
+5. Third freeze on 2026-12-10, sha256 `a1d6bcd6…` (author's decisions after the annotation of the top 500, rules 11–12 of the guidelines).
    - **Decorative fonts**: texts with at least 15 stylised letters inside Cyrillic words (Coptic ⲧ, Greek ά, mathematical 𝖆 etc.; substitutes for ө/ү/ң do not count) that make up at least 5 % of the letters get `lang = decorative` and enter neither dev/test nor the gold standard. These are 85 texts (84 comments, 1 post): the chain messages "VK ЛУПА" and "2022 чыл… ПАР". The threshold was checked by hand: below it there are ordinary texts with "ë", stress marks, Tibetan quotations; one post with a stylised title ("АΒА ДЭЭРΓΕ") stays because of the condition on the share.
    - **Russian single letters** и, в, я, у, о, к, с, р, т, г, кв, д, м, п, н, б (`EXCLUDED_TOKENS`) do not count as tokens of the measurement; the language of a text is determined from all tokens, as before. The Tuvan abbreviations ш, ч, х, др, тр stay.
    - Result: dev 79.2 → **79.5** (tokens 3,423,172 → 3,409,507), test 78.8 → **79.1**. The largest change is in the comments of official media (72.9 → 74.5 on dev), where the spam had gone. Because of the dropped texts the 20 % border moved: 15 texts went from dev to test. gold_test400 was rebuilt before the annotation (3 units of 400 coincide; 73 unknown to the original analyzer, 2.8 analyses on average). The top 500 was not rebuilt: in the annotated file the rows of the excluded letters are marked «исключено из замера» ('excluded from the measurement').

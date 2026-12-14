@@ -20,8 +20,21 @@
 /tests/morphotactics/*.txt.gz
 /*.hfst
 /*.zhfst
-/.DS_Store
+.DS_Store
 /*-*.prob
 /test/*-output.txt
 /.venv
 __pycache__/
+
+# Data with people's messages, annotation files, secrets: never commit
+/apertium-tyv-data/
+*.csv
+*.csv.bak
+*.jsonl
+gold_page*.html
+!/scripts/gold_page.html
+gold_answers*.json
+.env
+.env.*
+.claude/
+/*.log
