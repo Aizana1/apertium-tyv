@@ -848,6 +848,39 @@ LEXICON V-IV-AR
 %<v%>%<iv%>: V-COMMON-AR ;
 %<v%>%<iv%>: V-DER ;
 
+! added: social-media — generator-only: V-TV-AR for verbs whose -ып form is
+! contracted (сук-: суп, not сугуп). Same as V-TV-AR minus <gna_perf> and
+! <prc_perf>, which are listed with the verb itself.
+
+LEXICON V-TV-AR-CONTR
+
+%<v%>%<tv%>: V-COMMON-AR-CONTR ;
+%<v%>%<tv%>: V-DER ;
+
+LEXICON V-COMMON-AR-CONTR
+
+V-FINITE-IRREGULAR_NEGATIVE-AR ;
+
+V-FINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER ;
+IMPERATIVE-AR ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-IRREGULAR_NEGATIVE-AR-CONTR ;
+
+LEXICON V-NONFINITE-IRREGULAR_NEGATIVE-AR-CONTR
+
+%<prc_aor%>:%>%{A%}р # ;
+%<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
+%<ger_aor%>:%>%{A%}р SUBST ;
+%<neg%>%<ger_aor%>:%>%{B%}%{A%}с SUBST ;
+%<gpr_aor%>:%>%{A%}р # ;
+%<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
+%<gna_past%>:%>%{g%}%{A%}ш # ;
+%<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
 LEXICON V-TV-AR
 
 %<v%>%<tv%>: V-COMMON-AR ;
@@ -1260,6 +1293,8 @@ LEXICON Miscellaneous
 диин%<mod%>:дийин # ; ! Dir/LR ! added: social-media — variant spelling (author): stable, occurs in edited texts
 ийин%<mod%>:ийин # ; ! "" ! added: social-media — частица смягчения (§502)
 дуйн%<mod%>:дуйн # ; ! "" ! added: social-media — < дур + ийин (§503)
+та%<mod%>:та # ; ! "" ! added: social-media — частица (author): «та өлүг, та дириг»
+таанда%<emph%>:таанда # ; ! "" ! added: social-media — усилительная частица (author)
 
 LEXICON Conjunctions
 
@@ -1382,6 +1417,7 @@ PRON-DEM-OL ;
 
 бот:бот PRON-REFL ; ! ""
 бот%-бот:бот%-бот PRON-REFL ; ! ""
+бот%<prn%>%<ref%>%<nom%>:бот # ; ! "сам" ! added: social-media — determinative pronoun without possessive (author)
 
 чүү%-даа:чү PRON-NEG-TJYY-DAA ; ! "ничто"
 кым%-даа:кым PRON-NEG-KYM-DAA ; ! "никто"
@@ -5889,6 +5925,8 @@ LEXICON Nouns
 ада%-чурт:ада%-чурт N1 ; ! "" ! added: social-media
 хеп:хеп N1 ; ! "" ! added: social-media
 диин:диин N1 ; ! "белка" ! added: social-media
+СВО:СВО N7 ; ! "специальная военная операция" ! added: social-media
+ТШО:ТШО N7 ; ! "специальная военная операция" (tyv) ! added: social-media
 
 LEXICON ProperNouns 
 
@@ -12032,6 +12070,8 @@ LEXICON Adverbs
 
 ! added: social-media — step 4, batch 1 (draft, not reviewed)
 анаа:анаа ADV ; ! "" ! added: social-media — adverb (author)
+арай:арай ADV ; ! "" ! added: social-media — adverb (author)
+эңдере:эңдере ADV ; ! "" ! added: social-media — adverb (author)
 
 LEXICON Verbs
 
@@ -12462,7 +12502,10 @@ LEXICON Verbs
 камгалан:камгалан V-IV ; ! "защищаться" ! Mor/Pass
 чугулала:чугулала V-IV ; ! "считать важным"
 бердин:бердин V-IV-AR ; ! "отдаваться" ! Mor/Pass
-сук:сук V-TV-AR ; ! "класть" ! сугар
+сук:сук V-TV-AR ; ! "класть" ! сугар ! Dir/LR ! changed: social-media — analysis only; the generator uses the V-TV-AR-CONTR copy below
+сук:сук V-TV-AR-CONTR ; ! Dir/RL ! added: social-media — same paradigm without сугуп
+сук%<v%>%<tv%>%<gna_perf%>:суп # ; ! added: social-media — contracted суп < сугуп, like ап < алып, кээп < келип (author; Исхаков–Пальмбах p. 105)
+сук%<v%>%<tv%>%<prc_perf%>:суп # ; ! added: social-media — contracted суп < сугуп
 сал:сал V-TV ; ! "класть" ! салыр
 белеткен:белеткен V-IV ; ! "готовиться"
 демдеглет:демдеглет V-IV ; ! "регистрировать"
@@ -13623,6 +13666,11 @@ MSK:MSK ABBR ; ! ""
 Ю%.:Ю%. ABBR-INIT ; ! ""
 Я%.:Я%. ABBR-INIT ; ! ""
 
+
+! added: social-media — step 4, batch 1 (draft, not reviewed)
+ИК:ИК ABBR ; ! "" ! added: social-media — abbreviation (author), as in «ИК-1»
+корр%.:корр ABBR ; ! Dir/LR ! added: social-media — без точки, как млн (author)
+корр%.:корр%. ABBR ; ! "корреспондент" ! added: social-media
 
 LEXICON Punctuation
 
