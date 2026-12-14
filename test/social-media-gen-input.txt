@@ -8,3 +8,6 @@
 ^бергеде<v><iv><past><p3><sg>$
 ^бакта<v><tv><aor><p3><sg>$
 ^уламчы<n><px3sp><nom>$
+^ал<v><tv><perf><aor><p3><sg>$
+^ал<v><tv><perf><gna_perf>$
+^эккел<v><tv><imp><p2><pl>$

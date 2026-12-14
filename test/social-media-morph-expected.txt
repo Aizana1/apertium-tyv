@@ -20,6 +20,8 @@
 [/AopZQSsyx--H]
 [AxyqKalrr26q#0] ^бериңерем/бер<vaux><imp><p2><pl>+ам<pol>/бер<v><tv><imp><p2><pl>+ам<pol>$
 [/AxyqKalrr26q]
+[B4xVaKxhzqE8#0] ^аптар/ал<vaux><perf><aor><p3><sg>/ал<v><tv><perf><aor><p3><sg>$
+[/B4xVaKxhzqE8]
 [CTtSzsi5doZC#0] ^арай/арай<adv>$
 [/CTtSzsi5doZC]
 [Catj8LURh5_c#0] ^анаа/анаа<adv>$
@@ -30,6 +32,8 @@
 [/ECknx9NJJRml]
 [H1-h65mk85w6#0] ^РФ-те/РФ<np><top><loc>/РФ<np><top><loc>+э<cop><aor><p3><sg>$
 [/H1-h65mk85w6]
+[I0JkakJnHW3Z#0] ^апкаш/ал<vaux><perf><gna_perf>/ал<v><tv><perf><gna_perf>$
+[/I0JkakJnHW3Z]
 [LY2sRsIamuaA#0] ^ССРЭ-ниң/ССРЭ<np><top><gen>$
 [/LY2sRsIamuaA]
 [N5yjy4s5kw-5#0] ^ТР-ниң/ТР<np><top><gen>$
@@ -58,6 +62,8 @@
 [/dRCU4JZg-4iX]
 [dWB0ux3ADBWs#0] ^көөрге/көр<vaux><ger_aor><dat>/көр<v><tv><ger_aor><dat>$
 [/dWB0ux3ADBWs]
+[gdAH--5UWFoP#0] ^эккелиңер/эккел<v><tv><imp><p2><pl>$
+[/gdAH--5UWFoP]
 [j2mzqzvCx4Xx#0] ^онзалап/онзала<v><tv><gna_perf>/онзала<v><tv><prc_perf>$
 [/j2mzqzvCx4Xx]
 [jGHuvt8Whuar#0] ^РФ-тиң/РФ<np><top><gen>$

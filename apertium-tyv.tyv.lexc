@@ -729,14 +729,19 @@ LEXICON V-FINITE-IRREGULAR_NEGATIVE-IR
 
 LEXICON V-FINITE-REGULAR_NEGATIVE
 
+V-FINITE-REGULAR_NEGATIVE-NOPERFAOR ;
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! changed: social-media — was %<perf%>; -ыптар = perfective + aorist (future: көрүптер 'посмотрит')
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ;  ! Dir/LR ! changed: social-media — was %<perf%>
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERFAOR
+
 %<past%>:%>%{g%}%{A%}н V-PERS-S1 ;
 %<past%>%<evid%>:%>%{g%}%{A%}н%>%{D%}%{I%}р V-PERS-S1 ;
 %<ifi%>:%>%{D%}%{I%} V-PERS-S2 ;
 %<unac%>:%>%{g%}%{A%}л%{A%}к V-PERS-S2 ;
 
 !! p.43
-%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! changed: social-media — was %<perf%>; -ыптар = perfective + aorist (future: көрүптер 'посмотрит')
-%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ;  ! Dir/LR ! changed: social-media — was %<perf%>
 
 %<emph%>:%>%{J%}%{I%}к V-PERS-S1 ; ! changed: social-media — was %<resu%>; 'же': баржык мен 'я же ходил'
 
@@ -793,9 +798,19 @@ LEXICON IMPERATIVE-AR
 
 LEXICON IMPERATIVE
 
-%<imp%>%<p2%>%<sg%>: CLIT-IMPER ;
+IMPERATIVE-P2PL ;
+IMPERATIVE-NOP2PL ;
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON IMPERATIVE-P2PL
+
 %<imp%>%<p2%>%<pl%>:%>%{I%}ң%{A%}р # ;
 %<imp%>%<p2%>%<pl%>%+ам%<pol%>:%>%{I%}ң%{A%}р%>%{A%}м # ; ! added: social-media — көрүңерем, бериңерем; like +ам after p2 sg
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON IMPERATIVE-NOP2PL
+
+%<imp%>%<p2%>%<sg%>: CLIT-IMPER ;
 
 ! FIXME: Check these, <opt> in kaz.
 ! In tyv we can't call them opt, because that's taken by GAй forms
@@ -902,6 +917,12 @@ IMPERATIVE ;
 
 LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER
 
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA ;
+%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш # ;
+
+! added: social-media — split out of the lexicon above, contents unchanged
+LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA
+
 %<gpr_past%>:%>%{g%}%{A%}н # ;
 %<gpr_like%>:%>%{g%}%{A%}нз%{I%}г # ;
 %<ger_past%>:%>%{g%}%{A%}ш SUBST ;
@@ -914,7 +935,6 @@ LEXICON V-NONFINITE-REGULAR_NEGATIVE-COMMON-PERFDER
 %<gna_after%>:%>%{g%}%{A%}л%{A%} # ;
 %<gna_still%>:%>%{B%}%{I%}шаан # ;
 %<gna_unac%>:%>%{g%}%{A%}л%{A%}кт%{A%} # ;
-%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш # ;
 %<gna_lim%>:%>%{G%}%{I%}же V-PERS-LIM ;
 %<opt%>:%>%{G%}%{A%}й V-PERS-S1 ;
 
@@ -982,17 +1002,19 @@ LEXICON VAUX-AR-NOAOR
 
 %<vaux%>: V-COMMON-AR-NOAOR ;
 
-! added: social-media — generator-only: V-COMMON minus <gna_perf> and <prc_perf>,
-! for ал-, эккел-, whose -ып form is contracted and listed with the verb (ап, эккеп).
+! added: social-media — V-COMMON for ал-, эккел-, minus the forms that are
+! listed with the verb: -ып (ап, эккеп); for ал- also -ыптар, -ыпкаш (аптар,
+! апкаш), for эккел- the plural imperative (эккелиңер, not эккээңер).
 
-LEXICON V-COMMON-CONTR
+LEXICON V-COMMON-CONTR-BASE
 
 V-FINITE-IRREGULAR_NEGATIVE-IR ;
 
-V-FINITE-REGULAR_NEGATIVE ;
+V-FINITE-REGULAR_NEGATIVE-NOPERFAOR ;
 %<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
 
-V-NONFINITE-REGULAR_NEGATIVE-PERFDER ;
+V-NONFINITE-REGULAR_NEGATIVE-COMMON-NOPERFGNA ;
+IMPERATIVE-NOP2PL ;
 %<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
 
 %<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
@@ -1002,6 +1024,19 @@ V-NONFINITE-REGULAR_NEGATIVE-PERFDER ;
 %<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
 %<gna_past%>:%>%{g%}%{A%}ш # ;
 %<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
+LEXICON V-COMMON-CONTR
+
+V-COMMON-CONTR-BASE ;
+IMPERATIVE-P2PL ;
+
+LEXICON V-TV-EKKEL
+
+%<v%>%<tv%>: V-COMMON-CONTR-BASE ;
+%<v%>%<tv%>%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ;
+%<v%>%<tv%>%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ; ! Dir/LR
+%<v%>%<tv%>%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш # ;
+%<v%>%<tv%>: V-DER ;
 
 LEXICON V-TV-CONTR
 
@@ -12275,6 +12310,8 @@ LEXICON Verbs
 ал:ал VAUX-IR-CONTR ; ! Dir/RL ! added: social-media — without алып
 ал%<vaux%>%<gna_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал%<vaux%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
+ал%<vaux%>%<perf%>%<aor%>:аптар V-PERS-S1 ; ! added: social-media — contracted аптар < алыптар (author)
+ал%<vaux%>%<perf%>%<gna_perf%>:апкаш # ; ! added: social-media — contracted апкаш < алыпкаш (author)
 ал:а%{л%} VAUX-IR ; ! ""         ! аар ! Dir/LR ! FIXME: make LR if having this secondary is right
 бар:ба%{р%} VAUX-AR ; ! ""       ! баар
 бер:бе%{р%} VAUX-AR ; ! ""       ! бээр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
@@ -12322,6 +12359,8 @@ LEXICON Verbs
 ал:ал V-TV-CONTR ; ! Dir/RL ! added: social-media — without алып
 ал%<v%>%<tv%>%<gna_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал%<v%>%<tv%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
+ал%<v%>%<tv%>%<perf%>%<aor%>:аптар V-PERS-S1 ; ! added: social-media — contracted аптар < алыптар (author)
+ал%<v%>%<tv%>%<perf%>%<gna_perf%>:апкаш # ; ! added: social-media — contracted апкаш < алыпкаш (author)
 ал:а%{л%} V-TV ; ! "take" ! Dir/LR ! FIXME: make LR if having this secondary is right
 
 уш:уш V-IV-AR ; ! "летать"
@@ -13041,8 +13080,11 @@ LEXICON Verbs
 базын:базын V-TV ; ! "унижать" ! бастыр
 дыын:дыын V-TD ; ! "резать" ! дыңныр
 менин:менин V-TD ; ! "поступать" ! меннир
-эккел:экке%{л%} V-TV ; ! "приносить" ! эккээр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
-эккел:экке%{л%} V-TV-CONTR ; ! Dir/RL ! added: social-media — without эккээп
+эккел:экке%{л%} V-TV-EKKEL ; ! "приносить" ! эккээр ! changed: social-media — was V-TV; minus эккээңер (wrong, author), эккээп
+эккел%<v%>%<tv%>%<imp%>%<p2%>%<pl%>:эккел%>%{I%}ң%{A%}р # ; ! added: social-media — эккелиңер (author)
+эккел%<v%>%<tv%>%<imp%>%<p2%>%<pl%>%+ам%<pol%>:эккел%>%{I%}ң%{A%}р%>%{A%}м # ; ! added: social-media — эккелиңерем
+эккел%<v%>%<tv%>%<gna_perf%>:эккээп # ; ! Dir/LR ! added: social-media — kept for analysis, the generator gives эккеп
+эккел%<v%>%<tv%>%<prc_perf%>:эккээп # ; ! Dir/LR ! added: social-media — kept for analysis, the generator gives эккеп
 эккел%<v%>%<tv%>%<gna_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
 эккел%<v%>%<tv%>%<prc_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
 чавыл:чап%{y%}л V-TV ; ! "охватить" ! чаптыр ! FIXME: check

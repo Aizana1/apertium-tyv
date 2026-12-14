@@ -44,6 +44,10 @@
 Серышевтиң
 Чаа-Хөлдүң
 Мөңгүн-Тайгада
+# step 5, forms of ал-, эккел-
+аптар
+апкаш
+эккелиңер
 # errors stay unknown in the strict analyzer
 диинь
 дийн
