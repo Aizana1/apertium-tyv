@@ -1,107 +1,109 @@
-# Инструкция по разметке
+# Annotation guidelines
 
-Две разметки:
-- **Часть 1.** Непокрытые слова: `annotation_top500.csv` и `annotation_iaa100.csv` (шаг 3).
-- **Часть 2.** Золотой стандарт разборов: `gold_test400.csv` (шаг 3а).
+Translated from Russian; the annotators worked with the Russian version (commit 97ed19d).
 
-Все файлы лежат вне git, в `../apertium-tyv-data/`. В них контексты из сообщений людей, поэтому они не для публикации.
+There are two annotation tasks:
+- **Part 1.** Uncovered words: `annotation_top500.csv` and `annotation_iaa100.csv` (step 3).
+- **Part 2.** Gold standard of analyses: `gold_test400.csv` (step 3a).
 
-**Главный принцип проекта.** Ошибочные написания никогда не попадают в нормативный анализатор. Нормативный (строгий) анализатор не должен разбирать ошибку; ошибку распознаёт отдельный терпимый режим.
+All files are kept outside git, in `../apertium-tyv-data/`. They contain contexts from people's messages and are not for publication.
+
+**Main principle of the project.** Misspellings never enter the normative analyzer. The normative (strict) analyzer must not analyse an error; errors are recognised by a separate relaxed mode.
 
 ---
 
-# Часть 1. Непокрытые слова
+# Part 1. Uncovered words
 
-500 самых частых слов из dev, которые строгий анализатор (сборка 038f717) не разбирает. Слово считается разобранным, если оно разбирается целиком или как слово + клитики через дефис (кижи + -даа), как это делает lt-proc.
+The 500 most frequent words of dev that the strict analyzer (build 038f717) does not analyse. A word counts as analysed if it is analysed as a whole or as a word + hyphenated clitics (кижи + -даа), as lt-proc does.
 
-Строка — одно слово без учёта регистра. Если токенизатор склеил слово из «X дыр/ла/даа» или «X- Y», у него отдельная строка, а исходное написание показано в `written_as`.
+One row is one word, ignoring case. If the tokenizer glued the word from "X дыр/ла/даа" or "X- Y", it has a row of its own, and the original spelling is shown in `written_as`.
 
-## Что заполнять
+## What to fill in
 
-| колонка | что писать |
+| column | what to write |
 |---|---|
-| `category` | что с **написанием**: одна категория из списка ниже |
-| `normative_form` | нормативное написание, если оно отличается от `word`. Если нормативных вариантов несколько, перечисли через `\|` |
-| `norm_status` | знает ли анализатор **нормативную форму**: known / lexicon_gap / morph_gap. `known` проставляется автоматически (см. ниже); вручную пишешь только lexicon_gap или morph_gap |
-| `comment` | всё остальное: вторая ошибка, сомнение, «разговорное», «вариант Dir/LR?» |
+| `category` | what is the matter with the **spelling**: one category from the list below |
+| `normative_form` | the normative spelling, if it differs from `word`. If there are several normative variants, separate them with `\|` |
+| `norm_status` | does the analyzer know the **normative form**: known / lexicon_gap / morph_gap. `known` is set automatically (see below); only lexicon_gap or morph_gap is written by hand |
+| `comment` | everything else: a second error, a doubt, "colloquial", "Dir/LR variant?" |
 
-Колонки `hint` и `suggested_form` — подсказки скрипта. Они ошибаются; решение всегда за разметчицей. `iaa_sample` отмечает 100 строк для второй разметчицы.
+The columns `hint` and `suggested_form` are the script's hints. They can be wrong; the annotator always decides. `iaa_sample` marks the 100 rows for the second annotator.
 
-Две колонки независимы: `category` говорит, что сделал автор текста, `norm_status` — что нужно сделать с анализатором. Например, «чуве»: category = keyboard_error, normative_form = чүве, norm_status = known (анализатор знает «чүве»). «корунерем»: keyboard_error, көрүңерем, morph_gap (анализатор не знает вежливого императива -ңерем).
+The two columns are independent: `category` says what the writer did, `norm_status` says what has to be done with the analyzer. For example, "чуве": category = keyboard_error, normative_form = чүве, norm_status = known (the analyzer knows "чүве"). "корунерем": keyboard_error, көрүңерем, morph_gap (the analyzer does not know the polite imperative -ңерем).
 
-### category — что с написанием
+### category — the spelling
 
-| значение | когда | normative_form | примеры из файла |
+| value | when | normative_form | examples from the file |
 |---|---|---|---|
-| `correct` | написано нормативно | пусто | Экии, телеграм-канал, көөр |
-| `keyboard_error` | о/у/н/нг вместо ө/ү/ң, или ӊ/ҥ/ѳ/ɵ/ұ | исправленное слово | чуве → чүве, мээн → мээң, коруп → көрүп |
-| `hyphen_spacing` | частица (дыр/дир/дур/дүр/тыр/тир, ла/ле, даа/таа) или вторая часть написана отдельно или через «дефис + пробел», а по норме пишется через дефис | слово с дефисом | чуу-даа (написано «чуу даа»; заодно keyboard_error → чүү-даа), отдельное ла или Ле |
-| `typo` | пропущенная, лишняя, переставленная или неверная буква, не сводящаяся к о/у/н | исправленное слово | чуртап (→ чурттап?), Чапанчыын (→ чаптанчыын?)|
-| `abbr_sms` | официальная аббревиатура или сетевое сокращение; одиночные буквы | расшифровка, если ясна | ТР-ниң, ТШО, др (дыр?)  |
-| `layout_hyphen` | слово разорвано переносом строки, и склейка не справилась | слово целиком | в топ-500 нет; в корпусе: тракторис-теп, чуг-ле |
-| `russian` | русское слово без тувинских аффиксов | пусто | спасибо, вообще, заявление |
-| `proper_name` | имя, фамилия, топоним, название | правильное написание, если оно отличается | Барыын-Хемчик, Мөңгүн-Тайга, Чаяна |
+| `correct` | the spelling is normative | empty | Экии, телеграм-канал, көөр |
+| `keyboard_error` | о/у/н/нг for ө/ү/ң, or ӊ/ҥ/ѳ/ɵ/ұ | the corrected word | чуве → чүве, мээн → мээң, коруп → көрүп |
+| `hyphen_spacing` | a particle (дыр/дир/дур/дүр/тыр/тир, ла/ле, даа/таа) or a second part is written separately or as "hyphen + space", while the norm is a hyphen | the hyphenated word | чуу-даа (written "чуу даа"; also keyboard_error → чүү-даа), a separate ла or Ле |
+| `typo` | a missing, extra, transposed or wrong letter that is not a matter of о/у/н | the corrected word | чуртап (→ чурттап?), Чапанчыын (→ чаптанчыын?)|
+| `abbr_sms` | an official abbreviation or a chat abbreviation; single letters | the full form, if clear | ТР-ниң, ТШО, др (дыр?)  |
+| `layout_hyphen` | the word was broken by a line break and the gluing failed | the whole word | none in the top 500; in the corpus: тракторис-теп, чуг-ле |
+| `russian` | a Russian word without Tuvan affixes | empty | спасибо, вообще, заявление |
+| `proper_name` | first name, surname, place name, title | the right spelling, if different | Барыын-Хемчик, Мөңгүн-Тайга, Чаяна |
 
-**Несколько ошибок в одном слове.** Пиши категории через `+` в постоянном порядке: `hyphen_spacing`, `keyboard_error`, `typo`, `abbr_sms`. Первая метка — основная. Пример: «чуу даа» → чүү-даа: `hyphen_spacing+keyboard_error`. В `normative_form` — полностью исправленное слово. Через `+` сочетаются только эти четыре категории; `correct`, `russian`, `proper_name` и `layout_hyphen` ставятся одни. Имя собственное с ошибкой — `proper_name`, правильное написание в `normative_form`. `scripts/iaa.py` проверяет порядок и выводит строки, где он нарушен.
+**Several errors in one word.** Join the categories with `+` in a fixed order: `hyphen_spacing`, `keyboard_error`, `typo`, `abbr_sms`. The first label is the main one. Example: "чуу даа" → чүү-даа: `hyphen_spacing+keyboard_error`. `normative_form` holds the fully corrected word. Only these four categories are combined with `+`; `correct`, `russian`, `proper_name` and `layout_hyphen` stand alone. A misspelled proper name is `proper_name`, with the right spelling in `normative_form`. `scripts/iaa.py` checks the order and prints the rows that break it.
 
-**Что токенизатор не склеивает** (по грамматике Исхаковой–Пальмбаха 1961): `тур/түр` («-п тур» отдельно — настоящее время со вспомогательным глаголом, §444; «-п-тур» через дефис — прошедшее повествовательное, §436: неоднозначно, разбирается в терпимом режиме; список — `scripts/list_aux_tur.py`); `дээ/тээ` (не вариант -даа, §502; вероятно, растянутая частица де, §499); `та` (§500, пишется отдельно), `бе`, `де`, `аан`, `ийин`, `ыйнаан`, `боор`, `деп`; `на/не` (обычно русские слова). Такие слова остаются отдельными строками, категорию ставит разметчица.
+**What the tokenizer does not glue** (after the grammar of Iskhakov & Palmbakh 1961): `тур/түр` ("-п тур" written separately is the present tense with an auxiliary verb, § 444; "-п-тур" with a hyphen is the past narrative, § 436: ambiguous, handled in the relaxed mode; list: `scripts/list_aux_tur.py`); `дээ/тээ` (not a variant of -даа, § 502; probably a lengthened particle де, § 499); `та` (§ 500, written separately), `бе`, `де`, `аан`, `ийин`, `ыйнаан`, `боор`, `деп`; `на/не` (usually Russian words). Such words stay as separate rows, and the annotator sets the category.
 
-Для «анаа» скрипт не предлагает «аңаа»: это самостоятельное слово.
+The script does not suggest "аңаа" for "анаа": the latter is a word of its own.
 
-### norm_status — статус нормативной формы
+### norm_status — status of the normative form
 
-| значение | когда |
+| value | when |
 |---|---|
-| `known` | анализатор знает нормативную форму. **Не пиши вручную**: проставит `scripts/fill_norm_status.py` |
-| `lexicon_gap` | основы нет в словаре: нужно добавить слово в lexc (шаг 4). Сюда же устоявшиеся заимствования и имена собственные, которых нет |
-| `morph_gap` | основа есть, но эта форма не порождается: стяжённая форма, неучтённый аффикс, неучтённая клитика (шаг 5). Если форма — допустимый вариант, который не надо генерировать, добавь в comment «вариант Dir/LR» |
+| `known` | the analyzer knows the normative form. **Do not write it by hand**: `scripts/fill_norm_status.py` sets it |
+| `lexicon_gap` | the stem is not in the lexicon: the word has to be added to the lexc (step 4). This includes established loanwords and proper names that are missing |
+| `morph_gap` | the stem is there, but this form is not generated: a contracted form, a missing affix, a missing clitic (step 5). If the form is an acceptable variant that should not be generated, add "Dir/LR variant" to the comment |
 
-Для `russian` norm_status не заполняется.
+For `russian`, norm_status is not filled in.
 
-Как работает автозаполнение: скрипт берёт `normative_form` (или `word`, если она пуста; несколько вариантов через `|` — должны быть известны все) и прогоняет через **исходный** анализатор 038f717. Если форма известна, ставит `known`. Твои значения он не перезаписывает, но выводит список противоречий, например «размечено morph_gap, но анализатор знает». Прежняя версия файла сохраняется как `.bak`.
+How the automatic filling works: the script takes `normative_form` (or `word`, if it is empty; if there are several variants separated by `|`, all of them must be known) and runs it through the **original** analyzer 038f717. If the form is known, it sets `known`. It does not overwrite the annotator's values but prints a list of contradictions, for example "annotated morph_gap, but the analyzer knows it". The previous version of the file is kept as `.bak`.
 
 ```
 .venv/bin/python scripts/fill_norm_status.py ../apertium-tyv-data/annotation_top500.csv
 ```
 
-Порядок работы: заполни `category` и `normative_form` → запусти скрипт → для строк, где norm_status остался пустым, выбери lexicon_gap или morph_gap.
+Order of work: fill in `category` and `normative_form` → run the script → for rows where norm_status is still empty choose lexicon_gap or morph_gap.
 
-## Спорные случаи
+## Difficult cases
 
-1. **Несколько вариантов восстановления** (ангы → аңгы | аңы). Выбираем по контексту примера. Если по примеру не понять — оба варианта через `|` и «неоднозначно» в comment.
-2. **Пробел после дефиса, поставленный самим автором** («ажы- тол», «эш- оорунун»). Токенизатор склеил это в «ажы-тол». Категория — `hyphen_spacing` (плюс другие ошибки через `+`). `layout_hyphen` — только для настоящих разрывов внутри слова (обычно в постах «Шына»).
-3. **Частица после знака препинания или в начале предложения** («кижи, ла»; «Ле…»). Склеивать не с чем, поэтому строка с отдельной частицей осталась. Категория `hyphen_spacing`, если по норме частица должна стоять с дефисом; в normative_form — `-ла`.
-4. **Русское слово с тувинским аффиксом** («выборга», «контрактка»). Если это устоявшееся заимствование — `correct` + lexicon_gap. Если разовое переключение кода — `russian`, в comment «тувинский аффикс». [решить, где граница]
-5. **Разговорные и стяжённые формы** (коор, шей, кандаай, таанда). Если форма нормативна или допустима — `correct` + morph_gap (в comment «вариант Dir/LR», если генерировать её не нужно). Если ненормативна — `typo` с нормативной формой. [решить по каждому слову]
-6. **Парные слова и повторы через дефис** (аңгы-аңгы, ажы-төлдүг, эрес-кежээ). Написание `correct`. Если обе части в словаре и сочетание образовано по продуктивной модели — morph_gap; если это лексикализованное сочетание — lexicon_gap.
-7. **Слово с заглавной, которое не имя** (Ада-чурт, Республиканын). Категория — по слову, не по регистру: Ада-чурт — `correct`, Республиканын — `keyboard_error`.
-8. **Междометия и звукоподражания** (Ии, Иии, ахаха). Нормативное междометие — `correct` + lexicon_gap. 
-9. **Контекст неоднозначен** (одно написание — разные слова). Размечаем самое частое употребление; в comment — «неоднозначно» и другие прочтения.
-10. **Не можешь решить** — оставь `category` пустой и опиши сомнение в comment.
-11. **Сокращения и одиночные буквы** (решение автора, 2026-12-10). По тому, какое слово сокращено:
-    - **тувинское** слово — `abbr_sms`: ш = шак, ч = чыл, ТР = Тыва Республика, др = дыр; расшифровку — в `normative_form`, если она однозначна;
-    - **русское** слово — `russian`: г. (год, город), с., р. (рубль), кв. (квартира), м (метр), т.д.; norm_status не заполняется;
-    - **непонятно**, что сокращено, или одно написание сокращает разные слова — `abbr_sms` и в comment «неясно» (и известные расшифровки).
-    Если строка объединяет разные употребления, размечаем самое частое (правило 9) и перечисляем остальные в comment.
-    **Исключены из замера** (решение автора, 2026-12-10): русские одиночные буквы и сокращения — и, в, я, у, о, к, с, р, т, г, кв, д, м, п, н, б (`EXCLUDED_TOKENS` в `scripts/tyvcov.py`). Их строки в топ-500 размечены `russian` с comment «исключено из замера». Тувинские сокращения (ш, ч, х, др, тр) и неясное «ы» остаются: `abbr_sms` + `lexicon_gap`.
-12. **Декоративные шрифты** (решение автора, 2026-12-10). Тексты, набранные стилизованными символами (цепочки «VK ЛУПА», «2022 чыл… ПАР»: ⲧάⲗάkы, 𝖆, ᗩ), исключаются из замера целиком (`is_decorative` в `scripts/tyvcov.py`: не меньше 15 таких букв внутри кириллических слов и не меньше 5 % букв). Подстановки вместо ө/ү/ң (γ, θ, ɵ, ꝋ, ӊ, ұ) декорацией не считаются: это ошибки клавиатуры для терпимого режима.
+1. **Several possible corrections** (ангы → аңгы | аңы). Choose by the context of the example. If the example does not decide, give both variants separated by `|` and write "ambiguous" in the comment.
+2. **A space after a hyphen typed by the writer** ("ажы- тол", "эш- оорунун"). The tokenizer glued this into "ажы-тол". The category is `hyphen_spacing` (plus other errors with `+`). `layout_hyphen` is only for real breaks inside a word (usually in posts of "Шын").
+3. **A particle after a punctuation mark or at the beginning of a sentence** ("кижи, ла"; "Ле…"). There is nothing to glue it to, so the row with the separate particle remains. The category is `hyphen_spacing` if the norm requires a hyphen; normative_form is `-ла`.
+4. **A Russian word with a Tuvan affix** ("выборга", "контрактка"). An established loanword is `correct` + lexicon_gap. A one-off code switch is `russian`, with "Tuvan affix" in the comment. [where the border lies was left to be decided]
+5. **Colloquial and contracted forms** (коор, шей, кандаай, таанда). If the form is normative or acceptable: `correct` + morph_gap ("Dir/LR variant" in the comment if it should not be generated). If it is not normative: `typo` with the normative form. [decided word by word]
+6. **Paired words and reduplication with a hyphen** (аңгы-аңгы, ажы-төлдүг, эрес-кежээ). The spelling is `correct`. If both parts are in the lexicon and the combination follows a productive pattern: morph_gap; if it is a lexicalised combination: lexicon_gap.
+7. **A capitalised word that is not a name** (Ада-чурт, Республиканын). The category depends on the word, not on the case: Ада-чурт is `correct`, Республиканын is `keyboard_error`.
+8. **Interjections and onomatopoeia** (Ии, Иии, ахаха). A normative interjection is `correct` + lexicon_gap.
+9. **The context is ambiguous** (one spelling, different words). Annotate the most frequent use; write "ambiguous" and the other readings in the comment.
+10. **If you cannot decide**, leave `category` empty and describe the doubt in the comment.
+11. **Abbreviations and single letters** (author's decision, 2026-12-10). It depends on which word is abbreviated:
+    - a **Tuvan** word: `abbr_sms`: ш = шак, ч = чыл, ТР = Тыва Республика, др = дыр; the full form goes to `normative_form` if it is unambiguous;
+    - a **Russian** word: `russian`: г. (год 'year', город 'city'), с., р. (рубль 'rouble'), кв. (квартира 'flat'), м (метр 'metre'), т.д.; norm_status is not filled in;
+    - if it is **unclear** what is abbreviated, or one spelling abbreviates different words: `abbr_sms` and "unclear" in the comment (with the known readings).
+    If a row covers different uses, annotate the most frequent one (rule 9) and list the others in the comment.
+    **Excluded from the measurement** (author's decision, 2026-12-10): Russian single letters and abbreviations — и, в, я, у, о, к, с, р, т, г, кв, д, м, п, н, б (`EXCLUDED_TOKENS` in `scripts/tyvcov.py`). Their rows in the top 500 are annotated `russian` with the comment «исключено из замера» ('excluded from the measurement'). Tuvan abbreviations (ш, ч, х, др, тр) and the unclear "ы" stay: `abbr_sms` + `lexicon_gap`.
+12. **Decorative fonts** (author's decision, 2026-12-10). Texts typed in stylised characters (the chain messages "VK ЛУПА", "2022 чыл… ПАР": ⲧάⲗάkы, 𝖆, ᗩ) are excluded from the measurement as a whole (`is_decorative` in `scripts/tyvcov.py`: at least 15 such letters inside Cyrillic words and at least 5 % of the letters). Substitutes for ө/ү/ң (γ, θ, ɵ, ꝋ, ӊ, ұ) do not count as decoration: they are keyboard errors for the relaxed mode.
 
-13. **Прошедшее повествовательное на -ып-тыр** (решение автора, 2026-12-11). По грамматике Исхакова–Пальмбаха (§436) пишется через дефис: берип-тир, барып-тыр, көрүп-түр, албайн-дыр. В постах официальных СМИ корпуса (без комментариев) — 52 случая через дефис, 0 слитно. Поэтому:
-    - слитно (бериптир, апарыптыр, чоруптур) и раздельно (апарып тыр, берип - тир) → `hyphen_spacing`, `normative_form` через дефис;
-    - если вариант частицы не по гармонии (бериптыр → берип-тир) → `hyphen_spacing+typo`, comment «гармония».
-    - Не путать с «-п тур» отдельно (настоящее время, §444) — это нормативно, не размечается как ошибка.
+13. **Past narrative in -ып-тыр** (author's decision, 2026-12-11). According to the grammar of Iskhakov & Palmbakh (§ 436) it is written with a hyphen: берип-тир, барып-тыр, көрүп-түр, албайн-дыр. In the posts of official media in the corpus (without comments) there are 52 cases with a hyphen and 0 solid ones. Therefore:
+    - solid (бериптир, апарыптыр, чоруптур) and separate (апарып тыр, берип - тир) → `hyphen_spacing`, `normative_form` with a hyphen;
+    - if the variant of the particle breaks vowel harmony (бериптыр → берип-тир) → `hyphen_spacing+typo`, comment "harmony".
+    - Not to be confused with a separate "-п тур" (present tense, § 444), which is normative and is not annotated as an error.
 
-## Согласие разметчиц (IAA)
+## Inter-annotator agreement (IAA)
 
-- 100 случайных строк из топ-500 отмечены в колонке `iaa_sample` (I001…I100).
-- Вторая разметчица получает `annotation_iaa100.csv`: iaa_id, word, written_as, other_spellings, example и пустые category, normative_form, norm_status, comment. Без подсказок, частот и ответов первой разметчицы; порядок строк случайный.
-- Обе размечают по этой инструкции, не обсуждая конкретные слова до окончания. `fill_norm_status.py` можно запускать и на файле второй разметчицы.
-- Считаем `scripts/iaa.py`: доля совпадений и каппа Коэна
-  - по **основной** метке `category` (первая до `+`);
-  - **бинарно по каждой категории**: есть ли она среди меток строки (для `hyphen_spacing+keyboard_error` — «да» и для hyphen_spacing, и для keyboard_error);
-  - по `norm_status`;
-  - для строк, где обе поставили keyboard_error или typo, — совпадение `normative_form`.
-- Строки, где у одной из разметчиц `category` пуста, в каппу не входят (выводится их число). Расхождения разбираем и при необходимости правим инструкцию.
+- 100 random rows of the top 500 are marked in the column `iaa_sample` (I001…I100).
+- The second annotator receives `annotation_iaa100.csv`: iaa_id, word, written_as, other_spellings, example and empty category, normative_form, norm_status, comment. There are no hints, frequencies or answers of the first annotator; the order of the rows is random.
+- Both annotate by these guidelines and do not discuss particular words until they have finished. `fill_norm_status.py` can be run on the second annotator's file too.
+- `scripts/iaa.py` computes the share of matches and Cohen's kappa
+  - for the **main** label of `category` (the first one, before `+`);
+  - **binary for each category**: is it among the labels of the row (for `hyphen_spacing+keyboard_error` the answer is "yes" both for hyphen_spacing and for keyboard_error);
+  - for `norm_status`;
+  - for rows where both chose keyboard_error or typo: the match of `normative_form`.
+- Rows where one annotator left `category` empty do not enter kappa (their number is printed). Disagreements are discussed, and the guidelines are corrected if necessary.
 
 ```
 .venv/bin/python scripts/iaa.py ../apertium-tyv-data/annotation_top500.csv ../apertium-tyv-data/annotation_iaa100.csv
@@ -109,56 +111,58 @@
 
 ---
 
-# Часть 2. Золотой стандарт разборов (шаг 3а)
+# Part 2. Gold standard of analyses (step 3a)
 
-400 случайных единиц из **test**. Единица — то, что lt-proc считает словом в исходном тексте автора (до склейки): «кижи-даа» — две единицы (`кижи` и `-даа`), а отдельно написанное «даа» — одна. Отбор пропорционален числу единиц в category × kind: посты СМИ 153, посты сообществ 130, комментарии сообществ 110, комментарии СМИ 7.
+400 random units from **test**. A unit is what lt-proc takes as a word in the writer's original text (before gluing): "кижи-даа" is two units (`кижи` and `-даа`), and a separately written "даа" is one. The sample is proportional to the number of units in category × kind: media posts 153, community posts 130, community comments 110, media comments 7.
 
-## Колонки
+In practice the units were annotated on a local HTML page (`scripts/gold_page.py`), which describes every analysis in plain words, so that no tags have to be typed. The first 151 units (the order is random) were annotated.
 
-| колонка | что это |
+## Columns
+
+| column | what it is |
 |---|---|
-| `surface` | единица, как она написана (в контексте выделена `[скобками]`) |
-| `analyses_038f717` | все разборы исходного анализатора через `/`; `*слово` — анализатор её не знает |
-| `intended_form` | **заполнить:** что хотел написать автор (нормативное написание этой единицы). Если написано правильно — оставь пустым |
-| `intended_analyses_038f717` | заполнится скриптом `gold.py fill`: разборы intended_form исходным анализатором — кандидаты для gold_analyses |
-| `gold_analyses` | **заполнить:** правильные в этом контексте разборы через `/` |
-| `comment` | сомнения, замечания |
+| `surface` | the unit as written (marked with `[brackets]` in the context) |
+| `analyses_038f717` | all analyses of the original analyzer separated by `/`; `*word` means that the analyzer does not know it |
+| `intended_form` | **fill in:** what the writer meant (the normative spelling of this unit). Leave it empty if the spelling is correct |
+| `intended_analyses_038f717` | filled in by `gold.py fill`: the analyses of intended_form by the original analyzer, candidates for gold_analyses |
+| `gold_analyses` | **fill in:** the analyses that are right in this context, separated by `/` |
+| `comment` | doubts, remarks |
 
-## Как выбирать gold_analyses
+## How to choose gold_analyses
 
-- Пиши **все** разборы, правильные в этом контексте, через `/`. Если контекст не снимает неоднозначность (например, `<nom>` и `<nom>+э<cop>…`), оставь оба.
-- Можно копировать из `analyses_038f717` (или из `intended_analyses_038f717`) и удалять лишнее. Если правильного разбора нет среди предложенных, впиши его сам в том же формате тегов (`лемма<тег><тег>`).
-- Если у единицы нет тувинского разбора (русское слово, латиница, бессмыслица), пиши `*`.
-- Теги в `\<des\>` и `<des>` считаются одинаковыми; можно писать без обратной косой черты.
+- Write **all** analyses that are right in this context, separated by `/`. If the context does not resolve an ambiguity (for example `<nom>` and `<nom>+э<cop>…`), keep both.
+- You can copy from `analyses_038f717` (or from `intended_analyses_038f717`) and delete what is wrong. If the right analysis is not among those offered, write it yourself in the same tag format (`lemma<tag><tag>`).
+- If the unit has no Tuvan analysis (a Russian word, Latin script, nonsense), write `*`.
+- The tags `\<des\>` and `<des>` are treated as the same; the backslash can be left out.
 
-## Токены с ошибками
+## Misspelled tokens
 
-`gold_analyses` **всегда описывает то, что хотел написать автор**: разборы intended_form. Скрипт сам выводит из этого два эталона.
+`gold_analyses` **always describes what the writer meant**: the analyses of intended_form. The script derives two references from it.
 
-| | написано правильно (intended_form пуст) | написано с ошибкой (intended_form заполнен) |
+| | written correctly (intended_form empty) | misspelled (intended_form filled in) |
 |---|---|---|
-| эталон для **строгого** анализатора | gold_analyses | «неизвестно» (`*surface`), независимо от gold_analyses |
-| эталон для **терпимого** анализатора | gold_analyses | gold_analyses, то есть разборы intended_form |
+| reference for the **strict** analyzer | gold_analyses | "unknown" (`*surface`), whatever gold_analyses says |
+| reference for the **relaxed** analyzer | gold_analyses | gold_analyses, i.e. the analyses of intended_form |
 
-Примеры:
-- **чуве** в «амыр чуве диин»: intended_form = `чүве`; gold_analyses = разборы «чүве» в этом контексте (выбрать из intended_analyses_038f717). Строгий анализатор прав, если выдал `*чуве`.
-- **ле** в «Чер ле олбес»: частица написана отдельно. intended_form = `-ле`; gold_analyses = `ла<mod>`. Строгий анализатор прав, если выдал `*ле`.
-- **даа** в «кижи даа»: intended_form = `-даа`; gold_analyses = `даа<mod>`. Исходный анализатор разбирает отдельное «даа» как существительное (`даа<n><nom>`…), и для строгого режима это **неверные** разборы: ошибка, совпавшая с настоящим словом.
-- **Дуват** (фамилия, которой нет в словаре): написано правильно, intended_form пуст; gold_analyses = разбор, который должен быть, например `Дуват<np><cog><mf><nom>` (уточни теги). Это снижает полноту строгого анализатора, и так и должно быть.
+Examples:
+- **чуве** in "амыр чуве диин": intended_form = `чүве`; gold_analyses = the analyses of "чүве" in this context (chosen from intended_analyses_038f717). The strict analyzer is right if it printed `*чуве`.
+- **ле** in "Чер ле олбес": the particle is written separately. intended_form = `-ле`; gold_analyses = `ла<mod>`. The strict analyzer is right if it printed `*ле`.
+- **даа** in "кижи даа": intended_form = `-даа`; gold_analyses = `даа<mod>`. The original analyzer takes a separate "даа" for a noun (`даа<n><nom>`…), and in the strict mode these analyses are **wrong**: the error coincides with a real word.
+- **Дуват** (a surname that is not in the lexicon): written correctly, intended_form empty; gold_analyses = the analysis it should have, for example `Дуват<np><cog><mf><nom>`. This lowers the recall of the strict analyzer, as it should.
 
-Если ошибка не только в написании, но и в том, где проходит граница слов (например, слитно написанные два слова), опиши это в comment и пиши gold_analyses для того, что lt-proc выделил как единицу. [решить, нужны ли такие случаи]
+If the error concerns not only the spelling but also the word boundary (for example two words written as one), describe it in the comment and write gold_analyses for what lt-proc took as the unit. (One such case occurred, "киребээр" for "кире бээр": two words cannot be given as one analysis, so its gold_analyses is `*`.)
 
-## Как считается
+## How it is computed
 
 ```
 .venv/bin/python scripts/gold.py fill ../apertium-tyv-data/gold_test400.csv --bin ../apertium-tyv-038f717/tyv.automorf.bin
 .venv/bin/python scripts/gold.py eval ../apertium-tyv-data/gold_test400.csv --bin ../apertium-tyv-038f717/tyv.automorf.bin --mode strict
 ```
 
-`eval` пишет файлы в формате eval/ (`^слово/разбор/разбор$`) и вызывает **сам** `eval/evaluate-morph.py`, поэтому P/R/F сопоставимы с исходными P 95.03 / R 97.93 / F 96.46. Правила оттуда:
-- выданный разбор, который есть в эталоне, — правильный; которого нет — неправильный; выданный `*слово` не считается ни тем, ни другим;
-- разбор из эталона, которого нет в выдаче, — пропущенный;
-- P = правильные / (правильные + неправильные), R = правильные / (правильные + пропущенные);
-- эталон `*слово` при выдаче `*слово` считается правильным ответом.
+`eval` writes files in the format of eval/ (`^word/analysis/analysis$`) and calls `eval/evaluate-morph.py` **itself**, so P/R/F is computed in the same way as the original P 95.03 / R 97.93 / F 96.46. Its rules:
+- an analysis in the output that is in the reference is correct; one that is not is incorrect; an output `*word` counts as neither;
+- an analysis of the reference that is not in the output is missing;
+- P = correct / (correct + incorrect), R = correct / (correct + missing);
+- reference `*word` with output `*word` counts as a correct answer.
 
-Цифры выводятся для всех единиц и отдельно для правильно написанных и для написанных с ошибкой. Исходные P/R/F считаются на сборке 038f717 (`../apertium-tyv-038f717/`, отдельный git worktree); на шаге 7 тот же файл оценивается итоговым анализатором, а терпимый режим — с `--mode relaxed`.
+The figures are printed for all units and separately for correctly written and misspelled ones. The baseline P/R/F is computed on the build 038f717 (`../apertium-tyv-038f717/`, a separate git worktree); in step 7 the same file is evaluated with the final analyzer, and the relaxed mode with `--mode relaxed --relax`.

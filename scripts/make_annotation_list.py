@@ -248,16 +248,16 @@ def main():
         return 100 * s / total[slice_]
 
     slices = ['all', 'CommunityMedia comment', 'OfficialMedia post']
-    print('Прирост покрытия (п.п.), если покрыть топ-N непокрытых слов')
-    print('| N | ' + ' | '.join(f'{s}: все' for s in slices) + ' | ' +
+    print('Gain in coverage (pp) if the top N uncovered words become covered')
+    print('| N | ' + ' | '.join(f'{s}: all words' for s in slices) + ' | ' +
           ' | '.join(f'{s}: correct?/proper/abbr/typo' for s in slices) + ' |')
     print('|---' * (1 + 2 * len(slices)) + '|')
     for n in (10, 50, 100, 500, 1000, 5000):
         cells = [f'{gain(s, n):.1f}' for s in slices] + [f'{gain(s, n, lexical):.1f}' for s in slices]
         print(f'| {n} | ' + ' | '.join(cells) + ' |')
     uncovered = sum(w.n for w in words.values())
-    print(f"\nПокрытие dev: {100 - 100 * uncovered / total['all']:.1f}%, "
-          f'{len(keys):,} разных непокрытых слов (без учёта регистра)')
+    print(f"\nCoverage on dev: {100 - 100 * uncovered / total['all']:.1f}%, "
+          f'{len(keys):,} different uncovered words (ignoring case)')
 
 
 if __name__ == '__main__':

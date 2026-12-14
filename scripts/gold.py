@@ -202,7 +202,7 @@ def cmd_fill(a):
             r['intended_analyses_038f717'] = '/'.join(lus[0][1])
         else:
             r['intended_analyses_038f717'] = ' + '.join(f'^{s}/' + '/'.join(an) + '$' for s, an in lus)
-            print(f"  {r['gold_id']}: «{r['intended_form']}» = {len(lus)} единиц lt-proc, проверь")
+            print(f"  {r['gold_id']}: '{r['intended_form']}' = {len(lus)} lt-proc units, check it")
         n += 1
     tyvcov.write_csv(a.file, fields, rows, delim)  # keeps .bak and the delimiter
     print(f'filled intended_analyses_038f717 for {n} rows')

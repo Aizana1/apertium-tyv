@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Золотой стандарт: разметка</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold standard: annotation</title>
 <style>
 :root{color-scheme:light dark;--a:#1f6feb;--ok:#2e8b57;--line:#8886;--soft:#8881}
 body{font:17px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px}
@@ -18,27 +18,27 @@ button.p{background:var(--a);color:#fff;border-color:var(--a)}
 nav{display:flex;gap:10px;margin:18px 0;position:sticky;bottom:0;padding:10px 0;background:Canvas}
 #warn{color:#d9480f;min-height:1.5em}
 </style></head><body>
-<header><b id="n"></b><progress id="p"></progress><span id="cnt"></span><button id="save">Сохранить файл</button></header>
-<details><summary>Как отмечать</summary>
-<p>1. Выбери, как правильно пишется слово, выделенное жёлтым. Только само это слово, без соседних.<br>
-2. Отметь все описания, которые подходят в этом предложении. Если сомневаешься между двумя, отметь оба.<br>
-3. Если ничего не подходит, опиши словами: что это за часть речи и какая форма.<br>
-Ответы запоминаются сами. В конце нажми «Сохранить файл».</p></details>
+<header><b id="n"></b><progress id="p"></progress><span id="cnt"></span><button id="save">Save file</button></header>
+<details><summary>How to annotate</summary>
+<p>1. Choose the correct spelling of the word marked in yellow. Only this word, without its neighbours.<br>
+2. Tick all descriptions that fit in this sentence. If you hesitate between two, tick both.<br>
+3. If nothing fits, describe it in words: the part of speech and the form.<br>
+The answers are remembered automatically. At the end press "Save file".</p></details>
 <div class="ctx" id="ctx"></div>
-<h2>1. Как правильно пишется это слово?</h2><div id="forms"></div>
-<h2>2. Что оно значит здесь? Можно отметить несколько</h2><div id="opts"></div>
-<h2>Описание или сомнение</h2>
-<textarea id="note" rows="2" placeholder="Например: глагол, начальная форма будал-, «запутавшись»"></textarea>
+<h2>1. What is the correct spelling of this word?</h2><div id="forms"></div>
+<h2>2. What is it here? You can tick several</h2><div id="opts"></div>
+<h2>Description or doubt</h2>
+<textarea id="note" rows="2" placeholder="For example: verb, stem будал-, "having got confused""></textarea>
 <div id="warn"></div>
-<nav><button id="prev">← Назад</button><button class="p" id="next">Готово, дальше →</button><button id="todo">К первому неготовому</button></nav>
+<nav><button id="prev">← Back</button><button class="p" id="next">Done, next →</button><button id="todo">To the first unfinished</button></nav>
 <script>
 const D=/*DATA*/null, KEY='gold_test400_answers', $=id=>document.getElementById(id);
 let A={}; try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let i=0;
 const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
 const cur=()=>{const x=D.items[i];return A[x.id]??={form:x.pre,an:[],none:false,nodesc:false,note:'',done:false}};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){$('warn').textContent='Браузер не запоминает ответы. Чаще нажимай «Сохранить файл».'}count()};
-function count(){const n=D.items.filter(x=>A[x.id]?.done).length;$('cnt').textContent='готово '+n+' из '+D.items.length;$('p').max=D.items.length;$('p').value=n}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){$('warn').textContent='The browser does not remember the answers. Press "Save file" often.'}count()};
+function count(){const n=D.items.filter(x=>A[x.id]?.done).length;$('cnt').textContent='done '+n+' of '+D.items.length;$('p').max=D.items.length;$('p').value=n}
 function touch(){cur().done=false;keep()}
 function opt(type,name,checked,on,...c){const inp=el('input',{type,name,checked});inp.onchange=()=>on(inp.checked);return el('label',{},inp,el('span',{},...c))}
 function show(){
@@ -47,19 +47,19 @@ function show(){
   if(k<0)c.append(x.ctx+' ',el('mark',{},x.w));else c.append(x.ctx.slice(0,k),el('mark',{},x.w),x.ctx.slice(k+m.length));
   const F=$('forms');F.replaceChildren();
   const other=a.form!==null&&!x.forms.includes(a.form);
-  x.forms.forEach((f,j)=>F.append(opt('radio','f',a.form===f,()=>{a.form=f;a.an=[];a.none=false;a.nodesc=false;touch();show()},f,j?' ':'  — написано правильно')));
-  const t=el('input',{type:'text',value:other?a.form:'',placeholder:'другое написание'});
+  x.forms.forEach((f,j)=>F.append(opt('radio','f',a.form===f,()=>{a.form=f;a.an=[];a.none=false;a.nodesc=false;touch();show()},f,j?' ':'  — the spelling is correct')));
+  const t=el('input',{type:'text',value:other?a.form:'',placeholder:'another spelling'});
   t.oninput=()=>{a.form=t.value;a.an=[];a.none=false;a.nodesc=false;F.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);touch();opts()};
   F.append(t);$('note').value=a.note;$('note').oninput=()=>{a.note=$('note').value;touch()};opts();count();scrollTo(0,0)}
 function opts(){
   const a=cur(),O=$('opts');O.replaceChildren();
-  if(a.form===null||a.form===''){O.append(el('p',{},'Сначала выбери написание.'));return}
+  if(a.form===null||a.form===''){O.append(el('p',{},'Choose the spelling first.'));return}
   for(const [s,l,d] of D.an[a.form]||[])O.append(opt('checkbox','o',a.an.includes(s),v=>{a.an=v?[...a.an,s]:a.an.filter(y=>y!==s);if(v){a.none=false;a.nodesc=false}touch();opts()},el('b',{},l),' — '+d,el('br'),el('small',{},s)));
-  O.append(opt('checkbox','o',a.nodesc,v=>{a.nodesc=v;if(v){a.an=[];a.none=false}touch();opts();if(v)$('note').focus()},'Подходящего нет: опишу словами ниже'));
-  O.append(opt('checkbox','o',a.none,v=>{a.none=v;if(v){a.an=[];a.nodesc=false}touch();opts()},'Русское слово, другой язык или бессмыслица'))}
+  O.append(opt('checkbox','o',a.nodesc,v=>{a.nodesc=v;if(v){a.an=[];a.none=false}touch();opts();if(v)$('note').focus()},'Nothing fits: I will describe it below'));
+  O.append(opt('checkbox','o',a.none,v=>{a.none=v;if(v){a.an=[];a.nodesc=false}touch();opts()},'A Russian word, another language or nonsense'))}
 $('next').onclick=()=>{const a=cur();
-  if(!a.form){$('warn').textContent='Выбери, как правильно пишется слово.';return}
-  if(!a.an.length&&!a.none&&!(a.nodesc&&a.note.trim())){$('warn').textContent=a.nodesc?'Напиши пару слов в описании.':'Отметь хотя бы один вариант.';return}
+  if(!a.form){$('warn').textContent='Choose the correct spelling of the word.';return}
+  if(!a.an.length&&!a.none&&!(a.nodesc&&a.note.trim())){$('warn').textContent=a.nodesc?'Write a few words in the description.':'Tick at least one option.';return}
   a.done=true;keep();if(i<D.items.length-1)i++;show()};
 $('prev').onclick=()=>{if(i)i--;show()};
 const first=()=>{const k=D.items.findIndex(x=>!A[x.id]?.done);i=k<0?D.items.length-1:k;show()};

@@ -2,13 +2,16 @@
 """Annotate the gold standard (step 3a) without writing tags by hand.
 
   make    write a local HTML page: for every unit the analyses are described
-          in plain Russian, the annotator ticks the right ones
+          in plain words, the annotator ticks the right ones
   import  put the answers (JSON saved by the page) into the CSV
 
 The options are the union of the analyses of the original (038f717) and the
 current analyzer, unmarked, so that neither is favoured. Nothing is ticked in
 advance. The page contains people's messages: write it OUTSIDE git, do not
 publish it. It works offline and sends nothing anywhere.
+
+The annotation itself was done with a Russian version of the page (commit
+97ed19d); the interface was translated into English afterwards.
 
   .venv/bin/python scripts/gold_page.py make ../apertium-tyv-data/gold_test400.csv \\
       --out ../apertium-tyv-data/gold_page.html
@@ -29,50 +32,53 @@ ROOT = relax.ROOT
 BINS = [os.path.join(ROOT, '..', 'apertium-tyv-038f717', 'tyv.automorf.bin'),
         os.path.join(ROOT, 'tyv.automorf.bin')]
 
-POS = {'n': 'существительное', 'adj': 'прилагательное', 'adv': 'наречие', 'num': 'числительное',
-       'post': 'послелог', 'det': 'определитель (перед сущ.)', 'cnjcoo': 'союз', 'mod': 'частица',
-       'emph': 'усилительная частица', 'abbr': 'сокращение', 'ij': 'междометие', 'qst': 'вопросительная частица',
-       'v': 'глагол', 'vaux': 'вспомогательный глагол', 'prn': 'местоимение', 'np': 'имя собственное'}
+POS = {'n': 'noun', 'adj': 'adjective', 'adv': 'adverb', 'num': 'numeral',
+       'post': 'postposition', 'det': 'determiner (before a noun)', 'cnjcoo': 'conjunction', 'mod': 'particle',
+       'emph': 'emphatic particle', 'abbr': 'abbreviation', 'ij': 'interjection', 'qst': 'question particle',
+       'v': 'verb', 'vaux': 'auxiliary verb', 'prn': 'pronoun', 'np': 'proper name'}
 FEAT = {
-    'nom': 'именительный (без окончания)', 'gen': 'родительный (-ның)', 'dat': 'дательный (-га)',
-    'acc': 'винительный (-ны)', 'loc': 'местный (-да)', 'abl': 'исходный (-дан)', 'all': 'направительный (-че)',
-    'attr': 'определение перед другим сущ.', 'pl': 'мн. ч.', 'subst': 'в роли существительного',
-    'advl': 'в роли наречия',
-    'px1sg': '«мой»', 'px2sg': '«твой»', 'px3sp': '«его / её / их»', 'px1pl': '«наш»', 'px2pl': '«ваш»',
-    'pers': 'личное', 'dem': 'указательное', 'itg': 'вопросительное', 'qnt': 'количественное', 'def': 'определённое',
-    'ref': 'возвратное', 'ord': 'порядковое',
-    'ant': 'личное имя', 'cog': 'фамилия', 'pat': 'отчество', 'top': 'географическое название',
-    'm': 'мужское', 'f': 'женское', 'mf': 'муж. или жен.',
-    'neg': 'отрицание', 'coop': 'совместный залог (-ыш-)', 'perf': 'завершённость (-ыпт-)',
-    'evid': '«оказывается» (-дыр)',
-    'aor': 'сказуемое, наст.-буд. время (-ар/-ыр)', 'past': 'сказуемое, прош. время (-ган)',
-    'ifi': 'сказуемое, прош. время на -ды', 'imp': 'повеление', 'opt': 'желание (-гай)',
-    'gpr_aor': 'определение перед сущ. (-ар/-ыр: «который делает»)',
-    'gpr_past': 'определение перед сущ. (-ган: «который сделал»)',
-    'ger_aor': 'название действия (-ар/-ыр: «делание, то, что делает»)',
-    'ger_past': 'название действия (-ган: «то, что сделал»)',
-    'ger_perf': 'название завершённого действия (-ыпкан)',
-    'prc_aor': 'форма на -ар/-ыр при вспомогательном глаголе',
-    'prc_perf': 'форма на -ып при вспомогательном глаголе (барып тур)',
-    'prc_impf': 'форма на -а/-й при вспомогательном глаголе',
-    'prc_cond': 'форма на -за при вспомогательном слове',
-    'gna_perf': 'деепричастие на -ып: «сделав, …» + другое действие',
-    'gna_past': 'деепричастие на -гаш: «сделав, после того как»',
-    'gna_cond': 'условие на -за: «если»'}
+    'nom': 'nominative (no ending)', 'gen': 'genitive (-ның)', 'dat': 'dative (-га)',
+    'acc': 'accusative (-ны)', 'loc': 'locative (-да)', 'abl': 'ablative (-дан)', 'all': 'allative (-че)',
+    'attr': 'attribute of another noun', 'pl': 'plural', 'subst': 'used as a noun',
+    'advl': 'used as an adverb',
+    'px1sg': '"my"', 'px2sg': '"your" (one person)', 'px3sp': '"his / her / its / their"', 'px1pl': '"our"',
+    'px2pl': '"your" (several people)',
+    'pers': 'personal', 'dem': 'demonstrative', 'itg': 'interrogative', 'qnt': 'quantitative', 'def': 'definite',
+    'ref': 'reflexive', 'ord': 'ordinal',
+    'ant': 'first name', 'cog': 'surname', 'pat': 'patronymic', 'top': 'place name',
+    'm': 'masculine', 'f': 'feminine', 'mf': 'masc. or fem.',
+    'neg': 'negative', 'coop': 'cooperative voice (-ыш-)', 'perf': 'perfective (-ыпт-)',
+    'evid': '"it turns out" (-дыр)',
+    'aor': 'predicate, present-future tense (-ар/-ыр)', 'past': 'predicate, past tense (-ган)',
+    'pres': 'predicate, simple present (тур мен, чор мен)',
+    'ifi': 'predicate, past tense in -ды', 'imp': 'command', 'opt': 'wish (-гай)',
+    'gpr_aor': 'attribute of a noun (-ар/-ыр: "who does")',
+    'gpr_past': 'attribute of a noun (-ган: "who did")',
+    'ger_aor': 'name of an action (-ар/-ыр: "doing, what one does")',
+    'ger_past': 'name of an action (-ган: "what one did")',
+    'ger_perf': 'name of a completed action (-ыпкан)',
+    'prc_aor': 'form in -ар/-ыр with an auxiliary verb',
+    'prc_perf': 'form in -ып with an auxiliary verb (барып тур)',
+    'prc_impf': 'form in -а/-й with an auxiliary verb',
+    'prc_cond': 'form in -за with an auxiliary word',
+    'gna_perf': 'converb in -ып: "having done, …" + another action',
+    'gna_past': 'converb in -гаш: "having done, after doing"',
+    'gna_when': 'converb in -да: "when, while"',
+    'gna_cond': 'condition in -за: "if"'}
 
 
 def describe(a):
-    """Plain Russian description of one analysis."""
+    """Plain description of one analysis."""
     main, *cl = a.split('+')
     lemma, tags = main.split('<', 1)[0], re.findall(r'<([^>]+)>', main)
     out, pos = [], tags[0] if tags else ''
     head = POS.get(pos, pos)
-    nums = {'sg': 'ед. ч.', 'pl': 'мн. ч.'}
+    nums = {'sg': 'singular', 'pl': 'plural'}
     for k, t in enumerate(tags[1:], 1):
         if t in ('tv', 'iv', 'TD'):
             continue
         if t in ('p1', 'p2', 'p3'):
-            out.append({'p1': '1-е лицо', 'p2': '2-е лицо', 'p3': '3-е лицо'}[t])
+            out.append({'p1': '1st person', 'p2': '2nd person', 'p3': '3rd person'}[t])
         elif t in nums:
             out.append(nums[t])
         elif t == 'nom' and pos in ('v', 'vaux'):
@@ -80,17 +86,17 @@ def describe(a):
         else:
             out.append(FEAT.get(t, t))
     if pos == 'cop':  # separate -дыр after a noun
-        out = [x for x in out if not x.startswith('сказуемое')]
-        head = 'частица-связка «это … / является …»'
+        out = [x for x in out if not x.startswith('predicate')]
+        head = 'copular particle "this is … / is a …"'
     s = f'{head}' + (': ' + ', '.join(out) if out else '')
     for c in cl:
         if c.startswith('э<cop>'):
-            ev = ' («оказывается»)' if '<evid>' in c else ''
-            who = {'p1': ', 1-е лицо', 'p2': ', 2-е лицо'}.get((re.findall(r'<(p\d)>', c) or [''])[0], '')
-            pl = ', мн. ч.' if c.endswith('<pl>') else ''
-            s += f' → СКАЗУЕМОЕ: «это … / является …»{ev}{who}{pl}'
+            ev = ' ("it turns out")' if '<evid>' in c else ''
+            who = {'p1': ', 1st person', 'p2': ', 2nd person'}.get((re.findall(r'<(p\d)>', c) or [''])[0], '')
+            pl = ', plural' if c.endswith('<pl>') else ''
+            s += f' → PREDICATE: "this is … / is a …"{ev}{who}{pl}'
         elif '<qst>' in c:
-            s += ' + вопросительная частица'
+            s += ' + question particle'
         else:
             s += ' + ' + c
     return lemma, s

@@ -91,7 +91,7 @@ Multichar_Symbols
 %<imp%>                   ! 
 %<opt%>                   ! -GAй
 %<evid%>                  ! -DIр
-%<pres%>                  ! added: social-media — present of тур-, чор-, олур-, чыт- (bare stem; Исхаков–Пальмбах §421–422, §444); same tag as in apertium-kaz
+%<pres%>                  ! added: social-media — present of тур-, чор-, олур-, чыт- (bare stem; Iskhakov & Palmbakh §421–422, §444); same tag as in apertium-kaz
 
 %<prc_impf%>              ! -E
 %<prc_perf%>              ! -Iп
@@ -111,7 +111,7 @@ Multichar_Symbols
 %<gna_still%>             ! -BIшаан
 
 ! added: social-media — tags used in lexc but not declared before; meanings by the project author (notes/baseline.md)
-%<perf%>                  ! Perfective (законченный вид, §479): -(ы)вут, in speech -ыпт-
+%<perf%>                  ! Perfective (completed action, §479): -(ы)вут, in speech -ыпт-
 %<des%>                   ! Desiderative -Iкса 'want to'
 %<unac%>                  ! -gAлAк 'not yet'
 %<gna_unac%>              ! -gAлAктA 'before, while not yet'
@@ -755,14 +755,14 @@ LEXICON V-FINITE-IRREGULAR_NEGATIVE-IR
 LEXICON V-FINITE-REGULAR_NEGATIVE
 
 V-FINITE-REGULAR_NEGATIVE-NOPERFAOR ;
-%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! changed: social-media — was %<perf%>; -ыптар = perfective + aorist (future: көрүптер 'посмотрит')
+%<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S1 ; ! changed: social-media — was %<perf%>; -ыптар = perfective + aorist (future: көрүптер 'will take a look')
 %<perf%>%<aor%>:%>%{i%}пт%{A%}р V-PERS-S2 ;  ! Dir/LR ! changed: social-media — was %<perf%>
 
 ! added: social-media — split out of the lexicon above, contents unchanged
 LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERFAOR
 
 V-FINITE-REGULAR_NEGATIVE-NOPERF ;
-%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! changed: social-media — was %<ppi%>; -ыпты = perfective + past -DI (көрүптү 'взглянул')
+%<perf%>%<ifi%>:%>%{i%}пт%{I%} V-PERS-S2 ; ! changed: social-media — was %<ppi%>; -ыпты = perfective + past -DI (көрүптү 'took a look')
 
 ! added: social-media — split out of the lexicon above, contents unchanged
 LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERF
@@ -774,7 +774,7 @@ LEXICON V-FINITE-REGULAR_NEGATIVE-NOPERF
 
 !! p.43
 
-%<emph%>:%>%{J%}%{I%}к V-PERS-S1 ; ! changed: social-media — was %<resu%>; 'же': баржык мен 'я же ходил'
+%<emph%>:%>%{J%}%{I%}к V-PERS-S1 ; ! changed: social-media — was %<resu%>; emphatic: баржык мен 'but I did go'
 
 LEXICON V-NONFINITE-REGULAR_NEGATIVE-AR
 
@@ -1084,7 +1084,7 @@ LEXICON VAUX-IR-CONTR
 %<vaux%>: V-COMMON-CONTR ;
 
 ! added: social-media — present <pres> and temporal converb <gna_when> of тур-, чор-,
-! олур-, чыт-. The stem is the bare тур, чор, олур, чыдыр (Исхаков–Пальмбах §421–422,
+! олур-, чыт-. The stem is the bare тур, чор, олур, чыдыр (Iskhakov & Palmbakh §421–422,
 ! §444): тур мен is not a contraction of турар мен. The subject of <gna_when> is marked
 ! with possessive affixes: турумда 'when I was'.
 
@@ -1642,12 +1642,12 @@ LEXICON Miscellaneous
 эвеспе%<mod%>:эвеспе # ; ! ""
 
 ! added: social-media — step 4, batch 1 (reviewed by the author)
-диин%<mod%>:диин # ; ! "" ! added: social-media — < -дир + ийин, ср. дуйн < дур + ийин (Исхаков–Пальмбах §503); сплавленные частицы — отдельные слова, как ыйнаан §502
+диин%<mod%>:диин # ; ! "" ! added: social-media — < -дир + ийин, cf. дуйн < дур + ийин (Iskhakov & Palmbakh §503); fused particles are separate words, like ыйнаан §502
 диин%<mod%>:дийин # ; ! Dir/LR ! added: social-media — variant spelling (author): stable, occurs in edited texts
-ийин%<mod%>:ийин # ; ! "" ! added: social-media — частица смягчения (§502)
+ийин%<mod%>:ийин # ; ! "" ! added: social-media — softening particle (§502)
 дуйн%<mod%>:дуйн # ; ! "" ! added: social-media — < дур + ийин (§503)
-та%<mod%>:та # ; ! "" ! added: social-media — частица (author): «та өлүг, та дириг»
-таанда%<emph%>:таанда # ; ! "" ! added: social-media — усилительная частица (author)
+та%<mod%>:та # ; ! "" ! added: social-media — particle (author): "та өлүг, та дириг"
+таанда%<emph%>:таанда # ; ! "" ! added: social-media — emphatic particle (author)
 
 LEXICON Conjunctions
 
@@ -1770,7 +1770,7 @@ PRON-DEM-OL ;
 
 бот:бот PRON-REFL ; ! ""
 бот%-бот:бот%-бот PRON-REFL ; ! ""
-бот%<prn%>%<ref%>%<nom%>:бот # ; ! "сам" ! added: social-media — determinative pronoun without possessive (author)
+бот%<prn%>%<ref%>%<nom%>:бот # ; ! "oneself" ! added: social-media — determinative pronoun without possessive (author)
 
 чүү%-даа:чү PRON-NEG-TJYY-DAA ; ! "ничто"
 кым%-даа:кым PRON-NEG-KYM-DAA ; ! "никто"
@@ -6277,14 +6277,14 @@ LEXICON Nouns
 ! added: social-media — step 4, batch 1 (reviewed by the author)
 ада%-чурт:ада%-чурт N1 ; ! "" ! added: social-media
 хеп:хеп N1 ; ! "" ! added: social-media
-диин:диин N1 ; ! "белка" ! added: social-media
-СВО:СВО N7-BR ; ! "специальная военная операция" ! added: social-media
-ТШО:ТШО N7-BR ; ! "специальная военная операция" (tyv) ! added: social-media
+диин:диин N1 ; ! "squirrel" ! added: social-media
+СВО:СВО N7-BR ; ! "special military operation" (Russian abbreviation) ! added: social-media
+ТШО:ТШО N7-BR ; ! "special military operation" (Tuvan abbreviation) ! added: social-media
 
 ! added: social-media — step 4, batch 2 (reviewed by the author)
-уламчы:уламчы N1 ; ! "продолжение" ! added: social-media
-номер:номер N1 ; ! "номер" ! added: social-media
-мал%-маган:мал%-маган N1 ; ! "скот" ! added: social-media
+уламчы:уламчы N1 ; ! "continuation" ! added: social-media
+номер:номер N1 ; ! "number" ! added: social-media
+мал%-маган:мал%-маган N1 ; ! "livestock" ! added: social-media
 
 LEXICON ProperNouns 
 
@@ -10595,7 +10595,7 @@ Xaнды:Xaнды NP-ANT-F ; ! ""
 
 
 ! added: social-media — step 4, batch 1 (reviewed by the author)
-ТАР:ТАР NP-TOP-ABBR-BV ; ! "Тувинская Аратская Республика" ! added: social-media
+ТАР:ТАР NP-TOP-ABBR-BV ; ! "Tuvan People's Republic" ! added: social-media
 Тожу:Тожу NP-TOP ; ! "" ! added: social-media
 Бай%-Тайга:Бай%-Тайга NP-TOP ; ! "" ! added: social-media
 
@@ -10606,11 +10606,11 @@ Xaнды:Xaнды NP-ANT-F ; ! ""
 Кан:Кан NP-COG-MF ; ! "" ! added: social-media
 Даваа:Даваа NP-COG-MF ; ! "" ! added: social-media
 Ишкин:Ишкин NP-TOP ; ! "" ! added: social-media
-Чеди%-Хөл:Чеди%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
-Мөңгүн%-Тайга:Мөңгүн%-Тайга NP-TOP ; ! "" ! added: social-media — кожуун
-Сүт%-Хөл:Сүт%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
-Чаа%-Хөл:Чаа%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
-Барыын%-Хемчик:Барыын%-Хемчик NP-TOP ; ! "" ! added: social-media — кожуун
+Чеди%-Хөл:Чеди%-Хөл NP-TOP ; ! "" ! added: social-media — kozhuun (district)
+Мөңгүн%-Тайга:Мөңгүн%-Тайга NP-TOP ; ! "" ! added: social-media — kozhuun (district)
+Сүт%-Хөл:Сүт%-Хөл NP-TOP ; ! "" ! added: social-media — kozhuun (district)
+Чаа%-Хөл:Чаа%-Хөл NP-TOP ; ! "" ! added: social-media — kozhuun (district)
+Барыын%-Хемчик:Барыын%-Хемчик NP-TOP ; ! "" ! added: social-media — kozhuun (district)
 
 LEXICON Adjectives 
 
@@ -12551,12 +12551,12 @@ LEXICON Verbs
 ! FIXME: CHECK whether AR or IR (cf. көрейн, берейн, барайн)
 көр:кө%{р%} V-TV-AR ; ! "see" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
 көр:кө%{р%} V-TV-AR-NOAOR ; ! Dir/RL ! added: social-media — without көрер
-көр%<v%>%<tv%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Исхаков–Пальмбах)
-көр%<vaux%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Исхаков–Пальмбах)
+көр%<v%>%<tv%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Iskhakov & Palmbakh)
+көр%<vaux%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Iskhakov & Palmbakh)
 бер:бе%{р%} V-TV-AR ; ! "give" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
 бер:бе%{р%} V-TV-AR-NOAOR ; ! Dir/RL ! added: social-media — without берер
-бер%<v%>%<tv%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Исхаков–Пальмбах)
-бер%<vaux%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Исхаков–Пальмбах)
+бер%<v%>%<tv%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Iskhakov & Palmbakh)
+бер%<vaux%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Iskhakov & Palmbakh)
 бар:ба%{р%} V-IV-AR ; ! "go"
 ! FIXME: Both stems valid (?)
 чор:чо%{р%} V-IV-NOAOR ; ! "идти, ехать" ! changed: social-media — was V-IV; чор is now <pres>
@@ -12941,7 +12941,7 @@ LEXICON Verbs
 бердин:бердин V-IV-AR ; ! "отдаваться" ! Mor/Pass
 сук:сук V-TV-AR ; ! "класть" ! сугар ! Dir/LR ! changed: social-media — analysis only; the generator uses the V-TV-AR-CONTR copy below
 сук:сук V-TV-AR-CONTR ; ! Dir/RL ! added: social-media — same paradigm without сугуп
-сук%<v%>%<tv%>%<gna_perf%>:суп # ; ! added: social-media — contracted суп < сугуп, like ап < алып, кээп < келип (author; Исхаков–Пальмбах p. 105)
+сук%<v%>%<tv%>%<gna_perf%>:суп # ; ! added: social-media — contracted суп < сугуп, like ап < алып, кээп < келип (author; Iskhakov & Palmbakh p. 105)
 сук%<v%>%<tv%>%<prc_perf%>:суп # ; ! added: social-media — contracted суп < сугуп
 сал:сал V-TV ; ! "класть" ! салыр
 белеткен:белеткен V-IV ; ! "готовиться"
@@ -14124,8 +14124,8 @@ MSK:MSK ABBR ; ! ""
 
 ! added: social-media — step 4, batch 1 (reviewed by the author)
 ИК:ИК ABBR ; ! "" ! added: social-media — abbreviation (author), as in «ИК-1»
-корр%.:корр ABBR ; ! Dir/LR ! added: social-media — без точки, как млн (author)
-корр%.:корр%. ABBR ; ! "корреспондент" ! added: social-media
+корр%.:корр ABBR ; ! Dir/LR ! added: social-media — without a full stop, like млн (author)
+корр%.:корр%. ABBR ; ! "correspondent" ! added: social-media
 
 ! added: social-media — step 4, batch 2 (reviewed by the author)
 ч%.:ч%. ABBR ; ! "чыл" ! added: social-media

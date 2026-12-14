@@ -66,24 +66,25 @@ def main():
             if not v:
                 continue
             if r is None:
-                print(f'  --from: {key_col} {s[key_col]} нет в основном файле')
+                print(f'  --from: {key_col} {s[key_col]} is not in the main file')
             elif r['word'] != s['word']:
-                print(f'  --from: {key_col} {s[key_col]}: слово «{s["word"]}» ≠ «{r["word"]}», пропущено')
+                print(f'  --from: {key_col} {s[key_col]}: word "{s["word"]}" ≠ "{r["word"]}", skipped')
             elif v not in STATUSES:
-                print(f'  --from: {key_col} {s[key_col]} «{s["word"]}»: norm_status {v!r} не из списка')
+                print(f'  --from: {key_col} {s[key_col]} "{s["word"]}": norm_status {v!r} is not in the list')
             elif not r['norm_status'].strip():
                 r['norm_status'] = v
                 taken += 1
             elif r['norm_status'].strip() != v:
-                print(f'  --from: {key_col} {s[key_col]} «{s["word"]}»: в основном файле '
-                      f'{r["norm_status"]}, в todo {v}; оставлено как в основном')
-        print(f'из {a.src} перенесено norm_status: {taken}')
+                print(f'  --from: {key_col} {s[key_col]} "{s["word"]}": the main file has '
+                      f'{r["norm_status"]}, todo has {v}; the main file is kept')
+        print(f'norm_status taken from {a.src}: {taken}')
 
     an = tyvcov.Analyzer(a.analyzer)
     filled = conflicts = 0
     todo = []
     for r in rows:
         labs = labels(r['category'])
+        # 'исключено из замера' = 'excluded from the measurement' (annotator's comment)
         if not labs or 'russian' in labs or 'исключено из замера' in r.get('comment', ''):
             continue
         forms = [x.strip() for x in (r['normative_form'] or r['word']).split('|') if x.strip()]
@@ -96,7 +97,7 @@ def main():
             filled += 1
         elif is_known and status != 'known':
             conflicts += 1
-            print(f'  {r[key_col]} {r["word"]}: размечено {status}, но анализатор знает {forms}')
+            print(f'  {r[key_col]} {r["word"]}: annotated {status}, but the analyzer knows {forms}')
         elif not is_known and not status:
             todo.append(r)
 
@@ -105,8 +106,8 @@ def main():
         if a.todo:
             tyvcov.write_csv(a.todo, TODO_FIELDS,
                              [{k: r.get(k, '') for k in TODO_FIELDS} for r in todo], delim)
-    print(f'known заполнено: {filled}; противоречий: {conflicts}; '
-          f'ждут lexicon_gap/morph_gap: {len(todo)}' + (' (dry run, файл не записан)' if a.dry_run else ''))
+    print(f'known filled in: {filled}; contradictions: {conflicts}; '
+          f'waiting for lexicon_gap/morph_gap: {len(todo)}' + (' (dry run, file not written)' if a.dry_run else ''))
 
 
 if __name__ == '__main__':

@@ -1,28 +1,28 @@
-# Исходное состояние (baseline)
+# Baseline
 
-Дата замера: 2026-11-03. Версия репозитория: `038f717` (upstream master), ветка `social-media-coverage`.
+Measured on 2026-11-03. Repository version: `038f717` (upstream master), branch `social-media-coverage`.
 
-## Окружение
+## Environment
 
-- MacBook M2 (arm64), 8 ГБ, macOS (Darwin 25.5)
+- MacBook M2 (arm64), 8 GB, macOS (Darwin 25.5)
 - Apertium nightly (`install-nightly.sh`): apertium 3.9.12, lttoolbox 3.8.4, HFST 3.17.3, CG-3 1.7.0.13898, apertium-regtest 0.9.2
 - Homebrew: automake, libtool
-- Пока не установлен `gawk` (см. «Проблемы на Mac»)
+- `gawk` is not installed yet (see "Problems on the Mac")
 
-## Сборка
+## Build
 
-`./autogen.sh && make`: без ошибок. Время около 3,5 мин, пиковая память около 1,2 ГБ.
+`./autogen.sh && make`: no errors. Time about 3.5 min, peak memory about 1.2 GB.
 
-| Файл | Размер |
+| File | Size |
 |---|---:|
-| tyv.automorf.hfst | 617 КБ |
-| tyv.automorf.bin | 139 КБ |
-| tyv.autogen.hfst | 1,9 МБ |
-| tyv.autogen.bin | 424 КБ |
+| tyv.automorf.hfst | 617 KB |
+| tyv.automorf.bin | 139 KB |
+| tyv.autogen.hfst | 1.9 MB |
+| tyv.autogen.bin | 424 KB |
 
-## eval/ (морфологический анализ, 1060 слов)
+## eval/ (morphological analysis, 1060 words)
 
-Команда (eval/Makefile ссылается на несуществующий `src.1500.txt`, поэтому вручную):
+Command (eval/Makefile refers to a non-existent `src.1500.txt`, so it is run by hand):
 
 ```
 cd eval
@@ -34,41 +34,41 @@ python3 evaluate-morph.py tst.txt ref.1023.txt
 |---:|---:|---:|
 | 95.03 | 97.93 | 96.46 |
 
-Совпадает с ранее известным результатом (P 95.0, R 97.9, F 96.5).
+This matches the result known before (P 95.0, R 97.9, F 96.5).
 
-### eval после шага 3б (коммит 6acc4a2) — новая точка отсчёта
+### eval after step 3b (commit 6acc4a2) — the new reference point
 
 | Precision | Recall | F-score |
 |---:|---:|---:|
 | 96.29 | 99.22 | 97.73 |
 
-Рост с 95.03 / 97.93 / 96.46 — из-за снятия экранирования, а не из-за лингвистики: разборы анализатора не изменились (сравнение вывода lt-proc до и после), но 18 слов с необъявленными тегами раньше выходили как `ада<v><tv>\<perf\><p3><sg>` и не совпадали с эталоном. Эталоны `eval/ref.*.txt` переименованы так же (ppi → perf+ifi, resu → emph, -ыптар perf → perf+aor). Дальнейшие шаги сравнивать с этими цифрами.
+The rise from 95.03 / 97.93 / 96.46 comes from the removed escaping, not from linguistic changes: the analyses did not change (lt-proc output compared before and after), but 18 words with undeclared tags used to come out as `ада<v><tv>\<perf\><p3><sg>` and did not match the reference. The references `eval/ref.*.txt` were renamed in the same way (ppi → perf+ifi, resu → emph, perf of -ыптар → perf+aor). Later steps are compared with these figures.
 
-### Подсчёты по постам официальных СМИ (без комментариев)
+### Counts in posts of official media (without comments)
 
-Прежние цифры «по официальным СМИ» включали комментарии под постами. Ниже — только посты (`category == OfficialMedia`, `kind == post`, все срезы), мягкий перенос (U+00AD) удалён. Подсчёт автора и проверочный (токенизатор `tyvcov.tokenize`, регулярные выражения по окончанию слова); расхождения в несколько единиц — из-за токенизации. В notes используются цифры автора.
+Earlier figures "in official media" included the comments under posts. The figures below are for posts only (`category == OfficialMedia`, `kind == post`, all splits), with soft hyphens (U+00AD) removed. There is the author's count and a control count (tokenizer `tyvcov.tokenize`, regular expressions on word endings); differences of a few units come from tokenization. The notes use the author's figures.
 
-| форма | автор | проверка |
+| form | author | control |
 |---|---:|---:|
-| -п-тыр через дефис / слитно | 52 / 0 | 52 / 0 (слитные «-тыптыр» — тывыл + аорист, не -ып-) |
+| -п-тыр with a hyphen / solid | 52 / 0 | 52 / 0 (solid "-тыптыр" is тывыл + aorist, not -ып-) |
 | -ыптар/-иптер | 907 | 900 |
 | -ыпкаш | 515 | 513 |
-| -ыптып (без «тыптып») | 9 | 9 |
-| -даа / -дээ после передних гласных | 4109 / 0 | 4126 / 0 |
+| -ыптып (without "тыптып") | 9 | 9 |
+| -даа / -дээ after front vowels | 4109 / 0 | 4126 / 0 |
 | четтиг- / четтии- | 112 / 0 | 112 / 0 |
 | ийин | 515 | 513 |
 | диин / дийин / дийн / диинь | 12 / 8 / 1 / 1 | 9 / 8 / 1 / 1 |
-| -ывытты (стихи) | — | 5 |
+| -ывытты (poems) | — | 5 |
 
-### Известная ошибка twol (для шага 6)
+### Known twol error
 
-Генератор даёт «четтииптир/четтииптер» для `четтик<v><iv><perf><aor><p3><sg>`, а в gold (`test/verbs-gen-generator-gold.txt`) и в официальных СМИ — «четтигиптер» (посты официальных СМИ, без комментариев: «четтиг-» 112, «четтии-» 0). Озвончение к → г перед гласным не срабатывает, вместо этого к выпадает. Это ошибка twol, не тегов; исправлять на шаге 6 вместе с правилами терпимого режима.
+The generator gives "четтииптир/четтииптер" for `четтик<v><iv><perf><aor><p3><sg>`, while the gold file (`test/verbs-gen-generator-gold.txt`) and official media have "четтигиптер" (posts of official media, without comments: "четтиг-" 112, "четтии-" 0). The voicing к → г before a vowel does not apply, and к is dropped instead. This is an error in twol, not in the tags. Not fixed yet.
 
 ## make test (apertium-regtest)
 
-Итог: **1875/2602 (72.06 %) совпадают с gold**. `make test` завершается с ошибкой из-за двух корпусов: `verbs` и `twol`. Все остальные 19 корпусов: 100 % pass.
+Total: **1875/2602 (72.06 %) match the gold**. `make test` fails because of two corpora, `verbs` and `twol`. The other 19 corpora: 100 % pass.
 
-| Корпус | Pass | Совпадает с gold |
+| Corpus | Pass | Match the gold |
 |---|---:|---:|
 | abbreviations | 6/6 | 0/6 |
 | abbreviations-gen | 7/7 | 0/7 |
@@ -92,41 +92,41 @@ python3 evaluate-morph.py tst.txt ref.1023.txt
 | verbs-gen | 128/128 | 116/128 |
 | **twol** | **0/1** | — |
 
-«Pass» = вывод совпадает с сохранённым expected; «gold» = с эталонной разметкой.
+"Pass" = the output matches the saved expected output; "gold" = it matches the reference annotation.
 
-### Почему падают verbs и twol: версии инструментов, не данные
+### Why verbs and twol fail: tool versions, not the data
 
-**verbs (13 расхождений).** Все 13 касаются тега `<prc_aor>` у форм на -ар/-ер (эртер, кирер, ажылдаар, каар…). В expected (сохранён в 2021 г.) тег записан экранированным `\<prc_aor\>` и стоит в конце списка. Текущая сборка выдаёт обычный тег `<prc_aor>` в другом порядке. Набор разборов тот же. Тег объявлен в Multichar_Symbols обычным образом (`%<prc_aor%>`, строка 98 lexc), так что новый вывод правильнее. Старый expected зафиксировал поведение старой версии lttoolbox/HFST.
+**verbs (13 differences).** All 13 concern the tag `<prc_aor>` of forms in -ар/-ер (эртер, кирер, ажылдаар, каар…). In the expected file (saved in 2021) the tag is escaped, `\<prc_aor\>`, and stands at the end of the list. The current build prints the ordinary tag `<prc_aor>` in a different order. The set of analyses is the same. The tag is declared in Multichar_Symbols in the usual way (`%<prc_aor%>`, lexc line 98), so the new output is more correct. The old expected file recorded the behaviour of an old lttoolbox/HFST version.
 
-Тот же эффект виден и у других тегов, см. «Открытые вопросы».
+The same effect is seen with other tags, see "Open questions".
 
-**Исправлено** отдельным коммитом («обновление под новые версии инструментов»): в `test/verbs-morph-expected.txt` заменены эти 13 записей. Скрипт сравнения проверил, что после снятия экранирования множество разборов в каждой записи то же.
+**Fixed** in a separate commit ("update for new tool versions"): these 13 entries were replaced in `test/verbs-morph-expected.txt`. A comparison script checked that, with the escaping removed, the set of analyses in each entry is the same.
 
-**twol (0/1).** Это pair-тесты из комментариев `!@` в twol-файле. Результат тот же, что в expected: **71/82 пар проходят** (11 падали и раньше). Разница только в формате вывода:
-1. новая версия `hfst-pair-test` переносит строку после идентификатора;
-2. `wc -l` на macOS (BSD) добавляет пробелы: «71/ 82» вместо «71/82» в `test/run-twol-pairtests.sh`.
+**twol (0/1).** These are pair tests from the `!@` comments in the twol file. The result is the same as in expected: **71/82 pairs pass** (11 failed before as well). Only the output format differs:
+1. the new version of `hfst-pair-test` breaks the line after the identifier;
+2. `wc -l` on macOS (BSD) pads with spaces: "71/ 82" instead of "71/82" in `test/run-twol-pairtests.sh`.
 
-**Исправлено** тем же коммитом: в `test/run-twol-pairtests.sh` вывод `wc` теперь пропускается через `tr -d ' '`. Перенос строки apertium-regtest не считает изменением, поэтому expected не менялся. 11 старых падений pair-тестов остаются видимыми: в выводе 11 строк FAILED и «71/82 passed».
+**Fixed** in the same commit: in `test/run-twol-pairtests.sh` the output of `wc` now goes through `tr -d ' '`. apertium-regtest does not treat the line break as a change, so expected was not changed. The 11 old pair-test failures stay visible: the output has 11 FAILED lines and "71/82 passed".
 
-После исправления `make test` проходит полностью (результат ниже, в «make test после исправления»).
+After the fix `make test` passes completely (see "make test after the fix").
 
-## Проблемы на Mac
+## Problems on the Mac
 
-1. **gawk не установлен.** Скрипт `/usr/local/bin/apertium` вызывает `gawk` и печатает «gawk: command not found». Разбор при этом выдаётся, но `apertium -d . tyv-morph` так использовать ненадёжно. Решение: `brew install gawk`. Пока для анализа используются `lt-proc`/`hfst-lookup` напрямую.
-2. **automake/libtool** нужно ставить отдельно (`brew install automake libtool`). Homebrew называет libtoolize `glibtoolize`; autogen.sh это не мешает.
-3. **PKG_CONFIG_PATH / ACLOCAL_PATH** установщик в профиль не записывает, их надо добавить в `~/.zprofile` вручную.
+1. **gawk is not installed.** The script `/usr/local/bin/apertium` calls `gawk` and prints "gawk: command not found". Analyses are printed all the same, but using `apertium -d . tyv-morph` this way is not reliable. Solution: `brew install gawk`. Until then `lt-proc`/`hfst-lookup` are used directly.
+2. **automake/libtool** have to be installed separately (`brew install automake libtool`). Homebrew calls libtoolize `glibtoolize`; autogen.sh copes with that.
+3. **PKG_CONFIG_PATH / ACLOCAL_PATH** are not written to the profile by the installer and have to be added to `~/.zprofile` by hand.
 
-## Открытые вопросы
+## Open questions
 
-### Необъявленные теги в lexc (`\<des\>` и другие)
+### Undeclared tags in the lexc (`\<des\>` and others) — solved in step 3b
 
-Тег `<des>` (желательная форма -ксА, «чоруксаар») в выводе `lt-proc` выходит экранированным: `чор<v><iv>\<des\><gpr_aor>`. В `hfst-lookup` он выглядит нормально.
+In the output of `lt-proc` the tag `<des>` (desiderative -ксА, "чоруксаар") is escaped: `чор<v><iv>\<des\><gpr_aor>`. In `hfst-lookup` it looks normal.
 
-Причина: тег используется в lexc (строка 753, `%<des%>:%>%{i%}кс%{A%} V-COMMON ; ! FIXME: check`), но не объявлен в `Multichar_Symbols`. hfst-lexc собирает необъявленный `%<des%>` как пять отдельных символов `< d e s >`, а при конвертации в формат lttoolbox они экранируются как обычный текст, не тег. Скорее всего, `<prc_aor>` раньше был таким же, а потом его объявили (см. коммит 771110d «fixing undefined tag»), отсюда старый expected в verbs.
+Cause: the tag is used in the lexc (line 753, `%<des%>:%>%{i%}кс%{A%} V-COMMON ; ! FIXME: check`) but not declared in `Multichar_Symbols`. hfst-lexc builds an undeclared `%<des%>` as five separate symbols `< d e s >`, and on conversion to the lttoolbox format they are escaped as ordinary text, not as a tag. Most probably `<prc_aor>` used to be the same and was declared later (see commit 771110d "fixing undefined tag"), hence the old expected file in verbs.
 
-Скрипт нашёл 13 таких тегов (используются после первого LEXICON, но не объявлены до него):
+A script found 13 such tags (used after the first LEXICON but not declared before it):
 
-| Тег | Строки lexc |
+| Tag | Lexc lines |
 |---|---|
 | des | 753 |
 | ger_perf | 647 |
@@ -142,37 +142,37 @@ python3 evaluate-morph.py tst.txt ref.1023.txt
 | unac | 620 |
 | unk | 13587 |
 
-В тестах это уже видно: `теп<v><tv><imp><p2><sg>+ам\<pol\>` (possessives), `доос<v><tv>\<unac\><p3><sg>` (verbs).
+It was already visible in the tests: `теп<v><tv><imp><p2><sg>+ам\<pol\>` (possessives), `доос<v><tv>\<unac\><p3><sg>` (verbs).
 
-Чем это мешает: (1) анализатор выдаёт «теги», которые не являются тегами, и последующие модули (CG, корректор) их не распознают; (2) генератор не примет на вход `<des>` как тег.
+Why it matters: (1) the analyzer prints "tags" that are not tags, and later modules (CG, a spell checker) do not recognise them; (2) the generator does not accept `<des>` as a tag in its input.
 
-Что предлагаю (не сделано, нужно решение): объявить эти 13 тегов в `Multichar_Symbols` с короткими комментариями. Это изменит вывод анализатора для соответствующих форм, поэтому expected в тестах придётся обновить, а eval перезапустить. Вопросы к тебе: правильны ли названия и значения тегов (например, `unac`, `ppi`, `resu`, `gpr_like`), и не стоит ли некоторые переименовать в стандартные теги Apertium.
+Solution (commit 6acc4a2): the tags were declared in `Multichar_Symbols` with short comments, after the author had confirmed the names and meanings; `resu` and `ppi` were replaced with standard tags.
 
-### Значения тегов (шаг 3б, собирается с автором)
+### Meanings of the tags (step 3b)
 
-Формы — что порождает и разбирает исходный анализатор 038f717 (глагол көр-). «Автор» — значение подтверждено автором проекта; остальное — моя реконструкция по аффиксам lexc, ждёт проверки.
+The forms are what the original analyzer 038f717 generates and analyses (mostly for the verb көр- 'see'). "Author" = the meaning was confirmed by the project author; "reconstruction" = derived from the affixes in the lexc.
 
-| Тег | Аффикс в lexc | Форма 038f717 | Значение | Источник |
+| Tag | Affix in the lexc | Form in 038f717 | Meaning | Source |
 |---|---|---|---|---|
-| des | -ыкса (деривация) | көрүксеп (`<des><gna_perf>`) | желательность, «хотеть» | реконструкция |
-| perf | -ыптар (финитн.) | көрүптер, барыптар `<perf><p3><sg>` | **будущее совершенное**: көрүптер «посмотрит», барыптар «сходит». Тот же `perf` в составе слитного -ыптыр (`<perf><aor>`, бериптир) — это прошедшее повествовательное, нормативно через дефис «берип-тир» (§436, решение автора 2026-12-11); слитная форма — ошибка hyphen_spacing, см. plan.md шаг 6 | автор, 2026-12-11 |
-| perf + ger_perf | -ып-кан | көрүпкен `<perf><ger_perf>` | завершённое действие | автор, 2026-12-11 |
-| ppi | -ыпты / -үптү | көрүптү `<ppi><p3><sg>` | прошедшее совершенное, «что сделал?»: көрүптү = «взглянул» (разовое завершённое действие), в отличие от көрдү = «видел» (`<ifi>`). Ложные разборы в dev: «Азия диптиң», «айыыл-халапты» — существительные (автор, 2026-12-11) | автор, 2026-12-10 |
-| resu → **emph** | -чык/-жык | көржүк, баржык (мен) `<resu>` | у **глагола** с личным окончанием — «же»: «баржык мен» = «я же ходил (туда)». **Решение автора (2026-12-10): переименовать `resu` → `<emph>`** (уже объявлен в lexc, «Emphatic», стоит на частицах моң, ышкажыл). С **существительными** -жык/-жик — уменьшительное; это другой аффикс, к этому тегу не относится | автор, 2026-12-10 |
-| unac | -галак | көргелек `<unac><p3><sg>` | «ещё не сделал» | реконструкция |
-| gna_unac | -галакта | көргелекте `<gna_unac>` | «пока ещё не, до того как» | реконструкция |
-| gna_lim | -гыже | «көргиже» не разбирается | «пока не, до тех пор пока» | реконструкция |
-| gna_mod | -гы дег | болгу дег, алгы дег (форма с пробелом) | вероятность действия или внутреннее желание его сделать, сказанное мягко, не прямо | автор, 2026-12-11 |
-| gpr_like | -ганзыг | көргензиг, дээнзиг `<gpr_like>` | желание, более мечтательный тон | автор, 2026-12-11 |
-| gpr_perf | -ыпкы дег | кылыпкы дег, шыдапкы дег (форма с пробелом) | «такой, который можно / стоит сделать» (уточнение автора 2026-12-11; ранее записано «словно, будто») | автор, 2026-12-11 |
-| pol | +ам после повелит. | көрем `<imp><p2><sg>+ам<pol>` | **мягкое повелительное**: «ажылдап көрем» — «давай уже поработай», не приказ. Подключено только к 2 л. ед. ч. («көрүңерем» не разбирается) и даёт много ложных разборов (эртем, Тывам, адам, кожам) — шаг 5 | автор, 2026-12-11 |
-| unk | `<np><unk>` | — | имя собственное неизвестного типа (служебный) | реконструкция |
+| des | -ыкса (derivation) | көрүксеп (`<des><gna_perf>`) | desiderative, 'want to' | reconstruction |
+| perf | -ыптар (finite) | көрүптер, барыптар `<perf><p3><sg>` | **future perfective**: көрүптер 'will take a look', барыптар 'will go (and come back)'. The same `perf` inside the solid -ыптыр (`<perf><aor>`, бериптир) is the past narrative, whose normative spelling has a hyphen, "берип-тир" (§ 436, author's decision 2026-12-11); the solid form is a hyphen_spacing error, see plan.md, step 6 | author, 2026-12-11 |
+| perf + ger_perf | -ып-кан | көрүпкен `<perf><ger_perf>` | completed action | author, 2026-12-11 |
+| ppi | -ыпты / -үптү | көрүптү `<ppi><p3><sg>` | past perfective, 'what did [someone] do?': көрүптү = 'took a look' (a single completed action), as opposed to көрдү = 'saw' (`<ifi>`). False analyses in dev: "Азия диптиң", "айыыл-халапты" are nouns (author, 2026-12-11) | author, 2026-12-10 |
+| resu → **emph** | -чык/-жык | көржүк, баржык (мен) `<resu>` | on a **verb** with a personal ending: emphatic, 'but … did' (Russian «же»): "баржык мен" = 'but I did go (there)'. **Author's decision (2026-12-10): rename `resu` → `<emph>`** (already declared in the lexc, "Emphatic", used for the particles моң, ышкажыл). On **nouns** -жык/-жик is a diminutive; that is another affix and has nothing to do with this tag | author, 2026-12-10 |
+| unac | -галак | көргелек `<unac><p3><sg>` | 'has not done yet' | reconstruction |
+| gna_unac | -галакта | көргелекте `<gna_unac>` | 'while not yet, before' | reconstruction |
+| gna_lim | -гыже | "көргиже" is not analysed | 'until, as long as' | reconstruction |
+| gna_mod | -гы дег | болгу дег, алгы дег (a form with a space) | likelihood of an action, or an inner wish to do it, said softly and indirectly | author, 2026-12-11 |
+| gpr_like | -ганзыг | көргензиг, дээнзиг `<gpr_like>` | wish, in a more dreamy tone | author, 2026-12-11 |
+| gpr_perf | -ыпкы дег | кылыпкы дег, шыдапкы дег (a form with a space) | 'such that can / is worth doing' (the author's clarification of 2026-12-11; recorded earlier as 'as if') | author, 2026-12-11 |
+| pol | +ам after the imperative | көрем `<imp><p2><sg>+ам<pol>` | **soft imperative**: "ажылдап көрем" = 'come on, do some work', not an order. It was attached only to the 2nd person singular ("көрүңерем" was not analysed; added in step 5) and gives many false analyses (эртем, Тывам, адам, кожам) | author, 2026-12-11 |
+| unk | `<np><unk>` | — | proper noun of unknown type (technical) | reconstruction |
 
-Сверка со стандартными тегами Apertium (wiki «List of symbols», ред. 2025-02-21; «Turkic lexicon», ред. 2018-06-14):
-- есть в общем списке Apertium с тем же значением: `perf` (Perfective), `pol` (Polite), `ger_perf` (Perfect gerund), `gpr_perf` (Perfect verbal adjective);
-- нет ни в общем списке, ни в тюркских рекомендациях: эмфатическое/«же», желательность, «ещё не», «пока не», «словно/будто», уменьшительность, неизвестное имя собственное. Для них стандартных тегов нет — остаются тегами tyv, объявленными в Multichar_Symbols с комментарием;
-- в самом tyv lexc уже объявлен `<emph>` («Emphatic»), он стоит на частицах моң, ышкажыл.
+Comparison with the standard Apertium tags (wiki "List of symbols", rev. 2025-02-21; "Turkic lexicon", rev. 2018-06-14):
+- in the general Apertium list with the same meaning: `perf` (Perfective), `pol` (Polite), `ger_perf` (Perfect gerund), `gpr_perf` (Perfect verbal adjective);
+- neither in the general list nor in the Turkic recommendations: emphatic, desiderative, 'not yet', 'while not yet', 'as if', diminutive, proper noun of unknown type. There are no standard tags for them, so they stay as tyv tags, declared in Multichar_Symbols with a comment;
+- the tyv lexc itself already declares `<emph>` ("Emphatic"), used for the particles моң, ышкажыл.
 
-## make test после исправления
+## make test after the fix
 
-`make test`: **All tests pass**, exit 0. Все 21 корпус: 100 % pass (verbs 128/128, twol 1/1). Совпадение с gold не изменилось: 1875/2602 (72.06 %). Это опорная точка для шагов 4–6: pass должен оставаться 100 %, а совпадение с gold не должно падать.
+`make test`: **All tests pass**, exit 0. All 21 corpora: 100 % pass (verbs 128/128, twol 1/1). The match with the gold did not change: 1875/2602 (72.06 %). This is the reference point for steps 4–6: pass must stay at 100 %, and the match with the gold must not fall.

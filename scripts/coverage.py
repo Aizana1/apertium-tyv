@@ -44,7 +44,7 @@ class Acc:
 
 
 def header(first):
-    cols = [first, 'texts', 'tokens', 'cov %', 'cov без рус. %', 'cov по частям %', 'склеено %'] + \
+    cols = [first, 'texts', 'tokens', 'cov %', 'cov without Russian %', 'cov by parts %', 'glued %'] + \
            [CAT_SHORT[c] + ' %' for c in tyvcov.CATEGORIES]
     return '| ' + ' | '.join(cols) + ' |\n|' + '---|' * len(cols)
 
@@ -111,15 +111,15 @@ def main():
     lines = [f'# Coverage: split={a.split}, analyzer={a.analyzer}',
              '', f'Data: {a.data}' + (f', category={a.category}' if a.category else '') +
              (f', kind={a.kind}' if a.kind else ''), '',
-             'Категории непокрытых токенов даны в % от всех токенов среза. '
-             '«н/нг*» — верхняя оценка (бывают ложные совпадения, напр. диин→дииң). '
-             '«склеено» — токены, склеенные из «X- Y» или «X дыр/ла/даа» (hyphen_spacing; ошибка написания, '
-             'даже если склеенное слово покрыто). '
-             '«cov по частям» — слово через дефис считается покрытым, если покрыта каждая часть '
-             '(для сравнения с замером через lt-proc; основной показатель — cov).', '',
-             header('срез'), total.row('**всего**')]
+             'The categories of uncovered tokens are in % of all tokens of the slice. '
+             '"н/нг*" is an upper bound (there are false matches, e.g. диин→дииң). '
+             '"glued": tokens glued from "X- Y" or "X дыр/ла/даа" (hyphen_spacing; a spelling error '
+             'even if the glued word is covered). '
+             '"cov by parts": a hyphenated word counts as covered if every part is covered '
+             '(for comparison with measuring by lt-proc; the main figure is cov).', '',
+             header('slice'), total.row('**all**')]
     for name, d in by.items():
-        lines += ['', f'## По срезу: {name}', '', header(name)]
+        lines += ['', f'## By {name}', '', header(name)]
         keys = sorted(d, key=lambda k: (-d[k].tok, k)) if name == 'group' else sorted(d)
         lines += [d[k].row(k) for k in keys]
     report = '\n'.join(lines) + '\n'

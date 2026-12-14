@@ -1,139 +1,137 @@
-# План проекта
+# Project plan
 
-Расширение apertium-tyv для текстов из соцсетей. Ветка `social-media-coverage`. После каждого шага — остановка и проверка. Лингвистические решения принимает автор проекта.
+Extending apertium-tyv to social-media texts. Branch `social-media-coverage`. After each step the work stops for review. Linguistic decisions are made by the project author, a native speaker of Tuvan.
 
-Главный принцип: нормативный анализатор и генератор остаются строгими; ошибки распознаёт только отдельный терпимый режим.
+Main principle: the normative analyzer and generator stay strict; errors are recognised only by a separate relaxed mode.
 
-| # | Шаг | Статус |
+| # | Step | Status |
 |---|---|---|
-| 1 | Окружение, сборка, `make test`, `eval/`, `notes/baseline.md` | готово |
-| 2 | Подготовка данных, dev/test, скрипт замера, исходный замер | готово |
-| 3 | Список топ-500 для ручной разметки, инструкция, выборка IAA | готово: топ-500 и IAA (каппа 0,806) |
-| 3а | Золотой стандарт разборов (400 единиц из test) | готово: размечена 151 (`scripts/gold_page.py`) |
-| 3б | Объявление 13 необъявленных тегов | готово |
-| 4 | Пополнение словаря (lexicon_gap, proper_name) | порции 1 и 2 готовы (проверены автором); остальные lexicon_gap не сделаны |
-| 5 | Морфология (morph_gap: стяжённые формы, -ңерем, частицы, послелоги) | часть готова (проверена автором): падежи аббревиатур, көөр/бээр, -ңерем, эккеп; `<pres>` и `<gna_when>` (тур мен, турда), кээп, апкан; остальное не сделано |
-| 6 | Терпимый режим `tyv-morph-relax` + склейка частиц | готово: `make relax`, `scripts/relax.py` |
-| 7 | Оценка на test | готово: `notes/results.md` |
+| 1 | Environment, build, `make test`, `eval/`, `notes/baseline.md` | done |
+| 2 | Data preparation, dev/test split, measurement script, baseline measurement | done |
+| 3 | Top-500 list for manual annotation, guidelines, IAA sample | done: top 500 and IAA (kappa 0.806) |
+| 3a | Gold standard of analyses (400 units from test) | done: 151 annotated (`scripts/gold_page.py`) |
+| 3b | Declaring 13 undeclared tags | done |
+| 4 | Lexicon (lexicon_gap, proper_name) | batches 1 and 2 done (reviewed by the author); the remaining lexicon_gap words are not done |
+| 5 | Morphology (morph_gap: contracted forms, -ңерем, particles, postpositions) | partly done (reviewed by the author): cases of abbreviations, көөр/бээр, -ңерем, эккеп; `<pres>` and `<gna_when>` (тур мен, турда), кээп, апкан; the rest is not done |
+| 6 | Relaxed mode `tyv-morph-relax` + gluing of particles | done: `make relax`, `scripts/relax.py` |
+| 7 | Evaluation on test | done: `notes/results.md` |
 
-## 1. Окружение — готово
+## 1. Environment — done
 
-См. `notes/baseline.md`. eval: P 95.03 / R 97.93 / F 96.46. `make test`: все 21 корпус проходят после обновления expected под новые версии инструментов (de74732).
+See `notes/baseline.md`. eval: P 95.03 / R 97.93 / F 96.46. `make test`: all 21 corpora pass after the expected files were updated for the new tool versions (de74732).
 
-## 2. Данные и замер — готово
+## 2. Data and measurement — done
 
-См. `notes/coverage_baseline.md`. Скрипты `scripts/prepare_corpus.py`, `scripts/coverage.py`. Исходное покрытие (038f717), **заморожено 2026-11-27**: dev 79.2 %, test 78.8 % (со склейкой «X- Y» и «X дыр/ла/ле/даа» с пометкой и с разбором клитик через дефис, как в lt-proc). Вторая заморозка после решений по частицам: дээ/тээ, тур/түр, та и др. не склеиваются; «анаа» не считается ошибкой клавиатуры. Третья заморозка 2026-12-10: исключены тексты в декоративных шрифтах и русские одиночные буквы; dev 79.5 %, test 79.1 %. Test закрыт до шага 7 (кроме шага 3а, см. ниже).
+See `notes/coverage_baseline.md`. Scripts `scripts/prepare_corpus.py`, `scripts/coverage.py`. Baseline coverage (038f717), **frozen on 2026-11-27**: dev 79.2 %, test 78.8 % ("X- Y" and "X дыр/ла/ле/даа" are glued and marked, hyphenated clitics are analysed as in lt-proc). Second freeze after the decisions on particles: дээ/тээ, тур/түр, та and others are not glued; "анаа" is not counted as a keyboard error. Third freeze on 2026-12-10: texts in decorative fonts and Russian single letters are excluded; dev 79.5 %, test 79.1 %. The test split is locked until step 7 (except for step 3a, see below).
 
-## 3. Список для разметки — готово
+## 3. List for annotation — done
 
-`scripts/make_annotation_list.py` → `../apertium-tyv-data/annotation_top500.csv` и `annotation_iaa100.csv`. Разметка в две колонки: `category` (что с написанием) и `norm_status` (known / lexicon_gap / morph_gap; known — `scripts/fill_norm_status.py`). Правила: `notes/annotation_guidelines.md`, часть 1. После разметки: согласие разметчиц (`scripts/iaa.py`: доля совпадений и каппа Коэна по основной метке category, бинарно по каждой категории, по norm_status).
+`scripts/make_annotation_list.py` → `../apertium-tyv-data/annotation_top500.csv` and `annotation_iaa100.csv`. Two columns are annotated: `category` (what is the matter with the spelling) and `norm_status` (known / lexicon_gap / morph_gap; known is set by `scripts/fill_norm_status.py`). Rules: `notes/annotation_guidelines.md`, part 1. After the annotation: inter-annotator agreement (`scripts/iaa.py`: share of matches and Cohen's kappa for the main label of category, binary for each category, and for norm_status).
 
-Результат (2026-12-14, 100 строк, в обеих разметках заполнены все 100): основная метка — совпадение 87,0 %, каппа Коэна 0,806. Бинарно: keyboard_error 0,940; russian 0,922; correct 0,769; typo 0,421; abbr_sms 0,374 (у двух последних мало примеров: 6 и 3, 3 и 7). normative_form совпала в 89,8 % из 49 строк. По norm_status согласие не посчитано: вторая разметчица эту колонку не заполняла. Опечатка метки `hypen_spacing` (I080) исправлена только во временной копии. Метки автора взяты в текущем виде, после правок 11–14 декабря; с метками от 10 декабря: 86,0 %, каппа 0,790.
+Result (2026-12-14, 100 rows, all 100 filled in by both annotators): main label — agreement 87.0 %, Cohen's kappa 0.806. Binary: keyboard_error 0.940; russian 0.922; correct 0.769; typo 0.421; abbr_sms 0.374 (the last two have few examples: 6 and 3, 3 and 7). normative_form agrees in 89.8 % of 49 rows. Agreement on norm_status was not computed: the second annotator did not fill in this column. The mistyped label `hypen_spacing` (I080) was corrected only in a temporary copy. The author's labels are taken in their current state, after the edits of 11–14 December; with the labels of 10 December: 86.0 %, kappa 0.790.
 
-## 3а. Золотой стандарт разборов — готово (151 единица)
+## 3a. Gold standard of analyses — done (151 units)
 
-Цель: измерить не только покрытие, но и точность/полноту разборов на текстах из соцсетей, для строгого и терпимого анализатора.
+Aim: to measure not only coverage but also the precision and recall of analyses on social-media texts, for the strict and the relaxed analyzer.
 
-- `scripts/gold.py sample` → `../apertium-tyv-data/gold_test400.csv`: 400 единиц lt-proc из исходного (до склейки) текста test, пропорционально category × kind, seed 42. Для каждой: контекст и все разборы исходного анализатора 038f717 (`../apertium-tyv-038f717/`, отдельный git worktree).
-- Автор заполняет `intended_form` (что хотел написать автор текста) и `gold_analyses` (правильные разборы через `/`). `gold.py fill` добавляет разборы intended_form как кандидаты.
-- `gold.py eval --mode strict`: для единицы с ошибкой эталон — «неизвестно» (`*surface`); `--mode relaxed`: эталон — разборы intended_form. P/R/F считает сам `eval/evaluate-morph.py`, поэтому они сопоставимы с eval/. Цифры выдаются для всех единиц и отдельно для правильно и неправильно написанных.
-- Исходные P/R/F — сборка 038f717; на шаге 7 тот же файл оценивается итоговым строгим анализатором и терпимым режимом. Если итоговый анализатор выдаёт новый разбор, которого нет в эталоне, его проверяет автор.
-- Слова из этой выборки не добавляются в lexc на её основании (только если они независимо есть в разметке dev).
+- `scripts/gold.py sample` → `../apertium-tyv-data/gold_test400.csv`: 400 lt-proc units from the original (unglued) test text, proportional to category × kind, seed 42. For each unit: the context and all analyses of the original analyzer 038f717 (`../apertium-tyv-038f717/`, a separate git worktree).
+- The author fills in `intended_form` (what the writer meant to write) and `gold_analyses` (the right analyses, separated by `/`). `gold.py fill` adds the analyses of intended_form as candidates.
+- `gold.py eval --mode strict`: the reference for a misspelled unit is "unknown" (`*surface`); `--mode relaxed`: the reference is the analyses of intended_form. P/R/F is computed by `eval/evaluate-morph.py` itself, so the figures are comparable with eval/. They are given for all units and separately for correctly written and misspelled ones.
+- The baseline P/R/F is the build 038f717; in step 7 the same file is evaluated with the final strict analyzer and the relaxed mode. If the final analyzer gives a new analysis that is not in the reference, the author checks it.
+- Words from this sample are not added to the lexc on its basis (only if they occur independently in the dev annotation).
 
-Правила разметки: `notes/annotation_guidelines.md`, часть 2.
+Annotation rules: `notes/annotation_guidelines.md`, part 2.
 
-## 3б. Объявление 13 тегов — новый, ждёт решения
+## 3b. Declaring 13 tags — done
 
-Теги, которые используются в lexc, но не объявлены в Multichar_Symbols (`des`, `ger_perf`, `gna_lim`, `gna_mod`, `gna_unac`, `gpr_like`, `gpr_perf`, `perf`, `pol`, `ppi`, `resu`, `unac`, `unk`; список и строки — в `notes/baseline.md`). Из-за этого lt-proc выдаёт их экранированными (`\<des\>`).
+Tags used in the lexc but not declared in Multichar_Symbols (`des`, `ger_perf`, `gna_lim`, `gna_mod`, `gna_unac`, `gpr_like`, `gpr_perf`, `perf`, `pol`, `ppi`, `resu`, `unac`, `unk`; list and line numbers in `notes/baseline.md`). Because of this lt-proc printed them escaped (`\<des\>`).
 
-1. Автор решает названия и значения тегов (оставить или переименовать в стандартные теги Apertium).
-2. **Отдельный коммит**: объявление тегов в Multichar_Symbols (и переименование, если решено), без других изменений lexc.
-3. `make`, `make test` (обновить expected только для записей, где изменилось экранирование/названия тегов, с проверкой, что набор разборов тот же), `eval/` — не хуже исходного.
-4. Сделать до шага 4, чтобы новые записи lexc сразу использовали правильные теги.
+1. The author decides on the names and meanings of the tags (keep them or rename them to standard Apertium tags).
+2. **Separate commit**: declaring the tags in Multichar_Symbols (and renaming, if decided), with no other lexc changes.
+3. `make`, `make test` (update expected only for entries whose escaping or tag names changed, checking that the set of analyses is the same), `eval/` not worse than the baseline.
+4. To be done before step 4, so that new lexc entries use the right tags from the start.
 
-Решения по тегам (таблица — `notes/baseline.md`, «Значения тегов»):
-- `resu` → `<emph>` (автор, 2026-12-10).
-- Предложено, ждёт решения: `ppi` → `<perf><ifi>`; `gpr_perf` → `<perf><gna_mod>`; `perf` у -ыптар/-ыптыр → `<perf><aor>` или `<perf><evid>` (зависит от значения «көрүптер/көрүптүр»); остальные (`des`, `unac`, `gna_unac`, `gna_lim`, `gna_mod`, `gpr_like`, `pol`, `ger_perf`, `unk`) — объявить как есть.
+Outcome (commit 6acc4a2): 11 tags declared, `resu` → `<emph>`, `ppi` → `<perf><ifi>`, `perf` in -ыптар → `<perf><aor>`. `des`, `unac`, `gna_unac`, `gna_lim`, `gna_mod`, `gpr_like`, `gpr_perf`, `pol`, `ger_perf`, `perf`, `unk` are declared under their old names. Meanings: `notes/baseline.md`, "Meanings of the tags".
 
-## 4. Пополнение словаря — после разметки
+## 4. Lexicon — batches 1 and 2 done
 
-Только lexicon_gap (и proper_name — отдельными порциями). Дополнительно (из comment в разметке): «үен» — самостоятельное слово с тем же значением, что үен-даян (строка 210 топ-500). По частотности, порциями по 20–50 слов. Для каждого слова — класс продолжения по образцу похожих слов в lexc и сгенерированная парадигма на проверку. Новые записи помечаются `! added: social-media`. После каждой порции: `make`, `make test`, `eval/` (не хуже исходного), коммит.
+Only lexicon_gap (and proper_name, in separate batches). In addition (from the comments in the annotation): "үен" is a word of its own with the same meaning as үен-даян (row 210 of the top 500). Words are taken by frequency, in batches of 20–50. Each word gets a continuation class on the model of similar words in the lexc, and its generated paradigm is checked. New entries are marked `! added: social-media`. After every batch: `make`, `make test`, `eval/` (not worse than the baseline), commit.
 
-## 5. Морфология — после разметки
+## 5. Morphology — partly done
 
-Стяжённые формы (көөр, бээр…), вежливый императив -ңерем, частицы после местоимений (ол-ла, бир-ле), послелоги через дефис (талазы-биле) и другие morph_gap из разметки. Сначала объяснение, где и как это реализовано в lexc/twol, и предложение изменений. Допустимые варианты — `Dir/LR`. На каждое исправление — регрессионные тесты в `test/` и `test/tests.json`.
+Contracted forms (көөр, бээр…), the polite imperative -ңерем, particles after pronouns (ол-ла, бир-ле), hyphenated postpositions (талазы-биле) and other morph_gap words from the annotation. First an explanation of where and how this is implemented in lexc/twol, and a proposal for the change. Acceptable variants are marked `Dir/LR`. Every fix gets regression tests in `test/` and `test/tests.json`.
 
-Генератор (решение автора, 2026-12-14): аорист көр-, бер- только стяжённый (көөр, бээр, бээрге), -ып форма ал-, эккел- только ап, эккеп. Анализатор по-прежнему принимает и көрер, берер, алып. Технически: строки глаголов разделены на `Dir/LR` и `Dir/RL` (лексиконы V-…-NOAOR, V-…-CONTR). Также аптар, апкаш вместо алыптар, алыпкаш (анализатор принимает и те, и другие) и эккелиңер вместо «эккээңер» (ошибка, убрана и из анализатора). Позже стянуты и кээп, апкан, апты, эккептер (см. ниже).
+Generator (author's decision, 2026-12-14): the aorist of көр-, бер- is generated only contracted (көөр, бээр, бээрге), the -ып form of ал-, эккел- only as ап, эккеп. The analyzer still accepts көрер, берер, алып. Technically: the verb lines are split into `Dir/LR` and `Dir/RL` (lexicons V-…-NOAOR, V-…-CONTR). Also аптар, апкаш instead of алыптар, алыпкаш (the analyzer accepts both), and эккелиңер instead of "эккээңер" (an error, removed from the analyzer too). Later кээп, апкан, апты, эккептер were contracted as well (see below).
 
-### morph_gap: «турда», «олурда» (сделано 2026-12-14, решения автора)
+### morph_gap: "турда", "олурда" (done on 2026-12-14, author's decisions)
 
-**Что было не так** (анализатор 9186f76). «турда» = тур- + «когда / пока» («бичии турда», «тулчуп турда», «11.00 шак турда»). Анализатор даёт только `тур<n><loc>` («в туре»). Покрытие этого не показывает: слово считается известным, но разбор неверный. «олурда» неизвестно совсем (в топ-500 ранг 442 размечено автором как morph_gap).
+**What was wrong** (analyzer 9186f76). "турда" = тур- 'be, stand' + 'when, while' ("бичии турда" 'when [one] was little', "11.00 шак турда" 'at 11 o'clock'). The analyzer gave only `тур<n><loc>` ('in the tour'). Coverage does not show this: the word counts as known, but its analysis is wrong. "олурда" was not known at all (rank 442 in the top 500, labelled morph_gap by the author).
 
-**Частота в dev** (исходный текст до склейки, вместе с формами на -ла/-даа; «СМИ» — посты OfficialMedia). Анализатор 9186f76, у 038f717 разборы те же.
+**Frequency in dev** (original text before gluing, including forms with -ла/-даа; "media" = OfficialMedia posts). Analyzer 9186f76; 038f717 gives the same analyses.
 
-| Основа | -да | 1 л. ед. | 2 л. ед. | 3 л. | 1 л. мн. | 2 л. мн. | Всего | Разбор сейчас |
+| Stem | -да | 1 sg | 2 sg | 3 | 1 pl | 2 pl | Total | Analysis before the fix |
 |---|---|---|---|---|---|---|---|---|
-| тур | турда 2074 (СМИ 518) | турумда 240 | туруңда 9 | турунда 19 | турувуста 140 | туруңарда 8 | 2490 | только `тур<n>` — **неверно** |
-| олур | олурда 165 (СМИ 38) | олурумда 56 | олуруңда 2 | олурунда 1 | олурувуста 21 | — | 245 | **неизвестно** |
-| чор | чорда 361 (СМИ 95) | чорумда 65 | чоруңда 3 | чорунда 3 | чорувуста 35 | чоруңарда 3 | 470 | `чор<v><iv><ger_aor><loc>`, `<vaux>` — верно |
-| чыдыр | чыдырда 224 (СМИ 29) | чыдырымда 74 | — | чыдырында 1 | чыдырывыста 9 | — | 308 | `чыт<v><iv><ger_aor><loc>` — верно, но нет `<vaux>` |
+| тур | турда 2074 (media 518) | турумда 240 | туруңда 9 | турунда 19 | турувуста 140 | туруңарда 8 | 2490 | only `тур<n>` — **wrong** |
+| олур | олурда 165 (media 38) | олурумда 56 | олуруңда 2 | олурунда 1 | олурувуста 21 | — | 245 | **unknown** |
+| чор | чорда 361 (media 95) | чорумда 65 | чоруңда 3 | чорунда 3 | чорувуста 35 | чоруңарда 3 | 470 | `чор<v><iv><ger_aor><loc>`, `<vaux>` — the right verb |
+| чыдыр | чыдырда 224 (media 29) | чыдырымда 74 | — | чыдырында 1 | чыдырывыста 9 | — | 308 | `чыт<v><iv><ger_aor><loc>` — the right verb, but no `<vaux>` |
 
-Ещё 8 форм с клавиатурными заменами (ӊ вместо ң, «турында») в таблицу не вошли.
+Another 8 forms with keyboard substitutions (ӊ for ң, "турында") are not in the table.
 
-- Перед «турда» стоит деепричастие на -п в 1459 случаях из 2074 (70 %), на -байн в 68, остальное (существительное, прилагательное, время, другие формы глагола) в 547.
-- Значение «в туре» в dev не найдено: 0 в случайной выборке из 45 контекстов и 0 среди случаев с порядковым числительным или словом «финал», «төнчү» и т. п. рядом (3 совпадения, все глагольные). Полностью все 2074 контекста не просматривались.
-- Полные формы редки: турарда 8, олурарда 5, чыдарда 7, но чоруурда 66. Их анализатор разбирает (`<ger_aor><loc>`), как и -р + да у остальных глаголов (алырда, кылырда, кирерде).
+- "турда" is preceded by a converb in -п in 1459 cases out of 2074 (70 %), by one in -байн in 68, and by something else (noun, adjective, time, other verb forms) in 547.
+- The meaning 'in the tour' was not found in dev: 0 in a random sample of 45 contexts and 0 among the cases with an ordinal number or a word such as "финал", "төнчү" nearby (3 matches, all verbal). The 2074 contexts were not all read.
+- Full forms are rare: турарда 8, олурарда 5, чыдарда 7, but чоруурда 66. The analyzer knows them (`<ger_aor><loc>`), like -р + да of other verbs (алырда, кылырда, кирерде).
 
-**Грамматика** (Исхаков–Пальмбах 1961). Это не деепричастие, а причастие в местном падеже:
-- § 421, с. 359: тур, чор, олур — усечённое древнее причастие будущего времени: тур < турур, чор < чорур, олур < олурур. § 422, с. 360: у чыт- форма чыдыр, без усечения.
-- § 358, п. 2, с. 309: причастие будущего времени в местном падеже в придаточных предложениях обозначает одновременность (хуваарда «когда делят»).
-- Примеры с самой формой: «ажып чыдырда» (§ 396, с. 331), «көрүп бар чыдырда» (с. 375).
-- Отдельного описания «турда», «олурда» не найдено. Вывод «усечённое причастие + местный падеж» сделан из § 421 и § 358. Поиск шёл по автоматически распознанному скану, форма могла быть пропущена; § 358, 396, 421 сверены со сканом, § 422 и пример на с. 375 — только по распознанному тексту.
+**Grammar** (Iskhakov & Palmbakh 1961, *Grammatika tuvinskogo iazyka*). By origin the form is a participle in the locative:
+- § 421, p. 359: тур, чор, олур are the truncated old future participle: тур < турур, чор < чорур, олур < олурур. § 422, p. 360: чыт- has the form чыдыр, without truncation.
+- § 358, item 2, p. 309: the future participle in the locative expresses simultaneity in subordinate clauses (хуваарда 'when they divide').
+- Examples with the form itself: "ажып чыдырда" (§ 396, p. 331), "көрүп бар чыдырда" (p. 375).
+- No separate description of "турда", "олурда" was found. The conclusion "truncated participle + locative" combines § 421 and § 358. The search was done on an automatically recognised scan, so a mention could have been missed; § 358, 396, 421 were checked against the scan, § 422 and the example on p. 375 only against the recognised text.
 
-**Причина в lexc** (до исправления). У чор- есть вторая запись `чор:чо%{р%}`, которая даёт усечённую форму, у чыт- — `V-IV` (чыдыр). У тур- и олур- есть только `V-IV-AR` / `VAUX-AR` (турар, олурар); усечённая форма есть лишь как `тур<vaux><aor>` (`Dir/LR`, FIXME).
+**Cause in the lexc** (before the fix). чор- has a second entry `чор:чо%{р%}`, which gives the truncated form, and чыт- has `V-IV` (чыдыр). тур- and олур- had only `V-IV-AR` / `VAUX-AR` (турар, олурар); the truncated form existed only as `тур<vaux><aor>` (`Dir/LR`, FIXME).
 
-**Та же причина, другой пробел:** «олур мен / сен / бис / силер» (626 в dev) — «олур» разбирается только как повелительное наклонение, настоящего времени (§ 421) нет. У «тур мен» есть `<vaux><aor>`, но нет `<v><iv><aor>`.
+**Another gap with the same cause:** "олур мен / сен / бис / силер" (626 in dev): "олур" was analysed only as an imperative, the present tense (§ 421) was missing. "тур мен" had `<vaux><aor>` but no `<v><iv><aor>`.
 
-**Решения автора и что сделано:**
-- **Время.** Простое настоящее тур-, чор-, олур-, чыт- (§ 421–422, 444) — отдельное время, не стяжение -ар. Тег `<pres>`, как в apertium-kaz у жатыр, тұр, отыр, жүр; у `<v><iv>` и `<vaux>`. Вариант 3-го лица туру, чору, олуру (§ 421) — только анализ.
-- **-да «когда / пока»** — временное деепричастие `<gna_when>` (название тега из apertium-tur), лицо — притяжательным аффиксом: турумда `<gna_when><px1sg>`.
-- **Генератор** даёт турда, олурда, чорда, чыдырда. Длинные турарда, олурарда, чыдарда, чоруурда — только анализ.
-- **Стяжённые** в генераторе: кээп (с `<vaux>`), апкан, апты, эккептер; полные келип, алыпкан, алыпты, эккээптер — только анализ. Формы кел- с `<perf>` (кээптер) не тронуты: нет данных.
-- **Чор и чыдыр больше не причастия** (нет `<gpr_aor>`, `<ger_aor>`): § 422 — чыдыр «потеряла свои причастные качества»; § 425 — причастия образуются от чору- (чоруур, чораан), у чыт- причастие чыдар.
-- **Расхождение с авторами apertium-tyv:** в `test/verbs-morph-gold.txt` эталон для «чор» — `чор<v><iv><aor><p3><sg>`, у нас `<pres>`. Основание: § 421 даёт парадигму простого настоящего «мен чор мен … ол чор // ол чору», § 425 относит причастие на -ур к основе чору-. Файл gold не изменён; в `test/verbs-gen-input.txt` вход `<aor>` заменён на `<pres>`.
+**Author's decisions and what was done:**
+- **Tense.** The simple present of тур-, чор-, олур-, чыт- (§ 421–422, 444) is a tense of its own, not a contraction of -ар. Tag `<pres>`, as in apertium-kaz for жатыр, тұр, отыр, жүр; for both `<v><iv>` and `<vaux>`. The 3rd-person variants туру, чору, олуру (§ 421) are analysed only.
+- **-да 'when, while'** is a temporal converb, `<gna_when>` (tag name from apertium-tur); the person is marked by a possessive affix: турумда `<gna_when><px1sg>`.
+- **The generator** gives турда, олурда, чорда, чыдырда. The long турарда, олурарда, чыдарда, чоруурда are analysed only.
+- **Contracted forms** in the generator: кээп (also as `<vaux>`), апкан, апты, эккептер; the full келип, алыпкан, алыпты, эккээптер are analysed only. The `<perf>` forms of кел- (кээптер) were left alone: there are no data.
+- **чор and чыдыр are no longer participles** (no `<gpr_aor>`, `<ger_aor>`): § 422 says that чыдыр has lost its participial qualities; § 425: the participles are formed from чору- (чоруур, чораан), and the participle of чыт- is чыдар.
+- **Difference from the authors of apertium-tyv:** in `test/verbs-morph-gold.txt` the reference for "чор" is `чор<v><iv><aor><p3><sg>`, here it is `<pres>`. Grounds: § 421 gives the paradigm of the simple present "мен чор мен … ол чор // ол чору", and § 425 assigns the participle in -ур to the stem чору-. The gold answer was not changed; in `test/verbs-gen-input.txt` the input `<aor>` was replaced with `<pres>`.
 
-**Результат** (dev, относительно 9186f76): +22 типа / +351 словоупотребление, −9 типов / −19.
+**Result** (dev, compared with 9186f76): +22 types / +351 tokens, −9 types / −19 tokens.
 
-**Потерянные формы — кандидаты для терпимого режима** (в постах СМИ 0, автор принимает): чоруннар 10 (ошибка вместо чоруңар; прежний разбор был ложным), чорум 2, чорумга 1, чорже 1, чорул 1, чорун 1, чыдырга 1, чыдырларда 1, чыдырымга 1.
+**Lost forms, candidates for the relaxed mode** (0 in media posts; accepted by the author): чоруннар 10 (a misspelling of чоруңар; the earlier analysis was false), чорум 2, чорумга 1, чорже 1, чорул 1, чорун 1, чыдырга 1, чыдырларда 1, чыдырымга 1.
 
-**Открытые вопросы:**
-1. «Турда» = `тур<n><loc>` («в туре») оставлено как второй разбор; выбирать по контексту должно правило CG (`.rlx`) — сделать позже.
-2. Отложено: стянуть остальные `<perf>` формы эккел- (эккепти, эккепкен, эккепкеш вместо эккээпти, эккээпкен, эккээпкеш), как у ал-; полные — `Dir/LR`. В корпусе все по 0, поэтому не срочно.
+**Open questions:**
+1. "турда" = `тур<n><loc>` ('in the tour') is kept as a second analysis; a CG rule (`.rlx`) should choose by context — to be done later.
+2. Postponed: contracting the other `<perf>` forms of эккел- (эккепти, эккепкен, эккепкеш instead of эккээпти, эккээпкен, эккээпкеш), as for ал-, with the full forms as `Dir/LR`. All have 0 occurrences in the corpus, so this is not urgent.
 
-**Как скажется на оценке.** Автор заметил «турда» при разметке gold (test), но основание для исправления независимо: частоты dev и «олурда» с меткой morph_gap в топ-500.
+**Effect on the evaluation.** The author noticed "турда" while annotating the gold standard (test), but the grounds for the fix are independent: the dev frequencies and "олурда" labelled morph_gap in the top 500.
 
-## 6. Терпимый режим
-Материал: `scripts/list_aux_tur.py` → `../apertium-tyv-data/aux_tur_dev.csv` — все «-п тур/түр» и «-байн тур/түр», написанные отдельно, на dev (879 пар, 7 164 случая; -п тур 6 804, -байн тур 360), с частотой той же пары через дефис, разборами и контекстами. «-п тур» отдельно — настоящее время (§444), «-п-тур» — прошедшее повествовательное (§436); для задних огублённых основ различаются только дефисом.
+## 6. Relaxed mode — done
 
+Material: `scripts/list_aux_tur.py` → `../apertium-tyv-data/aux_tur_dev.csv` — all "-п тур/түр" and "-байн тур/түр" written separately in dev (879 pairs, 7,164 cases; -п тур 6,804, -байн тур 360), with the frequency of the same pair written with a hyphen, the analyses and contexts. "-п тур" written separately is the present tense (§ 444), "-п-тур" is the past narrative (§ 436); for back rounded stems they differ only in the hyphen.
 
-Отдельный twol/regex-файл для замен о→ө, у→ү, н/нг→ң, ӊ/ҥ→ң, ѳ/ɵ→ө, ұ→ү; цель в Makefile и mode `tyv-morph-relax`. Скрипт: нормативный разбор / ошибка + правильная форма(ы) + тип / неизвестно. Шаг склейки частиц без дефиса с пометкой ошибки. Нормативный анализатор не меняется.
+Plan: a separate twol/regex file for the substitutions о→ө, у→ү, н/нг→ң, ӊ/ҥ→ң, ѳ/ɵ→ө, ұ→ү; a Makefile target and a mode `tyv-morph-relax`. A script: normative analysis / error + correct form(s) + type / unknown. A step that glues particles written without a hyphen and marks the error. The normative analyzer does not change.
 
-Прошедшее повествовательное -ып-тыр (решение автора, 2026-12-11; правило 13 инструкции). Норма — через дефис; анализатор 038f717 разбирает «берип-тир» как берип + -тир (`э<cop><aor><evid>`), «апарып-тыр» тоже. **Но строгий анализатор 038f717 принимает и слитное «бериптир», «барыптыр», «айтырыптыр»** (`<perf><aor><p3><sg>`: деривация `%<perf%>:%>%{i%}п%{y%}т V-COMMON` в LEXICON V-DER, lexc строка 754, + обычный аорист -ыр; не путать со строками 623–624, где -ыптар — будущее совершенное «көрүптер»). На шаге 6: слитные формы перевести в терпимый режим (пометка hyphen_spacing, исправление через дефис); раздельные «-ып тыр» склеивать с пометкой. В строгий анализатор слитные формы не добавлять (например, «апарыптыр» сейчас не разбирается — так и оставить). Убрать ли слитный `<perf><aor>` из строгого анализатора — отдельное решение автора, с объяснением изменения lexc.
+Past narrative -ып-тыр (author's decision, 2026-12-11; rule 13 of the guidelines). The norm is a hyphen; the analyzer 038f717 analyses "берип-тир" as берип + -тир (`э<cop><aor><evid>`), and "апарып-тыр" too. **But the strict analyzer 038f717 also accepts the solid "бериптир", "барыптыр", "айтырыптыр"** (`<perf><aor><p3><sg>`: the derivation `%<perf%>:%>%{i%}п%{y%}т V-COMMON` in LEXICON V-DER, lexc line 754, + the ordinary aorist -ыр; not to be confused with lines 623–624, where -ыптар is the future perfective "көрүптер"). In step 6 solid forms go to the relaxed mode (marked hyphen_spacing, corrected with a hyphen), and "-ып тыр" written separately is glued and marked. Solid forms are not added to the strict analyzer (for example "апарыптыр" is not analysed, and stays so). Whether to remove the solid `<perf><aor>` from the strict analyzer is a separate decision of the author.
 
-Генератор и деривация `<perf>` (решение автора, 2026-12-11; коммит после 7f54c4b). Строка V-DER разделена: копия `! Dir/LR` идёт в `V-COMMON` (анализатор не изменился, покрытие dev побайтно то же), копия `! Dir/RL` — в `V-COMMON-PERFDER`, где нет трёх совпадений с нормативными формами: `<perf><aor>` -ыптыр (норма -ыптар, «көрүптер»: в постах официальных СМИ -ыптар/-иптер 907, -ыптыр 0), `<perf><ifi>` -ывытты (норма -ыпты, «көрүптү»: в прозе -ывытты 0, но в стихах в постах 5 — чорувуттум 2, илгивиттим 2, челзивиттим 1; генератор их теперь не порождает, анализатор чорувуттум разбирает — решение автора), `<perf><gna_perf>` -ыптып (норма -ыпкаш: 515 против 9). Генератор потерял ровно 52 разбора для көр/бар/чор/чору, остальные формы -ывут- сохранены, в том числе живое повелительное `<perf><imp><p2><sg>` (чорувут, салывыт, беривит — 43 в официальных СМИ вместе с комментариями под постами, 336 в комментариях; только в постах: чорувут 2, салывыт 2, беривит 1). Проверить на шаге 6:
-1. Деривация `<perf>`, похоже, применяется к самой себе: `<perf><perf>…` («көрүптүпкен», `<perf><perf><ger_perf>`), потому что V-COMMON ведёт в V-FINITE-REGULAR_NEGATIVE и V-NONFINITE-REGULAR_NEGATIVE-COMMON, где есть `<perf><aor>`, `<perf><ifi>`, `<perf><ger_perf>`, `<perf><gna_perf>`. От одной основы генератор даёт ~608 тыс. разборов с `<perf>` — проверить перегенерацию (и в анализаторе тоже).
-2. Тег «барыпкаш» `<perf><gna_perf>` (строка `%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш`, FIXME: check в V-NONFINITE-REGULAR_NEGATIVE-COMMON) под вопросом: деепричастие -ып ≠ -гаш, тег `<gna_perf>` носит и простое -ып (`%<gna_perf%>:%>%{i%}п`). Решение по тегу — за автором.
+Generator and the derivation `<perf>` (author's decision, 2026-12-11; the commit after 7f54c4b). The V-DER line is split: the copy marked `! Dir/LR` goes to `V-COMMON` (the analyzer is unchanged, dev coverage is byte-identical), the copy marked `! Dir/RL` goes to `V-COMMON-PERFDER`, which lacks three forms that coincide with normative ones: `<perf><aor>` -ыптыр (norm -ыптар, "көрүптер": in posts of official media -ыптар/-иптер 907, -ыптыр 0), `<perf><ifi>` -ывытты (norm -ыпты, "көрүптү": -ывытты 0 in prose, but 5 in poems in posts — чорувуттум 2, илгивиттим 2, челзивиттим 1; the generator no longer produces them, the analyzer still knows чорувуттум — author's decision), `<perf><gna_perf>` -ыптып (norm -ыпкаш: 515 against 9). The generator lost exactly 52 analyses for көр/бар/чор/чору; the other -ывут- forms are kept, including the living imperative `<perf><imp><p2><sg>` (чорувут, салывыт, беривит — 43 in official media including the comments under posts, 336 in comments; in posts only: чорувут 2, салывыт 2, беривит 1). Open points:
+1. The derivation `<perf>` seems to apply to itself: `<perf><perf>…` ("көрүптүпкен", `<perf><perf><ger_perf>`), because V-COMMON leads to V-FINITE-REGULAR_NEGATIVE and V-NONFINITE-REGULAR_NEGATIVE-COMMON, which contain `<perf><aor>`, `<perf><ifi>`, `<perf><ger_perf>`, `<perf><gna_perf>`. From one stem the generator gives about 608 thousand analyses with `<perf>` — overgeneration to be checked (in the analyzer too).
+2. The tag of "барыпкаш", `<perf><gna_perf>` (line `%<perf%>%<gna_perf%>:%>%{i%}п%>%{g%}%{A%}ш`, FIXME: check in V-NONFINITE-REGULAR_NEGATIVE-COMMON), is doubtful: the converb -ып is not -гаш, and `<gna_perf>` is also the tag of the plain -ып (`%<gna_perf%>:%>%{i%}п`). The decision on the tag is the author's.
 
-Написания частицы «диин» (решения автора, 2026-12-11): «дийин» — допустимый вариант (`! Dir/LR` в lexc, генератор даёт только «диин»); «диинь» и «дийн» — ошибки (не варианты), в строгий анализатор не добавлять, в терпимом режиме исправлять на «диин» (тип typo). В постах официальных СМИ: «дийин» 8 при 12 «диин» (вариант подтверждён), настоящих «дийн» 1 (ещё 2 — артефакты вёрстки и мягкого переноса), «диинь» 1, и то как цитируемый пример ошибки.
+Spellings of the particle "диин" (author's decisions, 2026-12-11): "дийин" is an acceptable variant (`! Dir/LR` in the lexc, the generator gives only "диин"); "диинь" and "дийн" are errors, not variants: they are not added to the strict analyzer, and the relaxed mode corrects them to "диин" (type typo). In posts of official media: "дийин" 8 against 12 "диин" (the variant is confirmed), genuine "дийн" 1 (2 more are artefacts of layout and soft hyphens), "диинь" 1, and that one as a quoted example of an error.
 
-Реализация (2026-12-14). `dev/relax.regex` — замены букв, каждая с весом 1; `make relax` собирает `tyv.automorf-relax.hfst` (строгие разборы с весом 0 + ослабленные с тегом `<err_orth>`), mode `tyv-morph-relax` = `hfst-proc -w -l 1`: если есть строгий разбор, выдаётся только он. В обычный `make` это не входит. `scripts/relax.py` для каждого слова даёт: norm / error + исправление + тип / russian / unknown; склеивает частицы, переводит слитное -ып-тыр в дефисное, берёт опечатки из закрытого списка `dev/typos.tsv`. Раздельное «-п тур» не помечается.
+Implementation (2026-12-14). `dev/relax.regex` holds the letter substitutions, each with weight 1; `make relax` builds `tyv.automorf-relax.hfst` (strict analyses with weight 0 + relaxed ones with the tag `<err_orth>`), mode `tyv-morph-relax` = `hfst-proc -w -l 1`: if there is a strict analysis, only that is printed. It is not part of the ordinary `make`. For every word `scripts/relax.py` gives norm / error + correction + type / russian / unknown; it glues particles, turns solid -ып-тыр into the hyphenated form, and takes typos from the closed list `dev/typos.tsv`. "-п тур" written separately is not marked.
 
-Проверка на топ-500 (тот же список, на котором смотрели ошибки, поэтому оценка оптимистичная): из 243 строк keyboard_error с формой автора первое исправление верно в 226, верное есть в списке в 1, неверное в 3, не предложено в 13 (формы ещё нет в lexc или слово принято за русское). Слабое место — короткие слова: «ан» → «аң», «кан» → «каң», «кор» → «көр», «ден» → «дең».
+Check on the top 500 (the same list that was used for looking at errors, so the estimate is optimistic): of 243 keyboard_error rows with a form given by the author, the first correction is right in 226, the right one is listed in 1, the correction is wrong in 3, and none is proposed in 13 (the form is not in the lexc yet, or the word is taken for Russian). The weak point is short words: "ан" → "аң", "кан" → "каң", "кор" → "көр", "ден" → "дең".
 
-Не сделано: `<perf><perf>`, тег «барыпкаш», ошибка twol четтиг-.
+Not done: `<perf><perf>`, the tag of "барыпкаш", the twol error in четтиг-.
 
-## 7. Оценка на test — готово
+## 7. Evaluation on test — done
 
-Результаты: `notes/results.md` (2026-12-14, lexc fc22025). Размечена 151 единица из 400; выборку из 300 исправлений автор не проверял (решено обойтись разметкой gold).
+Results: `notes/results.md` (2026-12-14, lexc fc22025). 151 of the 400 units were annotated. A planned manual check of 300 random corrections was not done; the gold annotation is used instead.
 
-Нормативное покрытие до и после; доля слов, распознанных терпимым режимом как ошибка; P/R/F на золотом стандарте 3а до (038f717) и после; случайная выборка из 300 разборов и исправлений для ручной проверки точности; регрессия (`make test`, `eval/`). Итоговая таблица на английском.
+Measured: normative coverage before and after; the share of words the relaxed mode recognises as errors; P/R/F on the gold standard 3a before (038f717) and after; regression (`make test`, `eval/`).

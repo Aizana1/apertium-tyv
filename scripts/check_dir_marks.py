@@ -44,7 +44,7 @@ def check(path):
             if not hits:
                 continue
             if len(hits) > 1:
-                errors.append((n, f"Dir/ встречается {len(hits)} раза", line))
+                errors.append((n, f"Dir/ occurs {len(hits)} times", line))
                 continue
             # a commented-out entry ("!колледж:колледж N5 ; ! Dir/LR") keeps
             # its mark: check the entry itself
@@ -55,9 +55,9 @@ def check(path):
             c = comment_start(line)
             m = MARK.search(line)
             if c < 0 or m is None or m.start() < c:
-                errors.append((n, "Dir/ не в виде пометки «! Dir/XX» в комментарии", line))
+                errors.append((n, "Dir/ is not written as a mark \"! Dir/XX\" in the comment", line))
             elif not line[:c].strip():
-                errors.append((n, "пометка Dir/ в строке без записи lexc", line))
+                errors.append((n, "Dir/ mark on a line without a lexc entry", line))
     return errors
 
 
@@ -67,7 +67,7 @@ def main():
     for n, msg, line in errors:
         print(f"{path}:{n}: {msg}\n    {line}", file=sys.stderr)
     if errors:
-        print(f"check_dir_marks: {len(errors)} ошибок", file=sys.stderr)
+        print(f"check_dir_marks: {len(errors)} errors", file=sys.stderr)
         return 1
     print(f"check_dir_marks: {path} OK")
     return 0

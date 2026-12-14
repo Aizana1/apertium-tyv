@@ -2,7 +2,7 @@
 """List "-п тур/түр" and "-байн тур/түр" written separately, with contexts.
 
 The tokenizer does not glue тур/түр: "-п тур" written separately is the
-present tense with the auxiliary verb (Исхакова-Пальмбах 1961, §444), while
+present tense with the auxiliary verb (Iskhakov & Palmbakh 1961, §444), while
 "-п-тур/-түр" with a hyphen is the past narrative (§436). For back rounded
 stems they differ only in the hyphen, so a separately written "тур" is
 ambiguous. This list is material for the relaxed mode (step 6).

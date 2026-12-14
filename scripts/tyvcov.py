@@ -133,7 +133,7 @@ _BREAK_RX = re.compile(rf'({_L}+(?:-{_L}+)*)-\s+([а-яёөүңӊҥѳɵұ]{_L}*(
 
 # Particles that the norm writes with a hyphen. Written separately
 # ("кижи дыр", "ол ла") they are glued to the previous word and marked.
-# Deliberately NOT glued (Исхакова-Пальмбах 1961; decision of the author):
+# Deliberately NOT glued (Iskhakov & Palmbakh 1961; decision of the author):
 #   тур/түр  "-п тур" separately = present with the auxiliary (§444),
 #            "-п-тур" = past narrative (§436): ambiguous, left to the
 #            relaxed mode;

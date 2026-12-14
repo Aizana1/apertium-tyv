@@ -1,126 +1,126 @@
-# Исходный замер покрытия на данных VK — заморожен
+# Baseline coverage on the VK data — frozen
 
-Анализатор: сборка 038f717 (в ветке до сих пор менялись только тесты; `tyv.automorf.bin` побайтно совпадает со сборкой 038f717 в `../apertium-tyv-038f717/`). Данные лежат вне репозитория, в `../apertium-tyv-data/` (не коммитятся).
+Analyzer: build 038f717 (when this was measured, only tests had changed on the branch; `tyv.automorf.bin` is byte-identical to the build of 038f717 in `../apertium-tyv-038f717/`). The data are kept outside the repository, in `../apertium-tyv-data/` (not committed).
 
-**Заморожено 2026-12-10** (третья заморозка: исключены тексты в декоративных шрифтах и русские одиночные буквы, см. «История заморозки»). `corpus.jsonl` и `prepare_stats.json` сделаны только для чтения; `prepare_corpus.py` отказывается перезаписывать корпус без `--force`. Контрольная сумма:
+**Frozen on 2026-12-10** (third freeze: texts in decorative fonts and Russian single letters are excluded, see "History of the freezes"). `corpus.jsonl` and `prepare_stats.json` are read-only; `prepare_corpus.py` refuses to overwrite the corpus without `--force`. Checksum:
 
 ```
 sha256(corpus.jsonl) = a1d6bcd65369a8fdba59d76a1d31265751b018c3087005177a0ca48dbe5276a5
 ```
 
-Все дальнейшие замеры (шаги 4–7) делаются на этом корпусе: меняется только анализатор.
+All later measurements (steps 4–7) use this corpus: only the analyzer changes.
 
-## Итог
+## Summary
 
 | | dev | test |
 |---|---:|---:|
-| **всего** | **79.5** | **79.1** |
-| комментарии в сообществах | 70.6 | 70.5 |
-| посты сообществ | 73.8 | 74.0 |
-| комментарии официальных СМИ | 74.5 | 74.2 |
-| посты официальных СМИ | 90.4 | 90.0 |
+| **all** | **79.5** | **79.1** |
+| community comments | 70.6 | 70.5 |
+| community posts | 73.8 | 74.0 |
+| comments in official media | 74.5 | 74.2 |
+| posts of official media | 90.4 | 90.0 |
 
-Прошлый замер (до проекта, другая методика): всего 79.3, комментарии в сообществах 69.8, посты официальных СМИ 90.0. До третьей заморозки (с текстами в декоративных шрифтах и русскими одиночными буквами): dev 79.2, test 78.8.
+An earlier measurement (before the project, with a different method): all 79.3, community comments 69.8, posts of official media 90.0. Before the third freeze (with texts in decorative fonts and Russian single letters): dev 79.2, test 78.8.
 
-## Как воспроизвести
+## How to reproduce
 
 ```
 python3 -m venv .venv && .venv/bin/pip install pymorphy3
-echo /usr/local/lib/python3.14/site-packages > .venv/lib/python3.14/site-packages/usr_local.pth   # модуль hfst из Apertium nightly
-RAW=/Users/aizana/Desktop/DHDK/my-projects/tuvan-vk-corpus/raw
+echo /usr/local/lib/python3.14/site-packages > .venv/lib/python3.14/site-packages/usr_local.pth   # hfst module from Apertium nightly
+RAW=/path/to/tuvan-vk-corpus/raw
 .venv/bin/python scripts/prepare_corpus.py --csv $RAW/official_media_posts.csv \
-    --csv $RAW/community_media_posts.csv --analyzer tyv.automorf.hfst --out ../apertium-tyv-data   # корпус заморожен: только с --force
+    --csv $RAW/community_media_posts.csv --analyzer tyv.automorf.hfst --out ../apertium-tyv-data   # the corpus is frozen: only with --force
 .venv/bin/python scripts/coverage.py --data ../apertium-tyv-data/corpus.jsonl --split dev \
     --analyzer tyv.automorf.hfst --out report.md --unknown-out unknown.tsv
 ```
 
-`coverage.py` принимает любую сборку анализатора (`--analyzer`) и фильтры `--category`, `--kind`. Срез `test` закрыт: скрипт отказывается его считать без `--allow-test`.
+`coverage.py` takes any build of the analyzer (`--analyzer`) and the filters `--category`, `--kind`. The `test` split is locked: the script refuses to count it without `--allow-test`.
 
-## Подготовка данных
+## Data preparation
 
-- Источник: `tuvan-vk-corpus/raw/` (копии в `tuvan-lang-in-vk-posts/dataset/raw/` побайтно те же).
-- Колонка `type` разделяет посты и комментарии. Дедупликация по (group, post_id) и (group, comment_id): удалено 3 поста и 11 комментариев.
-- Очистка: удалены `[id…|Имя]`, `@id… (Имя)`, `*id…`, @-упоминания, ссылки, хэштеги; у `[club…|Название]` оставлено название сообщества. Удалены невидимые символы: мягкий перенос U+00AD (в постах «Шына» он стоит внутри слов: «орду­зун­га»), символы нулевой ширины, BOM, знак ударения U+0301. Мягкий перенос перед пробелом считается пробелом: он часто стоит просто после слова («сураглыг­ архитектор»).
-- **Склейка с пометкой** (`tyvcov.fix_hyphen_spacing`), всегда:
-  - «X- Y» (дефис приклеен к слову, дальше пробел и слово со строчной): если словарь (тувинский анализатор или pymorphy) знает XY — XY с пометкой `layout_hyphen` («команда- зы» → командазы); иначе X-Y с пометкой `hyphen_spacing` («ажы- тол» → ажы-тол, «шагда- ла» → шагда-ла);
-  - «X частица», где частица из списка `дыр дир дур дүр тыр тир ла ле даа таа`, → X-частица с пометкой `hyphen_spacing` («кижи дыр» → кижи-дыр). Не склеиваются (решение автора по грамматике Исхаковой–Пальмбаха 1961; `NOT_GLUED` в `scripts/tyvcov.py`): тур/түр (§444 / §436, неоднозначно), дээ/тээ (не вариант -даа, §502), та (§500), бе, де, аан, ийин, ыйнаан, боор, деп; на/не как вариант -ла/-ле (обычно русские слова). Цепочки склеиваются целиком («кижи ла дыр» → кижи-ла-дыр).
-  - Пометки (склеенное слово, исходное написание, тип) хранятся в `corpus.jsonl` в поле `marks`.
-  - Склеено: «даа» 14 730, «дыр» 9 482, «ла» 5 586, «дир» 4 820, «ле» 3 313, «дур» 1 259, «таа» 570, «тыр» 518, «тир» 371, «дүр» 18; «X- Y» → X-Y 4 867; «X- Y» → XY 585.
-- **Инициалы** (одна заглавная буква с точкой: «Э.Б. Салзынмаа») пропускаются токенизатором: 7 706 случаев.
-- Тексты без единого кириллического токена отброшены: 8 572 поста, 71 031 комментарий.
-- Осталось 54 125 постов и 149 850 комментариев.
+- Source: `tuvan-vk-corpus/raw/` (the copies in `tuvan-lang-in-vk-posts/dataset/raw/` are byte-identical).
+- The column `type` separates posts and comments. Deduplication by (group, post_id) and (group, comment_id): 3 posts and 11 comments removed.
+- Cleaning: `[id…|Name]`, `@id… (Name)`, `*id…`, @-mentions, links and hashtags are removed; for `[club…|Title]` the name of the community is kept. Invisible characters are removed: the soft hyphen U+00AD (in posts of "Шын" it stands inside words: "орду­зун­га"), zero-width characters, BOM, the stress mark U+0301. A soft hyphen before a space counts as a space: it often simply follows a word ("сураглыг­ архитектор").
+- **Gluing with a mark** (`tyvcov.fix_hyphen_spacing`), always:
+  - "X- Y" (the hyphen is attached to a word, then a space and a word in lower case): if a dictionary (the Tuvan analyzer or pymorphy) knows XY → XY marked `layout_hyphen` ("команда- зы" → командазы); otherwise X-Y marked `hyphen_spacing` ("ажы- тол" → ажы-тол, "шагда- ла" → шагда-ла);
+  - "X particle", where the particle is one of `дыр дир дур дүр тыр тир ла ле даа таа`, → X-particle marked `hyphen_spacing` ("кижи дыр" → кижи-дыр). Not glued (author's decision after the grammar of Iskhakov & Palmbakh 1961; `NOT_GLUED` in `scripts/tyvcov.py`): тур/түр (§ 444 / § 436, ambiguous), дээ/тээ (not a variant of -даа, § 502), та (§ 500), бе, де, аан, ийин, ыйнаан, боор, деп; на/не as a variant of -ла/-ле (usually Russian words). Chains are glued as a whole ("кижи ла дыр" → кижи-ла-дыр).
+  - The marks (glued word, original spelling, type) are stored in `corpus.jsonl` in the field `marks`.
+  - Glued: "даа" 14,730, "дыр" 9,482, "ла" 5,586, "дир" 4,820, "ле" 3,313, "дур" 1,259, "таа" 570, "тыр" 518, "тир" 371, "дүр" 18; "X- Y" → X-Y 4,867; "X- Y" → XY 585.
+- **Initials** (one capital letter with a full stop: "А.Б. Фамилия") are skipped by the tokenizer: 7,706 cases.
+- Texts without a single Cyrillic token are dropped: 8,572 posts, 71,031 comments.
+- 54,125 posts and 149,850 comments remain.
 
-### Определение языка
+### Language identification
 
-Токен:
-- **русский**: pymorphy3 `word_is_known`, только для слов от 4 букв или из списка служебных слов (`RU_FUNCTION_WORDS` в `scripts/tyvcov.py`), и при этом тувинский анализатор слово **не знает**;
-- **тувинский признак**: слово знает тувинский анализатор, но не pymorphy; или в нём есть ө/ү/ң (включая ӊ/ҥ/ѳ/ɵ/ұ); или оно восстанавливается заменой о/у/н/нг→ө/ү/ң;
-- слово, которое знают оба словаря (кижи, мен, школа, база), **неоднозначно** и не идёт ни в одну сторону (pymorphy знает «кижи»).
+A token is
+- **Russian**: pymorphy3 `word_is_known`, only for words of 4 or more letters or from a list of function words (`RU_FUNCTION_WORDS` in `scripts/tyvcov.py`), provided the Tuvan analyzer does **not** know the word;
+- **evidence for Tuvan**: the Tuvan analyzer knows the word and pymorphy does not; or it contains ө/ү/ң (including ӊ/ҥ/ѳ/ɵ/ұ); or it can be restored by the substitution о/у/н/нг→ө/ү/ң;
+- a word known to both (кижи, мен, школа, база) is **ambiguous** and counts for neither side (pymorphy knows "кижи").
 
-Текст тувинский, если тувинских признаков больше, чем русских слов, или если русских слов нет совсем. Около 8 тыс. коротких текстов стали тувинскими только по второму правилу (Экии, но и «лол», «Жиза»); при ничьей текст уходит в русские («Чараш тыр. Молодцы.»). На покрытие это влияет слабо.
+A text is Tuvan if it has more Tuvan evidence than Russian words, or if it has no Russian words at all. About 8 thousand short texts became Tuvan only by the second rule (Экии, but also "лол", "Жиза"); in a tie the text goes to Russian ("Чараш тыр. Молодцы."). The effect on coverage is small.
 
-Язык определён **один раз базовым анализатором** и сохранён в `corpus.jsonl`.
+The language was determined **once, with the baseline analyzer**, and stored in `corpus.jsonl`.
 
-### Разбиение
+### Split
 
-Только тувинские тексты. 80/20, стратифицировано по category, **по тредам** (пост вместе с комментариями), стабильно: треды каждой категории упорядочены по `sha1(seed:group:post_id)`, в test идут первые 20 %.
+Tuvan texts only. 80/20, stratified by category, **by thread** (a post together with its comments), stable: the threads of each category are ordered by `sha1(seed:group:post_id)`, and the first 20 % go to test.
 
-| category | kind | dev | test | русские (не в замере) |
+| category | kind | dev | test | Russian (not measured) |
 |---|---|---:|---:|---:|
-| CommunityMedia | comment | 63 599 | 16 012 | 63 752 |
-| CommunityMedia | post | 12 433 | 3 139 | 26 415 |
-| OfficialMedia | comment | 3 788 | 991 | 1 708 |
-| OfficialMedia | post | 5 708 | 1 416 | 5 014 |
+| CommunityMedia | comment | 63,599 | 16,012 | 63,752 |
+| CommunityMedia | post | 12,433 | 3,139 | 26,415 |
+| OfficialMedia | comment | 3,788 | 991 | 1,708 |
+| OfficialMedia | post | 5,708 | 1,416 | 5,014 |
 
-## Методика замера
+## Method of measurement
 
-- Токены: кириллица (с ө ү ң ӊ ҥ ѳ ɵ ұ) с внутренними дефисами; число с аффиксом через дефис (18-те, 1-ги) — один токен; токены с латиницей внутри — целиком (категория mixed); чисто латинские и инициалы отбрасываются.
-- Регистр как в lt-proc: «Слово» проверяется также как «слово», «СЛОВО» как «слово» и «Слово».
-- **cov**: доля токенов, которые анализатор разбирает **целиком или как слово + клитики через дефис**. Клитики -даа/-таа, -ла/-ле/-на/-не, -дыр/-дир/-тыр/-тир/-дур/-дүр, -биле — отдельные записи lexc с дефисом в начале; lt-proc делит «кижи-даа» на ^кижи$ и ^-даа/даа<mod>$. Скрипт перебирает разрезы по дефисам: первая часть без дефиса, остальные с дефисом, все должны разбираться.
-- **cov без рус.**: то же без русских слов.
-- **cov по частям**: все части слова через дефис известны **без** дефиса (Мөңгүн + Тайга). Только для сравнения.
-- **склеено**: доля токенов с пометкой hyphen_spacing. Это ошибки написания, даже если склеенное слово покрыто: 72 % из них покрыты, то есть покрытие их не видит.
-- Категории непокрытых токенов (в % от всех токенов среза): mixed → alt (ӊ/ҥ/ѳ/ɵ/ұ) → abbr (РФ-тиң) → о/у → н/нг* (верхняя оценка) → other. Восстановление о/у/н работает и по частям: «чуу-даа» → чүү-даа, «кижинин-даа» → кижиниң-даа.
+- Tokens: Cyrillic (with ө ү ң ӊ ҥ ѳ ɵ ұ) with internal hyphens; a number with a hyphenated affix (18-те, 1-ги) is one token; tokens with Latin letters inside are kept whole (category mixed); purely Latin tokens and initials are dropped.
+- Case is handled as in lt-proc: "Слово" is also looked up as "слово", "СЛОВО" as "слово" and "Слово".
+- **cov**: the share of tokens that the analyzer analyses **as a whole or as a word + hyphenated clitics**. The clitics -даа/-таа, -ла/-ле/-на/-не, -дыр/-дир/-тыр/-тир/-дур/-дүр, -биле are separate lexc entries beginning with a hyphen; lt-proc splits "кижи-даа" into ^кижи$ and ^-даа/даа<mod>$. The script tries the cuts at hyphens: the first part without a hyphen, the others with one, and all must be analysed.
+- **cov without Russian**: the same without Russian words.
+- **cov by parts**: all parts of a hyphenated word are known **without** the hyphen (Мөңгүн + Тайга). For comparison only.
+- **glued**: the share of tokens marked hyphen_spacing. These are spelling errors even if the glued word is covered: 72 % of them are covered, so coverage does not show them.
+- Categories of uncovered tokens (in % of all tokens of the slice): mixed → alt (ӊ/ҥ/ѳ/ɵ/ұ) → abbr (РФ-тиң) → о/у → н/нг* (an upper bound) → other. The restoration of о/у/н also works by parts: "чуу-даа" → чүү-даа, "кижинин-даа" → кижиниң-даа.
 
-## Как менялся исходный замер (dev, всё — анализатор 038f717)
+## How the baseline measurement changed (dev, always analyzer 038f717)
 
-| вариант | всего | комм. сообществ | посты СМИ |
+| variant | all | community comments | media posts |
 |---|---:|---:|---:|
-| A. без склейки частиц, слово целиком | 77.1 | 68.6 | 87.8 |
-| B. без склейки, с разбором клитик | 78.8 | 69.4 | 90.4 |
-| **C. склейка + разбор клитик (заморожено)** | **79.2** | **70.2** | **90.4** |
+| A. particles not glued, whole words | 77.1 | 68.6 | 87.8 |
+| B. not glued, clitics analysed | 78.8 | 69.4 | 90.4 |
+| **C. glued + clitics analysed (frozen)** | **79.2** | **70.2** | **90.4** |
 
-Разбор клитик даёт +1.7 п.п.: правильно написанные ол-ла, бир-ле, талазы-биле, эң-не раньше несправедливо считались непокрытыми. Склейка частиц ещё +0.4: «кижи дыр» был 1 покрытый токен из 2, стал 1 из 1 (но с пометкой ошибки).
+Analysing clitics gives +1.7 pp: the correctly written ол-ла, бир-ле, талазы-биле, эң-не had wrongly counted as uncovered. Gluing the particles gives another +0.4: "кижи дыр" was 1 covered token of 2 and became 1 of 1 (but with an error mark).
 
-Покрытие склеенных токенов по типу (dev): «X даа» 70.7 %, «X дыр» 80.2 %, «X ла» 80.5 %, «X дир» 67.0 %, «X ле» 72.0 %, «X- Y» 41.5 %. «дээ» больше не склеивается (раньше 34 случая, покрытие 0 %).
+Coverage of glued tokens by type (dev): "X даа" 70.7 %, "X дыр" 80.2 %, "X ла" 80.5 %, "X дир" 67.0 %, "X ле" 72.0 %, "X- Y" 41.5 %. "дээ" is no longer glued (34 cases before, coverage 0 %).
 
-Ранние версии (до 2026-11-27): 85.8 → 87.2 (мягкие переносы) → 87.4 (число-аффикс) → 87.8 (склейка «X- Y», инициалы, стабильное разбиение) на постах СМИ; затем B и C.
+Early versions (before 2026-11-27): 85.8 → 87.2 (soft hyphens) → 87.4 (number + affix) → 87.8 (gluing of "X- Y", initials, stable split) on media posts; then B and C.
 
-## Результаты: dev (C)
+## Results: dev (C)
 
-| срез | texts | tokens | cov % | cov без рус. % | cov по частям % | склеено % | mixed % | alt % | abbr % | о/у % | н/нг* % | other % |
+| slice | texts | tokens | cov % | cov without Russian % | cov by parts % | glued % | mixed % | alt % | abbr % | о/у % | н/нг* % | other % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **всего** | 85 459 | 3 409 507 | **79.5** | 81.8 | 80.7 | 1.0 | 0.1 | 0.3 | 0.2 | 3.5 | 2.7 | 13.8 |
-| CommunityMedia comment | 63 555 | 920 641 | **70.6** | 73.7 | 71.1 | 2.5 | 0.0 | 0.0 | 0.0 | 6.5 | 4.3 | 18.5 |
-| CommunityMedia post | 12 432 | 1 088 966 | 73.8 | 76.9 | 74.8 | 0.9 | 0.1 | 0.6 | 0.0 | 5.0 | 4.4 | 16.1 |
-| OfficialMedia comment | 3 766 | 61 676 | 74.5 | 76.3 | 75.4 | 2.4 | 0.0 | 0.0 | 0.0 | 6.5 | 4.0 | 14.9 |
-| OfficialMedia post | 5 706 | 1 338 224 | **90.4** | 91.4 | 92.3 | 0.0 | 0.0 | 0.3 | 0.3 | 0.1 | 0.1 | 8.8 |
+| **all** | 85,459 | 3,409,507 | **79.5** | 81.8 | 80.7 | 1.0 | 0.1 | 0.3 | 0.2 | 3.5 | 2.7 | 13.8 |
+| CommunityMedia comment | 63,555 | 920,641 | **70.6** | 73.7 | 71.1 | 2.5 | 0.0 | 0.0 | 0.0 | 6.5 | 4.3 | 18.5 |
+| CommunityMedia post | 12,432 | 1,088,966 | 73.8 | 76.9 | 74.8 | 0.9 | 0.1 | 0.6 | 0.0 | 5.0 | 4.4 | 16.1 |
+| OfficialMedia comment | 3,766 | 61,676 | 74.5 | 76.3 | 75.4 | 2.4 | 0.0 | 0.0 | 0.0 | 6.5 | 4.0 | 14.9 |
+| OfficialMedia post | 5,706 | 1,338,224 | **90.4** | 91.4 | 92.3 | 0.0 | 0.0 | 0.3 | 0.3 | 0.1 | 0.1 | 8.8 |
 
-Срезы по группам и годам: `../apertium-tyv-data/coverage_dev_baseline.md`.
+Slices by group and year: `../apertium-tyv-data/coverage_dev_baseline.md`.
 
-## Результаты: test (C; до шага 7 не открывать)
+## Results: test (C; not to be opened before step 7)
 
-Пересчитывался тем же анализатором при каждом изменении подготовки текста, последний раз при заморозке. Дальше test открывается только для золотого стандарта (шаг 3а) и на шаге 7.
+Recomputed with the same analyzer whenever the text preparation changed, the last time at the freeze. After that the test split was opened only for the gold standard (step 3a) and in step 7.
 
-| срез | texts | tokens | cov % | cov без рус. % | cov по частям % | склеено % | mixed % | alt % | abbr % | о/у % | н/нг* % | other % |
+| slice | texts | tokens | cov % | cov without Russian % | cov by parts % | glued % | mixed % | alt % | abbr % | о/у % | н/нг* % | other % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **всего** | 21 543 | 834 350 | **79.1** | 81.4 | 80.3 | 1.0 | 0.0 | 0.4 | 0.2 | 3.6 | 2.7 | 14.0 |
-| CommunityMedia comment | 15 999 | 229 875 | **70.5** | 73.5 | 70.9 | 2.5 | 0.0 | 0.0 | 0.0 | 6.6 | 4.3 | 18.5 |
-| CommunityMedia post | 3 140 | 272 231 | 74.0 | 77.0 | 75.0 | 0.9 | 0.1 | 0.7 | 0.0 | 5.0 | 4.3 | 15.9 |
-| OfficialMedia comment | 986 | 14 544 | 74.2 | 76.0 | 75.1 | 2.7 | 0.0 | 0.0 | 0.0 | 6.9 | 4.0 | 14.8 |
-| OfficialMedia post | 1 418 | 317 700 | **90.0** | 90.9 | 91.9 | 0.0 | 0.0 | 0.6 | 0.4 | 0.1 | 0.1 | 8.9 |
+| **all** | 21,543 | 834,350 | **79.1** | 81.4 | 80.3 | 1.0 | 0.0 | 0.4 | 0.2 | 3.6 | 2.7 | 14.0 |
+| CommunityMedia comment | 15,999 | 229,875 | **70.5** | 73.5 | 70.9 | 2.5 | 0.0 | 0.0 | 0.0 | 6.6 | 4.3 | 18.5 |
+| CommunityMedia post | 3,140 | 272,231 | 74.0 | 77.0 | 75.0 | 0.9 | 0.1 | 0.7 | 0.0 | 5.0 | 4.3 | 15.9 |
+| OfficialMedia comment | 986 | 14,544 | 74.2 | 76.0 | 75.1 | 2.7 | 0.0 | 0.0 | 0.0 | 6.9 | 4.0 | 14.8 |
+| OfficialMedia post | 1,418 | 317,700 | **90.0** | 90.9 | 91.9 | 0.0 | 0.0 | 0.6 | 0.4 | 0.1 | 0.1 | 8.9 |
 
-## Шаг 3: список для ручной разметки
+## Step 3: list for manual annotation
 
 ```
 .venv/bin/python scripts/make_annotation_list.py --data ../apertium-tyv-data/corpus.jsonl \
@@ -128,17 +128,17 @@ RAW=/Users/aizana/Desktop/DHDK/my-projects/tuvan-vk-corpus/raw
     --iaa-out ../apertium-tyv-data/annotation_iaa100.csv
 ```
 
-- Топ-500 непокрытых слов на dev, без учёта регистра; склеенные слова — отдельными строками с исходным написанием в `written_as`.
-- Разметка в две колонки: `category` (correct, keyboard_error, hyphen_spacing, typo, abbr_sms, layout_hyphen, russian, proper_name) и `norm_status` (known / lexicon_gap / morph_gap; known — автоматически, `scripts/fill_norm_status.py` по анализатору 038f717). Правила: `notes/annotation_guidelines.md`.
-- Подсказки в топ-500: keyboard_error? 230, correct? 151, russian? 57, abbr_sms? 22, proper_name? 22, hyphen_spacing? 5 (отдельные ла/ле), hyphen_spacing?+keyboard_error? 4 (чуу даа, чуве дир, чуну даа, анаа ла), keyboard_error?|russian? 5, proper_name?+keyboard_error? 4.
-- 100 строк для второй разметчицы: `iaa_sample` и `annotation_iaa100.csv` (без подсказок и частот).
-- Контекст — предпочтительно из постов СМИ; упоминания, ссылки, хэштеги удалены, длинные числа → `<num>`, e-mail → `<email>`. Имена людей в тексте остаются. Файлы не для публикации.
+- The top 500 uncovered words of dev, ignoring case; glued words have rows of their own with the original spelling in `written_as`.
+- Two columns are annotated: `category` (correct, keyboard_error, hyphen_spacing, typo, abbr_sms, layout_hyphen, russian, proper_name) and `norm_status` (known / lexicon_gap / morph_gap; known is set automatically by `scripts/fill_norm_status.py` with the analyzer 038f717). Rules: `notes/annotation_guidelines.md`.
+- Hints in the top 500: keyboard_error? 230, correct? 151, russian? 57, abbr_sms? 22, proper_name? 22, hyphen_spacing? 5 (separate ла/ле), hyphen_spacing?+keyboard_error? 4 (чуу даа, чуве дир, чуну даа, анаа ла), keyboard_error?|russian? 5, proper_name?+keyboard_error? 4.
+- 100 rows for the second annotator: `iaa_sample` and `annotation_iaa100.csv` (without hints and frequencies).
+- The context is taken from media posts where possible; mentions, links and hashtags are removed, long numbers → `<num>`, e-mail → `<email>`. Names of people in the text remain. The files are not for publication.
 
-### Закон Ципфа (dev, C)
+### Zipf's law (dev, C)
 
-Прирост покрытия в п.п., если все слова топ-N станут покрытыми. «Лексика» — строки с подсказками correct?, proper_name?, abbr_sms?, typo?: верхняя оценка того, что могут дать словарь и морфология.
+The gain in coverage, in pp, if all words of the top N become covered. "Lexicon" = rows with the hints correct?, proper_name?, abbr_sms?, typo?: an upper bound of what the lexicon and morphology can give.
 
-| N | всё: все слова | комм. сообществ: все | посты СМИ: все | всё: лексика | комм. сообществ: лексика | посты СМИ: лексика |
+| N | all texts: all words | community comments: all words | media posts: all words | all texts: lexicon | community comments: lexicon | media posts: lexicon |
 |---:|---:|---:|---:|---:|---:|---:|
 | 10 | 1.2 | 2.3 | 0.0 | 0.3 | 0.4 | 0.0 |
 | 50 | 2.8 | 4.9 | 0.3 | 0.8 | 1.3 | 0.2 |
@@ -147,22 +147,22 @@ RAW=/Users/aizana/Desktop/DHDK/my-projects/tuvan-vk-corpus/raw
 | 1000 | 8.2 | 13.0 | 2.0 | 3.1 | 4.3 | 1.8 |
 | 5000 | 12.1 | 18.3 | 4.0 | 5.5 | 7.0 | 3.6 |
 
-Всего на dev 149 111 разных непокрытых слов (до третьей заморозки; топ-500 после неё не пересобиралась). («Лексика» выросла на 0.1–0.2 п.п.: «анаа» теперь подсказка correct?, а не keyboard_error?.)
+dev has 149,111 different uncovered words (before the third freeze; the top 500 was not rebuilt after it). ("Lexicon" rose by 0.1–0.2 pp: "анаа" now has the hint correct? instead of keyboard_error?.)
 
-## Шаг 3а: золотой стандарт
+## Step 3a: gold standard
 
-`scripts/gold.py sample` → `../apertium-tyv-data/gold_test400.csv`: 400 единиц lt-proc из исходного (до склейки) текста test, пропорционально category × kind (посты СМИ 154, посты сообществ 130, комментарии сообществ 109, комментарии СМИ 7; всего в test 867 241 единица без исключённых букв и текстов в декоративных шрифтах). Разборы — lt-proc сборки 038f717. Исходному анализатору неизвестны 73 единицы из 400; в среднем 2.8 разбора на единицу. Пересобрана при третьей заморозке (до разметки). Правила разметки и подсчёта P/R/F: `notes/annotation_guidelines.md`, часть 2.
+`scripts/gold.py sample` → `../apertium-tyv-data/gold_test400.csv`: 400 lt-proc units from the original (unglued) test text, proportional to category × kind (media posts 154, community posts 130, community comments 109, media comments 7; test has 867,241 units without the excluded letters and the texts in decorative fonts). The analyses are those of lt-proc with the build 038f717. The original analyzer does not know 73 of the 400 units; on average there are 2.8 analyses per unit. The sample was rebuilt at the third freeze (before the annotation). Rules of annotation and of computing P/R/F: `notes/annotation_guidelines.md`, part 2.
 
-## История заморозки
+## History of the freezes
 
-1. Первая заморозка 2026-11-27, sha256 `6c7cef70…`. Копия: `../apertium-tyv-data/superseded/2026-11-27_before_dee_not_glued/`.
-2. Решения автора (по грамматике Исхаковой–Пальмбаха 1961), до начала разметки:
-   - дээ/тээ больше не склеиваются (было 34 + 2 случая); та, бе, де, аан, ийин, ыйнаан, боор, на/не и тур/түр не склеивались и раньше (проверено);
-   - для «анаа» не предлагается «аңаа» (`NOT_KEYBOARD` в `scripts/tyvcov.py`): это самостоятельное слово. Покрытие не меняется, меняется категория непокрытых: н/нг* 2.8 → 2.6 % на dev;
-   - мягкие переносы U+00AD уже удалялись в `clean()` до токенизации. Мягкий перенос перед пробелом (2 930 случаев в сырых данных, «Салим\u00ad Сазыгович») стоит между целыми словами и после удаления даёт правильную границу слов; менять ничего не нужно.
-3. Пересчёт: изменилось 36 текстов. Один комментарий (read_kzl, ветка 918584) стал русским, его ветка выпала из тувинских, граница 20 % сдвинулась на одну ветку: 11 текстов одной ветки tuva_komu_za_30 перешли из test в dev. Покрытие: dev 79.2, test 78.8 — без изменений.
-4. Вторая заморозка 2026-11-27, sha256 `57860859…` (см. начало файла). Пересобраны списки для разметки (те же 500 слов, 484 из 500 строк с теми же iaa-метками на тех же местах) и gold_test400.
-5. Третья заморозка 2026-12-10, sha256 `a1d6bcd6…` (решения автора после разметки топ-500, правила 11–12 инструкции). Копия предыдущего состояния: `../apertium-tyv-data/superseded/2026-12-10_before_decorative_exclusion/`.
-   - **Декоративные шрифты**: тексты, где внутри кириллических слов не меньше 15 стилизованных букв (коптские ⲧ, греческие ά, математические 𝖆 и т. п.; подстановки вместо ө/ү/ң не считаются) и они составляют не меньше 5 % букв, получают `lang = decorative` и не входят ни в dev/test, ни в gold. Это 85 текстов (84 комментария, 1 пост): цепочки «VK ЛУПА» и «2022 чыл… ПАР». Порог проверен вручную: ниже него — обычные тексты с «ë», ударениями, тибетскими цитатами; один пост со стилизованным заголовком («АΒА ДЭЭРΓΕ») остаётся благодаря условию на долю.
-   - **Русские одиночные буквы** и, в, я, у, о, к, с, р, т, г, кв, д, м, п, н, б (`EXCLUDED_TOKENS`) не считаются токенами замера; язык текста определяется по всем токенам, как раньше. Тувинские сокращения ш, ч, х, др, тр остаются.
-   - Итог: dev 79.2 → **79.5** (токенов 3 423 172 → 3 409 507), test 78.8 → **79.1**. Сильнее всего — комментарии официальных СМИ (72.9 → 74.5 на dev), куда шёл спам. Из-за выпавших текстов граница 20 % сдвинулась: 15 текстов перешли из dev в test. gold_test400 пересобран до разметки (совпадают 3 единицы из 400; неизвестных исходному анализатору 73, в среднем 2.8 разбора). Топ-500 не пересобиралась: в размеченном файле строки исключённых букв помечены «исключено из замера».
+1. First freeze on 2026-11-27, sha256 `6c7cef70…`. Copy: `../apertium-tyv-data/superseded/2026-11-27_before_dee_not_glued/`.
+2. Author's decisions (after the grammar of Iskhakov & Palmbakh 1961), before the annotation began:
+   - дээ/тээ are no longer glued (there were 34 + 2 cases); та, бе, де, аан, ийин, ыйнаан, боор, на/не and тур/түр had not been glued before either (checked);
+   - "аңаа" is not suggested for "анаа" (`NOT_KEYBOARD` in `scripts/tyvcov.py`): it is a word of its own. Coverage does not change, the category of uncovered words does: н/нг* 2.8 → 2.6 % on dev;
+   - soft hyphens U+00AD were already removed in `clean()` before tokenization. A soft hyphen before a space (2,930 cases in the raw data) stands between whole words and gives the right word boundary after removal; nothing has to be changed.
+3. Recount: 36 texts changed. One comment became Russian, its thread left the Tuvan part, and the 20 % border moved by one thread: 11 texts of one thread went from test to dev. Coverage: dev 79.2, test 78.8, unchanged.
+4. Second freeze on 2026-11-27, sha256 `57860859…`. The annotation lists were rebuilt (the same 500 words, 484 of the 500 rows with the same iaa labels in the same places), and gold_test400 too.
+5. Third freeze on 2026-12-10, sha256 `a1d6bcd6…` (author's decisions after the annotation of the top 500, rules 11–12 of the guidelines). Copy of the previous state: `../apertium-tyv-data/superseded/2026-12-10_before_decorative_exclusion/`.
+   - **Decorative fonts**: texts with at least 15 stylised letters inside Cyrillic words (Coptic ⲧ, Greek ά, mathematical 𝖆 etc.; substitutes for ө/ү/ң do not count) that make up at least 5 % of the letters get `lang = decorative` and enter neither dev/test nor the gold standard. These are 85 texts (84 comments, 1 post): the chain messages "VK ЛУПА" and "2022 чыл… ПАР". The threshold was checked by hand: below it there are ordinary texts with "ë", stress marks, Tibetan quotations; one post with a stylised title ("АΒА ДЭЭРΓΕ") stays because of the condition on the share.
+   - **Russian single letters** и, в, я, у, о, к, с, р, т, г, кв, д, м, п, н, б (`EXCLUDED_TOKENS`) do not count as tokens of the measurement; the language of a text is determined from all tokens, as before. The Tuvan abbreviations ш, ч, х, др, тр stay.
+   - Result: dev 79.2 → **79.5** (tokens 3,423,172 → 3,409,507), test 78.8 → **79.1**. The largest change is in the comments of official media (72.9 → 74.5 on dev), where the spam had gone. Because of the dropped texts the 20 % border moved: 15 texts went from dev to test. gold_test400 was rebuilt before the annotation (3 units of 400 coincide; 73 unknown to the original analyzer, 2.8 analyses on average). The top 500 was not rebuilt: in the annotated file the rows of the excluded letters are marked «исключено из замера» ('excluded from the measurement').
