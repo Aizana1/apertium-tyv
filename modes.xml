@@ -19,6 +19,15 @@
     </pipeline>
   </mode>
 
+  <!-- added: social-media. Relaxed analysis of misspelled words; build with "make relax" -->
+  <mode name="tyv-morph-relax" install="no">
+    <pipeline>
+      <program name="hfst-proc -w -l 1">
+        <file name="tyv.automorf-relax.hfst"/>
+      </program>
+    </pipeline>
+  </mode>
+
   <mode name="tyv-lexc" install="no">
     <pipeline>
       <program name="hfst-lookup">

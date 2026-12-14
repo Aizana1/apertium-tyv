@@ -51,6 +51,26 @@ $(LANG1).automorf.hfst: .deps/$(LANG1).LR.hfst .deps/spellrelax.hfst
 #$(LANG1).automorf.hfst: .deps/$(LANG1).LR.hfst
 #	hfst-invert $< | hfst-fst2fst -O -o $@
 
+# added: social-media — relaxed analyzer (make relax): misspellings with о у н
+# for ө ү ң etc. get the normal analysis + <err_orth>. Run it with
+# hfst-proc -l 1: strict readings cost 0 and win whenever there are any.
+relax: $(LANG1).automorf-relax.hfst
+
+.deps/relax.hfst: dev/relax.regex .deps/.d
+	grep -v '^!' $< | hfst-regexp2fst -S -o $@
+
+.deps/errtag.hfst: .deps/.d
+	echo '?* 0:"<err_orth>" ;' | hfst-regexp2fst -o $@
+
+.deps/$(LANG1).automorf.std.hfst: $(LANG1).automorf.hfst
+	hfst-fst2fst -t -i $< -o $@
+
+$(LANG1).automorf-relax.hfst: .deps/$(LANG1).automorf.std.hfst .deps/relax.hfst .deps/errtag.hfst
+	hfst-compose -1 .deps/relax.hfst -2 .deps/$(LANG1).automorf.std.hfst \
+	| hfst-compose -2 .deps/errtag.hfst \
+	| hfst-disjunct -2 .deps/$(LANG1).automorf.std.hfst \
+	| hfst-fst2fst -w -o $@
+
 $(LANG1).autogen.att.gz: $(LANG1).autogen.hfst
 	hfst-fst2txt $< | gzip -9 -c -n > $@
 

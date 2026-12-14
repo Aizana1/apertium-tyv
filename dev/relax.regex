@@ -1,0 +1,9 @@
+! Relaxed mode (step 6): written form -> normative form, at least one change.
+! Letters people use instead of ө ү ң: a Russian keyboard (о у н нг) and
+! look-alikes from other alphabets. Each change costs 1, so that the reading
+! with the fewest changes is preferred. Used only by tyv.automorf-relax.hfst;
+! the strict analyzer and the generator never see this file.
+[ ?* [ о:ө::1 | у:ү::1 | н:ң::1 | [н:ң г:0]::1
+     | О:Ө::1 | У:Ү::1 | Н:Ң::1 | [Н:Ң Г:0]::1 | [Н:Ң г:0]::1
+     | ӊ:ң::1 | Ӊ:Ң::1 | ҥ:ң::1 | Ҥ:Ң::1
+     | ѳ:ө::1 | Ѳ:Ө::1 | ɵ:ө::1 | Ɵ:Ө::1 | ұ:ү::1 | Ұ:Ү::1 ] ]+ ?* ;
