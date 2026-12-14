@@ -79,8 +79,16 @@
     "input": "verbs-gen-input.txt",
     "mode": "tyv-gener"
   },
-    "twol": {
-        "input": null,
-        "command": "test/run-twol-pairtests.sh"
-    }
+  "twol": {
+    "input": null,
+    "command": "test/run-twol-pairtests.sh"
+  },
+  "social-media": {
+    "input": "social-media-input.txt",
+    "mode": "tyv-morph"
+  },
+  "social-media-gen": {
+    "input": "social-media-gen-input.txt",
+    "mode": "tyv-gener"
+  }
 }

@@ -1,0 +1,10 @@
+^ТР<np><top><gen>$
+^РФ<np><top><dat>$
+^АКШ<np><top><abl>$
+^ТШО<n><acc>$
+^СПИД<n><loc>$
+^сук<v><tv><gna_perf>$
+^көр<v><tv><imp><p2><pl>+ам<pol>$
+^бергеде<v><iv><past><p3><sg>$
+^бакта<v><tv><aor><p3><sg>$
+^уламчы<n><px3sp><nom>$

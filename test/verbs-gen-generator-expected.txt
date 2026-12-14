@@ -42,7 +42,7 @@
 [/8XEXW6kqxMPB]
 [8XGhAmg5yi32#0] шанчар
 [/8XGhAmg5yi32]
-[8y3xGJZPhSai#0] эккээп
+[8y3xGJZPhSai#0] эккеп
 [/8y3xGJZPhSai]
 [ANA5LAMF_D11#0] ажын
 [/ANA5LAMF_D11]
@@ -92,7 +92,7 @@
 [/PVlAcIlbxCoH]
 [Q2ljnPw3PqTR#0] ойнаар
 [/Q2ljnPw3PqTR]
-[Q6ZzGCLfaqFX#0] алып
+[Q6ZzGCLfaqFX#0] ап
 [/Q6ZzGCLfaqFX]
 [QJwcSCNWDOmE#0] чедиш
 [/QJwcSCNWDOmE]
@@ -198,11 +198,11 @@
 [/mHyjc-7xSOaH]
 [mbIDnbSJ6byt#0] көрейн
 [/mbIDnbSJ6byt]
-[nB7278eyMtP9#0] көрер
+[nB7278eyMtP9#0] көөр
 [/nB7278eyMtP9]
 [nRe1JEBu94Lb#0] чыглыр
 [/nRe1JEBu94Lb]
-[pDmhFR7bJq0l#0] берер
+[pDmhFR7bJq0l#0] бээр
 [/pDmhFR7bJq0l]
 [pZjXtg6ymH6y#0] берген
 [/pZjXtg6ymH6y]

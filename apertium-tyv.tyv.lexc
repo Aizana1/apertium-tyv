@@ -474,6 +474,108 @@ LEXICON NP-TOP-ABBR
 %<np%>%<top%>: CASES-NOMONLY ; 
 %<np%>%<top%>:%- CASES-ETC-NONOM ;
 
+! added: social-media — step 5: case forms of abbreviations, written with a
+! hyphen. They follow how the abbreviation is read, so the suffixes are listed
+! by type; through the twol, gen and acc were impossible after the hyphen and
+! РФ got -га/-да. Suffix shapes are those of черниң, хептиң, аъттың, школаның,
+! ховунуң; most are attested in official-media posts.
+
+LEXICON ABBR-CASES-FV ! front, after a vowel or р (ТР-ниң)
+
+%<gen%>:%-ниң # ;
+%<acc%>:%-ни # ;
+%<dat%>:%-ге # ;
+%<loc%>:%-де CLIT-COP ;
+%<abl%>:%-ден # ;
+%<all%>:%-же # ;
+
+LEXICON ABBR-CASES-FC ! front, after a voiceless consonant (РФ-тиң)
+
+%<gen%>:%-тиң # ;
+%<acc%>:%-ти # ;
+%<dat%>:%-ке # ;
+%<loc%>:%-те CLIT-COP ;
+%<abl%>:%-тен # ;
+%<all%>:%-че # ;
+
+LEXICON ABBR-CASES-BC ! back, after a voiceless consonant (АКШ-тың)
+
+%<gen%>:%-тың # ;
+%<acc%>:%-ты # ;
+%<dat%>:%-ка # ;
+%<loc%>:%-та CLIT-COP ;
+%<abl%>:%-тан # ;
+%<all%>:%-че # ;
+
+LEXICON ABBR-CASES-BV ! back unrounded, after р (ТАР-ның)
+
+%<gen%>:%-ның # ;
+%<acc%>:%-ны # ;
+%<dat%>:%-га # ;
+%<loc%>:%-да CLIT-COP ;
+%<abl%>:%-дан # ;
+%<all%>:%-же # ;
+
+LEXICON ABBR-CASES-BR ! back rounded, after a vowel (ТШО-нуң)
+
+%<gen%>:%-нуң # ;
+%<acc%>:%-ну # ;
+%<dat%>:%-га # ;
+%<loc%>:%-да CLIT-COP ;
+%<abl%>:%-дан # ;
+%<all%>:%-же # ;
+
+LEXICON NP-TOP-ABBR-FV
+
+%<np%>%<top%>%<attr%>: # ;
+%<np%>%<top%>: CASES-NOMONLY ;
+%<np%>%<top%>: ABBR-CASES-FV ;
+
+LEXICON NP-TOP-ABBR-FC
+
+%<np%>%<top%>%<attr%>: # ;
+%<np%>%<top%>: CASES-NOMONLY ;
+%<np%>%<top%>: ABBR-CASES-FC ;
+
+LEXICON NP-TOP-ABBR-BC
+
+%<np%>%<top%>%<attr%>: # ;
+%<np%>%<top%>: CASES-NOMONLY ;
+%<np%>%<top%>: ABBR-CASES-BC ;
+
+LEXICON NP-TOP-ABBR-BV
+
+%<np%>%<top%>%<attr%>: # ;
+%<np%>%<top%>: CASES-NOMONLY ;
+%<np%>%<top%>: ABBR-CASES-BV ;
+
+LEXICON NP-TOP-ABBR-BR
+
+%<np%>%<top%>%<attr%>: # ;
+%<np%>%<top%>: CASES-NOMONLY ;
+%<np%>%<top%>: ABBR-CASES-BR ;
+
+LEXICON N7-FV
+
+%<n%>%<attr%>: # ;
+%<n%>%<nom%>: # ;
+%<n%>: ABBR-CASES-FV ;
+%<n%>:%- POSS-NONOM ;
+
+LEXICON N7-FC
+
+%<n%>%<attr%>: # ;
+%<n%>%<nom%>: # ;
+%<n%>: ABBR-CASES-FC ;
+%<n%>:%- POSS-NONOM ;
+
+LEXICON N7-BR
+
+%<n%>%<attr%>: # ;
+%<n%>%<nom%>: # ;
+%<n%>: ABBR-CASES-BR ;
+%<n%>:%- POSS-NONOM ;
+
 LEXICON NP-TOP-SK
 
 %<np%>%<top%>%<attr%>: # ;
@@ -680,6 +782,7 @@ LEXICON IMPERATIVE-AR
 
 %<imp%>%<p2%>%<sg%>: CLIT-IMPER ;
 %<imp%>%<p2%>%<pl%>:%>%{I%}ң%{A%}р # ;
+%<imp%>%<p2%>%<pl%>%+ам%<pol%>:%>%{I%}ң%{A%}р%>%{A%}м # ; ! added: social-media — көрүңерем, бериңерем; like +ам after p2 sg
 
 ! FIXME: Check these, <opt> in kaz.
 %<imp%>%<p1%>%<sg%>:%>%{A%}йн # ;                  ! алыйн
@@ -692,6 +795,7 @@ LEXICON IMPERATIVE
 
 %<imp%>%<p2%>%<sg%>: CLIT-IMPER ;
 %<imp%>%<p2%>%<pl%>:%>%{I%}ң%{A%}р # ;
+%<imp%>%<p2%>%<pl%>%+ам%<pol%>:%>%{I%}ң%{A%}р%>%{A%}м # ; ! added: social-media — көрүңерем, бериңерем; like +ам after p2 sg
 
 ! FIXME: Check these, <opt> in kaz.
 ! In tyv we can't call them opt, because that's taken by GAй forms
@@ -847,6 +951,76 @@ LEXICON V-IV-AR
 
 %<v%>%<iv%>: V-COMMON-AR ;
 %<v%>%<iv%>: V-DER ;
+
+! added: social-media — generator-only: V-COMMON-AR minus the positive aorist
+! -{A}р (<aor>, <aor><evid>, <prc_aor>, <ger_aor>, <gpr_aor>). Used for көр-, бер-,
+! whose aorist is generated contracted through V-AOR-CONTR (көөр, not көрер).
+
+LEXICON V-COMMON-AR-NOAOR
+
+%<neg%>%<aor%>:%>%{B%}%{A%}с V-PERS-S1 ;
+
+V-FINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE-AR ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+%<prc_perf%>:%>%{i%}п # ;
+%<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
+%<neg%>%<ger_aor%>:%>%{B%}%{A%}с SUBST ;
+%<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
+%<gna_past%>:%>%{g%}%{A%}ш # ;
+%<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
+LEXICON V-TV-AR-NOAOR
+
+%<v%>%<tv%>: V-COMMON-AR-NOAOR ;
+%<v%>%<tv%>: V-DER ;
+
+LEXICON VAUX-AR-NOAOR
+
+%<vaux%>: V-COMMON-AR-NOAOR ;
+
+! added: social-media — generator-only: V-COMMON minus <gna_perf> and <prc_perf>,
+! for ал-, эккел-, whose -ып form is contracted and listed with the verb (ап, эккеп).
+
+LEXICON V-COMMON-CONTR
+
+V-FINITE-IRREGULAR_NEGATIVE-IR ;
+
+V-FINITE-REGULAR_NEGATIVE ;
+%<neg%>:%>%{B%}%{A%} V-FINITE-REGULAR_NEGATIVE ;
+
+V-NONFINITE-REGULAR_NEGATIVE-PERFDER ;
+%<neg%>:%>%{B%}%{A%} V-NONFINITE-REGULAR_NEGATIVE ;
+
+%<gpr_perf%>:%>%{i%}пк%{I%}% дег # ;
+%<ger_aor%>:%>%{I%}р SUBST ;
+%<neg%>%<ger_aor%>:%>%{B%}%{A%}с SUBST ;
+%<gpr_aor%>:%>%{I%}р # ;
+%<neg%>%<gpr_aor%>:%>%{B%}%{A%}с # ;
+%<gna_past%>:%>%{g%}%{A%}ш # ;
+%<neg%>%<gna_past%>:%>%{B%}%{A%}йн # ;
+
+LEXICON V-TV-CONTR
+
+%<v%>%<tv%>: V-COMMON-CONTR ;
+%<v%>%<tv%>: V-DER ;
+
+LEXICON VAUX-IR-CONTR
+
+%<vaux%>: V-COMMON-CONTR ;
+
+LEXICON V-AOR-CONTR
+! added: social-media — step 5: aorist -{I}р of көр-, бер- with the stem р lost
+! (көөр, бээр, бээрге, көөрүмге); the aorist entries of the -AR lexicons, with -{I}р.
+
+%<aor%>:%>%{I%}р V-PERS-S1 ;
+%<aor%>%<evid%>:%>%{I%}р%-д%{I%}р V-PERS-S1 ;
+%<ger_aor%>:%>%{I%}р SUBST ;
+%<gpr_aor%>:%>%{I%}р # ;
+%<prc_aor%>:%>%{I%}р # ;
 
 ! added: social-media — generator-only: V-TV-AR for verbs whose -ып form is
 ! contracted (сук-: суп, not сугуп). Same as V-TV-AR minus <gna_perf> and
@@ -1288,7 +1462,7 @@ LEXICON Miscellaneous
 
 эвеспе%<mod%>:эвеспе # ; ! ""
 
-! added: social-media — step 4, batch 1 (draft, not reviewed)
+! added: social-media — step 4, batch 1 (reviewed by the author)
 диин%<mod%>:диин # ; ! "" ! added: social-media — < -дир + ийин, ср. дуйн < дур + ийин (Исхаков–Пальмбах §503); сплавленные частицы — отдельные слова, как ыйнаан §502
 диин%<mod%>:дийин # ; ! Dir/LR ! added: social-media — variant spelling (author): stable, occurs in edited texts
 ийин%<mod%>:ийин # ; ! "" ! added: social-media — частица смягчения (§502)
@@ -5917,16 +6091,21 @@ LEXICON Nouns
 репертуар:репертуар N1 ; ! "репертуар"
 
 
-ЕГЭ:ЕГЭ%{э%} N7 ; ! ""
+ЕГЭ:ЕГЭ%{э%} N7-FV ; ! "" ! changed: social-media — was N7 (no plain cases)
 КХН:КХН%{э%} N7 ; ! ""
-СПИД:СПИД%{э%} N7 ; ! ""
+СПИД:СПИД%{э%} N7-FC ; ! "" ! changed: social-media — was N7 (no plain cases)
 
-! added: social-media — step 4, batch 1 (draft, not reviewed)
+! added: social-media — step 4, batch 1 (reviewed by the author)
 ада%-чурт:ада%-чурт N1 ; ! "" ! added: social-media
 хеп:хеп N1 ; ! "" ! added: social-media
 диин:диин N1 ; ! "белка" ! added: social-media
-СВО:СВО N7 ; ! "специальная военная операция" ! added: social-media
-ТШО:ТШО N7 ; ! "специальная военная операция" (tyv) ! added: social-media
+СВО:СВО N7-BR ; ! "специальная военная операция" ! added: social-media
+ТШО:ТШО N7-BR ; ! "специальная военная операция" (tyv) ! added: social-media
+
+! added: social-media — step 4, batch 2 (reviewed by the author)
+уламчы:уламчы N1 ; ! "продолжение" ! added: social-media
+номер:номер N1 ; ! "номер" ! added: social-media
+мал%-маган:мал%-маган N1 ; ! "скот" ! added: social-media
 
 LEXICON ProperNouns 
 
@@ -10129,17 +10308,17 @@ Xaнды:Xaнды NP-ANT-F ; ! ""
 Ямайка:Ямайка NP-TOP ; ! ""
 
 
-ТР:ТР%{э%}%{р%} NP-TOP-ABBR ; ! ""
-РФ:РФ NP-TOP-ABBR ; ! ""
-АКШ:АКШ%{ы%} NP-TOP-ABBR ; ! ""
-ССРЭ:ССРЭ%{э%} NP-TOP-ABBR ; ! ""
-СССР:СССР%{э%} NP-TOP-ABBR ; ! ""
-РСФСР:РСФСР%{э%} NP-TOP-ABBR ; ! ""
+ТР:ТР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was ТР%{э%}%{р%} NP-TOP-ABBR (gave *ТРр)
+РФ:РФ NP-TOP-ABBR-FC ; ! "" ! changed: social-media — was NP-TOP-ABBR (gave *РФ-га)
+АКШ:АКШ NP-TOP-ABBR-BC ; ! "" ! changed: social-media — was NP-TOP-ABBR (gave *АКШ-га)
+ССРЭ:ССРЭ NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
+СССР:СССР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
+РСФСР:РСФСР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
 
 
-Тыва% АСЭР:Тыва% АСЭР%{э%} NP-TOP-ABBR ; ! ""
-Тыва% АССР:Тыва% АССР%{э%} NP-TOP-ABBR ; ! ""
-Якут% АССР:Якут% АССР%{э%} NP-TOP-ABBR ; ! ""
+Тыва% АСЭР:Тыва% АСЭР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
+Тыва% АССР:Тыва% АССР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
+Якут% АССР:Якут% АССР NP-TOP-ABBR-FV ; ! "" ! changed: social-media — was NP-TOP-ABBR (no gen, acc)
 
 Интерфолк:Интерфолк NP-AL ; ! ""
 Восток:Восток NP-AL ; ! ""
@@ -10236,9 +10415,23 @@ Xaнды:Xaнды NP-ANT-F ; ! ""
 
 
 
-! added: social-media — step 4, batch 1 (draft, not reviewed)
+! added: social-media — step 4, batch 1 (reviewed by the author)
+ТАР:ТАР NP-TOP-ABBR-BV ; ! "Тувинская Аратская Республика" ! added: social-media
 Тожу:Тожу NP-TOP ; ! "" ! added: social-media
 Бай%-Тайга:Бай%-Тайга NP-TOP ; ! "" ! added: social-media
+
+! added: social-media — step 4, batch 2 (reviewed by the author)
+Чаяна:Чаяна NP-ANT-F ; ! "" ! added: social-media
+Асель:Асель NP-ANT-F ; ! "" ! added: social-media
+Серышев:Серышев NP-COG-OB ; ! "" ! added: social-media
+Кан:Кан NP-COG-MF ; ! "" ! added: social-media
+Даваа:Даваа NP-COG-MF ; ! "" ! added: social-media
+Ишкин:Ишкин NP-TOP ; ! "" ! added: social-media
+Чеди%-Хөл:Чеди%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
+Мөңгүн%-Тайга:Мөңгүн%-Тайга NP-TOP ; ! "" ! added: social-media — кожуун
+Сүт%-Хөл:Сүт%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
+Чаа%-Хөл:Чаа%-Хөл NP-TOP ; ! "" ! added: social-media — кожуун
+Барыын%-Хемчик:Барыын%-Хемчик NP-TOP ; ! "" ! added: social-media — кожуун
 
 LEXICON Adjectives 
 
@@ -11910,6 +12103,9 @@ LEXICON Adjectives
 бүгү%-россия:бүгүроссия A1 ; ! ""  ! Dir/LR
 ниити%-россия:ниити%-россия A1 ; ! ""
 
+! added: social-media — step 4, batch 2 (reviewed by the author)
+үен:үен A4 ; ! "" ! added: social-media — same meaning as үен-даян (author)
+
 LEXICON Adverbs
 
 чоп:чоп ADV-ITG ; ! "зачем, почему?"
@@ -12068,23 +12264,28 @@ LEXICON Adverbs
 ында%-хаая:ында%-хаая  ADV ; ! "редко"
 
 
-! added: social-media — step 4, batch 1 (draft, not reviewed)
+! added: social-media — step 4, batch 1 (reviewed by the author)
 анаа:анаа ADV ; ! "" ! added: social-media — adverb (author)
 арай:арай ADV ; ! "" ! added: social-media — adverb (author)
 эңдере:эңдере ADV ; ! "" ! added: social-media — adverb (author)
 
 LEXICON Verbs
 
-ал:ал VAUX-IR ; ! ""             ! аар
+ал:ал VAUX-IR ; ! ""             ! аар ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+ал:ал VAUX-IR-CONTR ; ! Dir/RL ! added: social-media — without алып
+ал%<vaux%>%<gna_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
+ал%<vaux%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал:а%{л%} VAUX-IR ; ! ""         ! аар ! Dir/LR ! FIXME: make LR if having this secondary is right
 бар:ба%{р%} VAUX-AR ; ! ""       ! баар
-бер:бе%{р%} VAUX-AR ; ! ""       ! бээр
+бер:бе%{р%} VAUX-AR ; ! ""       ! бээр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+бер:бе%{р%} VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — without берер
 чыт:чыт VAUX-AR ; ! ""           ! чыдар
 чор:чо%{р%} VAUX-IR ; ! ""       ! чор ! FIXME: CHECK
 чору:чору VAUX-IR ; ! ""         ! чоруур
 эгеле:эгеле VAUX-IR ; ! ""
 каг:каг VAUX-AR ; ! ""           ! каар
-көр:кө%{р%} VAUX-AR ; ! ""       ! көөр
+көр:кө%{р%} VAUX-AR ; ! ""       ! көөр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+көр:кө%{р%} VAUX-AR-NOAOR ; ! Dir/RL ! added: social-media — without көрер
 олур:олур VAUX-AR ; ! ""         ! оор ! FIXME: CHECK
 тур:тур VAUX-AR ; ! ""           ! турар
 
@@ -12117,7 +12318,10 @@ LEXICON Verbs
 бол:бо%{л%} V-IV ; ! "be" ! Dir/LR ! FIXME: make LR if having this secondary is right
 кел:кел V-IV ; ! "come"
 кел:ке%{л%} V-IV ; ! "come" ! Dir/LR ! FIXME: make LR if having this secondary is right
-ал:ал V-TV ; ! "take"
+ал:ал V-TV ; ! "take" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+ал:ал V-TV-CONTR ; ! Dir/RL ! added: social-media — without алып
+ал%<v%>%<tv%>%<gna_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
+ал%<v%>%<tv%>%<prc_perf%>:ап # ; ! Dir/RL ! added: social-media — contracted ап < алып (author)
 ал:а%{л%} V-TV ; ! "take" ! Dir/LR ! FIXME: make LR if having this secondary is right
 
 уш:уш V-IV-AR ; ! "летать"
@@ -12131,8 +12335,14 @@ LEXICON Verbs
 болу% бер:болу% бер V-IV ; ! "произходить"
 
 ! FIXME: CHECK whether AR or IR (cf. көрейн, берейн, барайн)
-көр:кө%{р%} V-TV-AR ; ! "see"
-бер:бе%{р%} V-TV-AR ; ! "give"
+көр:кө%{р%} V-TV-AR ; ! "see" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+көр:кө%{р%} V-TV-AR-NOAOR ; ! Dir/RL ! added: social-media — without көрер
+көр%<v%>%<tv%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Исхаков–Пальмбах)
+көр%<vaux%>:кө%{р%} V-AOR-CONTR ; ! added: social-media — көөр (author: normative in Исхаков–Пальмбах)
+бер:бе%{р%} V-TV-AR ; ! "give" ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+бер:бе%{р%} V-TV-AR-NOAOR ; ! Dir/RL ! added: social-media — without берер
+бер%<v%>%<tv%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Исхаков–Пальмбах)
+бер%<vaux%>:бе%{р%} V-AOR-CONTR ; ! added: social-media — бээр (author: normative in Исхаков–Пальмбах)
 бар:ба%{р%} V-IV-AR ; ! "go"
 ! FIXME: Both stems valid (?)
 чор:чо%{р%} V-IV ; ! "идти, ехать"
@@ -12831,7 +13041,10 @@ LEXICON Verbs
 базын:базын V-TV ; ! "унижать" ! бастыр
 дыын:дыын V-TD ; ! "резать" ! дыңныр
 менин:менин V-TD ; ! "поступать" ! меннир
-эккел:экке%{л%} V-TV ; ! "приносить" ! эккээр
+эккел:экке%{л%} V-TV ; ! "приносить" ! эккээр ! Dir/LR ! changed: social-media — analysis only; the generator uses the copy below
+эккел:экке%{л%} V-TV-CONTR ; ! Dir/RL ! added: social-media — without эккээп
+эккел%<v%>%<tv%>%<gna_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
+эккел%<v%>%<tv%>%<prc_perf%>:эккеп # ; ! added: social-media — contracted -ып form, like ап, суп
 чавыл:чап%{y%}л V-TV ; ! "охватить" ! чаптыр ! FIXME: check
 курул:кур%{y%}л V-IV ; ! "корчить" ! курлур
 чуг:чуг V-TV ; ! "мыть" ! чуур
@@ -13562,6 +13775,13 @@ LEXICON Verbs
 
 мөөңнел:мөөңнел V-TD ; ! ""
 
+! added: social-media — step 4, batch 2 (reviewed by the author)
+бакта:бакта V-TV ; ! "" ! бактаар ! added: social-media
+онзала:онзала V-TV ; ! "" ! онзалаар ! added: social-media
+оруста:оруста V-IV ; ! "" ! орустаар ! added: social-media
+мунгара:мунгара V-IV ; ! "" ! мунгараар ! added: social-media
+бергеде:бергеде V-IV ; ! "" ! бергедээр ! added: social-media
+
 LEXICON Interjections
 
 байырлыг:байырлыг INTERJ ; ! "до свидания"
@@ -13578,6 +13798,10 @@ LEXICON Interjections
 ээй:ээй INTERJ ; ! ""
 ыы:ыы INTERJ ; ! ""
 
+
+! added: social-media — step 4, batch 2 (reviewed by the author)
+ии:ии INTERJ ; ! "" ! added: social-media
+хаа:хаа INTERJ ; ! "" ! added: social-media — interjection (author)
 
 LEXICON Abbreviations
 
@@ -13667,10 +13891,14 @@ MSK:MSK ABBR ; ! ""
 Я%.:Я%. ABBR-INIT ; ! ""
 
 
-! added: social-media — step 4, batch 1 (draft, not reviewed)
+! added: social-media — step 4, batch 1 (reviewed by the author)
 ИК:ИК ABBR ; ! "" ! added: social-media — abbreviation (author), as in «ИК-1»
 корр%.:корр ABBR ; ! Dir/LR ! added: social-media — без точки, как млн (author)
 корр%.:корр%. ABBR ; ! "корреспондент" ! added: social-media
+
+! added: social-media — step 4, batch 2 (reviewed by the author)
+ч%.:ч%. ABBR ; ! "чыл" ! added: social-media
+ш%.:ш%. ABBR ; ! "шак" ! added: social-media
 
 LEXICON Punctuation
 

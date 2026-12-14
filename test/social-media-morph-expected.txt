@@ -1,0 +1,88 @@
+[-vCOv--1VjI0#0] ^номерлери/номер<n><pl><px3sp><nom>/номер<n><pl><px3sp><nom>+э<cop><aor><p3><sg>$
+[/-vCOv--1VjI0]
+[12387RECak-U#0] ^суп/сук<v><tv><gna_perf>/сук<v><tv><prc_perf>$
+[/12387RECak-U]
+[232QZ3wAGgbX#0] ^СПИД-ке/СПИД<n><dat>$
+[/232QZ3wAGgbX]
+[2GgDZJtVpyN-#0] ^эңдере/эңдере<adv>$
+[/2GgDZJtVpyN-]
+[3X2LfdjknTdg#0] ^мунгараан/мунгара<v><iv><gpr_past>/мунгара<v><iv><ger_past><nom>/мунгара<v><iv><past><p3><sg>/мунгара<v><iv><ger_past><nom>+э<cop><aor><p3><sg>$
+[/3X2LfdjknTdg]
+[4fnnZzxir60m#0] ^Мөңгүн-Тайгада/Мөңгүн-Тайга<np><top><loc>/Мөңгүн-Тайга<np><top><loc>+э<cop><aor><p3><sg>$
+[/4fnnZzxir60m]
+[5YhRuC_MO93q#0] ^РФ/РФ<np><top><nom>/РФ<np><top><attr>/РФ<np><top><nom>+э<cop><aor><p3><sg>$^-/-<guio>$^га/*га$
+[/5YhRuC_MO93q]
+[6uyatzyadY82#0] ^эккеп/эккел<v><tv><gna_perf>/эккел<v><tv><prc_perf>$
+[/6uyatzyadY82]
+[ASyqhWIBW7x4#0] ^көөрүмге/көр<vaux><ger_aor><px1sg><dat>/көр<v><tv><ger_aor><px1sg><dat>$
+[/ASyqhWIBW7x4]
+[AopZQSsyx--H#0] ^СВО-га/СВО<n><dat>$
+[/AopZQSsyx--H]
+[AxyqKalrr26q#0] ^бериңерем/бер<vaux><imp><p2><pl>+ам<pol>/бер<v><tv><imp><p2><pl>+ам<pol>$
+[/AxyqKalrr26q]
+[CTtSzsi5doZC#0] ^арай/арай<adv>$
+[/CTtSzsi5doZC]
+[Catj8LURh5_c#0] ^анаа/анаа<adv>$
+[/Catj8LURh5_c]
+[CrIuI8PVpLWT#0] ^бээр/бер<vaux><gpr_aor>/бер<vaux><prc_aor>/бер<v><tv><gpr_aor>/бер<v><tv><prc_aor>/бээр<post>/бээр<adv>/бер<vaux><ger_aor><nom>/бер<v><tv><ger_aor><nom>/бер<vaux><aor><p3><sg>/бер<v><tv><aor><p3><sg>/бер<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/бер<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[/CrIuI8PVpLWT]
+[ECknx9NJJRml#0] ^диинь/*диинь$
+[/ECknx9NJJRml]
+[H1-h65mk85w6#0] ^РФ-те/РФ<np><top><loc>/РФ<np><top><loc>+э<cop><aor><p3><sg>$
+[/H1-h65mk85w6]
+[LY2sRsIamuaA#0] ^ССРЭ-ниң/ССРЭ<np><top><gen>$
+[/LY2sRsIamuaA]
+[N5yjy4s5kw-5#0] ^ТР-ниң/ТР<np><top><gen>$
+[/N5yjy4s5kw-5]
+[OFjMndjP8Kxf#0] ^ЕГЭ-ге/ЕГЭ<n><dat>$
+[/OFjMndjP8Kxf]
+[OZ0OeVumQcQC#0] ^бактаан/бакта<v><tv><gpr_past>/бакта<v><tv><ger_past><nom>/бакта<v><tv><past><p3><sg>/бакта<v><tv><ger_past><nom>+э<cop><aor><p3><sg>$
+[/OZ0OeVumQcQC]
+[RIqFjAWDjI7N#0] ^уламчызы/уламчы<n><px3sp><nom>/уламчы<n><px3sp><nom>+э<cop><aor><p3><sg>$
+[/RIqFjAWDjI7N]
+[V2O6zExm8yaX#0] ^орустап/оруста<v><iv><gna_perf>/оруста<v><iv><prc_perf>$
+[/V2O6zExm8yaX]
+[VS8Fq7H1njgS#0] ^дийн/*дийн$
+[/VS8Fq7H1njgS]
+[X1IVb4Ps8qKr#0] ^ТШО-нуң/ТШО<n><gen>$
+[/X1IVb4Ps8qKr]
+[ZQ3Bb40QSSGa#0] ^Чаа-Хөлдүң/Чаа-Хөл<np><top><gen>$
+[/ZQ3Bb40QSSGa]
+[a0JSHSzoWIL-#0] ^көөр/көр<vaux><gpr_aor>/көр<vaux><prc_aor>/көр<v><tv><gpr_aor>/көр<v><tv><prc_aor>/көр<vaux><ger_aor><nom>/көр<v><tv><ger_aor><nom>/көр<vaux><aor><p3><sg>/көр<v><tv><aor><p3><sg>/көр<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/көр<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
+[/a0JSHSzoWIL-]
+[cJQEr1lpCExX#0] ^үен/үен<adj>/үен<adj><advl>/үен<adj>+э<cop><aor><p3><sg>/үен<adj><advl>+э<cop><aor><p3><sg>$
+[/cJQEr1lpCExX]
+[d0Swex0YkPlr#0] ^бээрге/бер<vaux><ger_aor><dat>/бер<v><tv><ger_aor><dat>$
+[/d0Swex0YkPlr]
+[dRCU4JZg-4iX#0] ^барыңарам/бар<vaux><imp><p2><pl>+ам<pol>/бар<v><iv><imp><p2><pl>+ам<pol>$
+[/dRCU4JZg-4iX]
+[dWB0ux3ADBWs#0] ^көөрге/көр<vaux><ger_aor><dat>/көр<v><tv><ger_aor><dat>$
+[/dWB0ux3ADBWs]
+[j2mzqzvCx4Xx#0] ^онзалап/онзала<v><tv><gna_perf>/онзала<v><tv><prc_perf>$
+[/j2mzqzvCx4Xx]
+[jGHuvt8Whuar#0] ^РФ-тиң/РФ<np><top><gen>$
+[/jGHuvt8Whuar]
+[mHj2WSKGv6P9#0] ^ТШО-да/ТШО<n><loc>/ТШО<n><loc>+э<cop><aor><p3><sg>$
+[/mHj2WSKGv6P9]
+[mMpaQ_65OaU4#0] ^ТАР-ның/ТАР<np><top><gen>$
+[/mMpaQ_65OaU4]
+[nZrrtLDBQWCx#0] ^мал-маганның/мал-маган<n><gen>$
+[/nZrrtLDBQWCx]
+[nw51pHY2F2eu#0] ^бээринге/бер<vaux><ger_aor><px3sp><dat>/бер<v><tv><ger_aor><px3sp><dat>$
+[/nw51pHY2F2eu]
+[pjsN5rTarpQ8#0] ^коруп/*коруп$
+[/pjsN5rTarpQ8]
+[q8gUQisCCMz7#0] ^Серышевтиң/Серышев<np><cog><m><gen>$
+[/q8gUQisCCMz7]
+[qeMsmFjm9RMQ#0] ^бергедей/бергеде<v><iv><prc_impf>$
+[/qeMsmFjm9RMQ]
+[s-_vXEl9Tq8i#0] ^Асельге/Асель<np><ant><f><dat>$
+[/s-_vXEl9Tq8i]
+[t0ZmWi0URVj3#0] ^АКШ-тың/АКШ<np><top><gen>$
+[/t0ZmWi0URVj3]
+[uUizuVa5jdY8#0] ^Чаянаның/Чаяна<np><ant><f><gen>$
+[/uUizuVa5jdY8]
+[vY1UpKBiTfXX#0] ^көрүңерем/көр<vaux><imp><p2><pl>+ам<pol>/көр<v><tv><imp><p2><pl>+ам<pol>$
+[/vY1UpKBiTfXX]
+[wEdezCyCCwFG#0] ^чуртаар/*чуртаар$
+[/wEdezCyCCwFG]

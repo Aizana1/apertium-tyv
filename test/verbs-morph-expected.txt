@@ -26,7 +26,7 @@
 [/6GEPyb_cmgXk]
 [6RaMmTUWT_-q#0] ^боор/бол<vaux><gpr_aor>/бол<v><iv><gpr_aor>/бол<vaux><ger_aor><nom>/бол<v><iv><ger_aor><nom>/бол<vaux><aor><p3><sg>/бол<v><iv><aor><p3><sg>/бол<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/бол<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/6RaMmTUWT_-q]
-[6uyatzyadY82#0] ^эккеп/*эккеп$
+[6uyatzyadY82#0] ^эккеп/эккел<v><tv><gna_perf>/эккел<v><tv><prc_perf>$
 [/6uyatzyadY82]
 [6vnFtuujHXwT#0] ^алыйн/ал<vaux><imp><p1><sg>/ал<v><tv><imp><p1><sg>$
 [/6vnFtuujHXwT]
@@ -46,7 +46,7 @@
 [/CEE2WDcecJ-z]
 [CWi9RUSR5si8#0] ^кээр/кел<v><iv><gpr_aor>/кел<v><iv><ger_aor><nom>/кел<v><iv><aor><p3><sg>/кел<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/CWi9RUSR5si8]
-[CrIuI8PVpLWT#0] ^бээр/бээр<post>/бээр<adv>/бер<vaux><aor><p3><sg>$
+[CrIuI8PVpLWT#0] ^бээр/бер<vaux><gpr_aor>/бер<vaux><prc_aor>/бер<v><tv><gpr_aor>/бер<v><tv><prc_aor>/бээр<post>/бээр<adv>/бер<vaux><ger_aor><nom>/бер<v><tv><ger_aor><nom>/бер<vaux><aor><p3><sg>/бер<v><tv><aor><p3><sg>/бер<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/бер<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/CrIuI8PVpLWT]
 [Csvp79EOcKdg#0] ^баар/баар<n><nom>/баар<n><attr>/баар<n><nom>+э<cop><aor><p3><sg>$
 [/Csvp79EOcKdg]
@@ -152,7 +152,7 @@
 [/ZvmqFNqF7QOU]
 [_g0OG7yqLqNF#0] ^чаар/чаг<v><iv><gpr_aor>/чаар<adj>/чаг<v><iv><ger_aor><nom>/чаг<v><iv><aor><p3><sg>/чаар<adj><subst><nom>/чаар<adj>+э<cop><aor><p3><sg>/чаг<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>/чаар<adj><subst><nom>+э<cop><aor><p3><sg>$
 [/_g0OG7yqLqNF]
-[a0JSHSzoWIL-#0] ^көөр/*көөр$
+[a0JSHSzoWIL-#0] ^көөр/көр<vaux><gpr_aor>/көр<vaux><prc_aor>/көр<v><tv><gpr_aor>/көр<v><tv><prc_aor>/көр<vaux><ger_aor><nom>/көр<v><tv><ger_aor><nom>/көр<vaux><aor><p3><sg>/көр<v><tv><aor><p3><sg>/көр<vaux><ger_aor><nom>+э<cop><aor><p3><sg>/көр<v><tv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/a0JSHSzoWIL-]
 [aBBYtwgxxj08#0] ^чанныр/чалын<v><iv><gpr_aor>/чалын<v><iv><ger_aor><nom>/чалын<v><iv><aor><p3><sg>/чалын<v><iv><ger_aor><nom>+э<cop><aor><p3><sg>$
 [/aBBYtwgxxj08]
